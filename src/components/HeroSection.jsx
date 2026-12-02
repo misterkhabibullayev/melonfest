@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Play, ChevronRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
@@ -28,6 +28,19 @@ const heroItem = {
 export const HeroSection = () => {
   const { t } = useTranslation();
   const [isVideoOpen, setIsVideoOpen] = useState(false);
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    // React doesn't always serialize the muted attribute before autoplay check
+    video.defaultMuted = true;
+    video.muted = true;
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {});
+    }
+  }, []);
 
   return (
     <>
@@ -35,16 +48,17 @@ export const HeroSection = () => {
         {/* Full Section Background Video */}
         <div className="absolute inset-0 z-0">
           <video
+            ref={videoRef}
+            src="/media/videos/herovideo1.mp4"
             autoPlay
             loop
             muted
             playsInline
+            preload="auto"
             poster="/media/qovunsaylihero.jpeg"
             className="w-full h-full object-cover object-center"
             aria-hidden="true"
-          >
-            <source src="/media/videos/herovideo1.mp4" type="video/mp4" />
-          </video>
+          />
         </div>
 
         <div className="container max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
