@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { NavLink, Link } from 'react-router-dom';
+import { NavLink, Link, useLocation } from 'react-router-dom';
 import { siteConfig } from '../config/siteConfig';
 import { useAuth } from '../context/AuthContext';
 import { AccessibilityModal } from './AccessibilityModal';
@@ -8,10 +8,6 @@ import { LanguageDropdown } from './LanguageDropdown';
 import { MobileDrawer } from './MobileDrawer';
 import { 
   Menu, 
-  Phone, 
-  Mail, 
-  MapPin, 
-  Compass, 
   Ticket, 
   User, 
   CircleUser, 
@@ -22,6 +18,8 @@ import {
 export const Header = () => {
   const { t } = useTranslation();
   const { user, logoutUser } = useAuth();
+  const { pathname } = useLocation();
+  const isHomePage = pathname === '/';
 
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -48,79 +46,16 @@ export const Header = () => {
 
   return (
     <>
-      {/* ================= TOP UTILITY & CONTACT BAR ================= */}
-      <div className="w-full bg-card surface-panel border-b border-border transition-colors duration-300 relative z-[60]">
-        <div className="container max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="flex items-center justify-between py-1 text-[11px]">
-            
-            {/* Left Contact Links (Subtle & Compact) */}
-            <div className="flex items-center gap-3.5 sm:gap-5">
-              {/* Phone */}
-              <a
-                href={`tel:${siteConfig.phone[0]}`}
-                className="flex items-center gap-1.5 text-muted hover:text-primary transition-colors focus-ring rounded-md py-0.5"
-                title={t('header.call_phone', "Telefon orqali bog'lanish")}
-              >
-                <Phone className="w-3 h-3 text-muted shrink-0" aria-hidden="true" />
-                <span className="hidden md:inline font-normal">{siteConfig.phone[0]}</span>
-              </a>
-
-              {/* Email */}
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="hidden sm:flex items-center gap-1.5 text-muted hover:text-primary transition-colors focus-ring rounded-md py-0.5"
-                title={t('header.send_email', 'Elektron pochta')}
-              >
-                <Mail className="w-3 h-3 text-muted shrink-0" aria-hidden="true" />
-                <span className="hidden lg:inline font-normal">{siteConfig.email}</span>
-              </a>
-
-              {/* Map Location */}
-              <a
-                href={siteConfig.map_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-muted hover:text-primary transition-colors focus-ring rounded-md py-0.5"
-                title={t('header.open_map', 'Google Maps xaritasida ochish')}
-              >
-                <MapPin className="w-3 h-3 text-muted shrink-0" aria-hidden="true" />
-                <span className="hidden sm:inline font-normal">{siteConfig.map_title}</span>
-              </a>
-
-              {/* Khiva 360 Virtual Tour */}
-              <a
-                href={siteConfig.khiva_360}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-primary hover:text-primary-hover font-medium transition-colors focus-ring rounded-md py-0.5"
-                title={t('header.khiva_360_title', 'Xiva shahriga 360° virtual sayohat')}
-              >
-                <Compass className="w-3 h-3 shrink-0" aria-hidden="true" />
-                <span>Khiva 360°</span>
-              </a>
-            </div>
-
-            {/* Right Utilities: Accessibility & Multi-language Switchers */}
-            <div className="flex items-center gap-1.5">
-              {/* Accessibility Settings Dropdown Modal */}
-              <AccessibilityModal />
-
-              <span className="w-[1px] h-3 bg-border shrink-0" aria-hidden="true" />
-
-              {/* Multi-language Dropdown Switcher */}
-              <LanguageDropdown />
-            </div>
-
-          </div>
-        </div>
-      </div>
-
-      {/* ================= MAIN NAVIGATION ROW (STICKY) ================= */}
+      {/* ================= MAIN NAVIGATION ROW ================= */}
       <header
-        className={`sticky top-0 left-0 right-0 z-50 transition-all duration-300 bg-card surface-panel ${
-          isScrolled
-            ? 'shadow-md border-b border-border'
-            : 'shadow-sm border-b border-border'
+        className={`${
+          isHomePage ? 'fixed' : 'sticky'
+        } top-0 left-0 right-0 z-50 transition-all duration-300 backdrop-blur-md ${
+          isHomePage && !isScrolled
+            ? 'bg-card/40 border-b border-white/20 dark:border-white/10'
+            : isScrolled
+              ? 'bg-card/95 shadow-md border-b border-border'
+              : 'bg-card shadow-sm border-b border-border'
         }`}
       >
         <div className="container max-w-7xl mx-auto px-4 sm:px-6">
@@ -194,8 +129,15 @@ export const Header = () => {
               })}
             </nav>
 
-            {/* Right User Auth Action (Prominent & Distinct Standalone CTA) */}
-            <div className="flex items-center gap-2">
+            {/* Right Utilities & User Auth Action */}
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              <div className="flex items-center gap-1 sm:gap-1.5">
+                <AccessibilityModal />
+                <LanguageDropdown />
+              </div>
+
+              <span className="w-[1px] h-5 bg-border shrink-0 mx-0.5 sm:mx-1" aria-hidden="true" />
+
               {user ? (
                 <div className="relative" ref={userMenuRef}>
                   <button
@@ -255,7 +197,7 @@ export const Header = () => {
               ) : (
                 <Link
                   to="/login"
-                  className="button-primary group gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm focus-ring"
+                  className="button-primary group gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm border border-transparent focus-ring shrink-0"
                   title={t('ui.login', 'Kirish')}
                 >
                   <CircleUser className="w-4 h-4 shrink-0 stroke-[2.3]" aria-hidden="true" />

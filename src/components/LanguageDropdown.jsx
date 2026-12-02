@@ -1,7 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { siteConfig } from '../config/siteConfig';
-import { ChevronDown } from 'lucide-react';
 
 export const LanguageDropdown = () => {
   const { t, i18n } = useTranslation();
@@ -32,10 +31,10 @@ export const LanguageDropdown = () => {
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`flex items-center gap-1.5 py-1 px-2 rounded-lg transition-colors text-[11px] font-medium cursor-pointer focus-ring ${
+        className={`inline-flex items-center justify-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-bold border transition-colors cursor-pointer focus-ring shrink-0 ${
           isOpen
-            ? 'text-primary bg-primary/10'
-            : 'text-muted hover:text-primary hover:bg-primary/10'
+            ? 'bg-accent text-accent-foreground border-accent'
+            : 'border-border text-content hover:bg-primary/10 hover:border-primary/40'
         }`}
         title={t('ui.change_language', 'Tilni tanlash')}
         aria-label={t('ui.change_language', 'Tilni tanlash')}
@@ -45,15 +44,10 @@ export const LanguageDropdown = () => {
         <img
           src={currentLang.flag}
           alt={currentLang.code}
-          className="w-4 h-2.5 object-cover rounded-xs shadow-xs ring-1 ring-border shrink-0"
+          className="w-4 h-4 object-cover rounded-full shadow-xs ring-1 ring-border shrink-0"
         />
-        <span className="font-bold tracking-wide text-content">{currentLang.label}</span>
-        <ChevronDown
-          className={`w-3 h-3 transition-transform duration-200 ${
-            isOpen ? 'rotate-180 text-primary' : 'text-muted'
-          }`}
-          aria-hidden="true"
-        />
+        <span className="sm:hidden tracking-wide">{currentLang.short}</span>
+        <span className="hidden sm:inline tracking-wide">{currentLang.label}</span>
       </button>
 
       {isOpen && (
@@ -71,7 +65,7 @@ export const LanguageDropdown = () => {
                   onClick={() => handleSelectLang(item)}
                   className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all text-left cursor-pointer focus-ring ${
                     isSelected
-                      ? 'bg-primary/15 text-primary font-bold border border-primary/30'
+                      ? 'bg-accent text-accent-foreground font-bold border border-accent'
                       : 'text-content hover:bg-body border border-transparent'
                   }`}
                   role="option"

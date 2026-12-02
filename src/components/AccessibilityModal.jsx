@@ -31,7 +31,7 @@ export const AccessibilityModal = () => {
       <button
         onClick={() => setIsOpen(!isOpen)}
         title={t("ui.accessibility", "Maxsus imkoniyatlar")}
-        className={`py-1 px-1.5 rounded-lg transition-colors flex items-center justify-center cursor-pointer focus-ring ${
+        className={`p-2 rounded-xl transition-colors flex items-center justify-center cursor-pointer focus-ring ${
           isOpen || grayscale
             ? "text-primary bg-primary/10"
             : "text-muted hover:text-primary hover:bg-primary/10"
@@ -40,7 +40,7 @@ export const AccessibilityModal = () => {
         aria-expanded={isOpen}
         aria-haspopup="dialog"
       >
-        <Eye className="w-4 h-4 stroke-[2]" aria-hidden="true" />
+        <Eye className="w-4 h-4 sm:w-[18px] sm:h-[18px] stroke-[2]" aria-hidden="true" />
       </button>
 
       {isOpen && (

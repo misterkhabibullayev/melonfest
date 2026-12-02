@@ -3,7 +3,6 @@ import { Play, ChevronRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { CountdownTimer } from "./CountdownTimer";
 import { VideoPlayerModal } from "./VideoPlayerModal";
 
 const heroContainer = {
@@ -32,64 +31,55 @@ export const HeroSection = () => {
 
   return (
     <>
-      <section className="relative overflow-hidden py-10 sm:py-16 lg:py-20 min-h-[540px] lg:min-h-[600px] flex items-center">
-        {/* Full Section Background Image with Left-to-Right Gradient Overlay */}
+      <section className="relative overflow-hidden min-h-screen pt-24 pb-16 sm:pt-28 sm:pb-20 flex items-center">
+        {/* Full Section Background Video */}
         <div className="absolute inset-0 z-0">
-          <picture>
-            <source srcSet="/media/qovunsaylihero.jpeg" type="image/webp" />
-            <img
-              src="/media/qovunsaylihero.jpeg"
-              alt={t(
-                "hero.bg_alt",
-                "Qovun sayli festivali va Xiva Ichan Qal'a manzarasi",
-              )}
-              className="w-full h-full object-cover object-right lg:object-center"
-              loading="eager"
-              fetchpriority="high"
-            />
-          </picture>
-          {/* Left-to-right gradient: dark on the left for maximum readability, fading to transparent on the right */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#14180F] to-[#14180F]/35 sm:via-[#14180F]/55 sm:to-transparent" />
-          {/* Bottom transition gradient to smoothly connect with next section */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#14180F] via-transparent to-[#14180F]/25" />
-
-          {/* Warm decorative brand glow */}
-          <div
-            className="absolute top-1/3 left-10 w-[500px] h-[350px] bg-accent/15 rounded-full blur-[140px] pointer-events-none"
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            poster="/media/qovunsaylihero.jpeg"
+            className="w-full h-full object-cover object-center"
             aria-hidden="true"
-          />
+          >
+            <source src="/media/videos/herovideo1.mp4" type="video/mp4" />
+          </video>
         </div>
 
         <div className="container max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
           <motion.div
-            className="text-left max-w-3xl space-y-5"
+            className="text-left max-w-2xl space-y-5 sm:space-y-6"
             variants={heroContainer}
             initial="hidden"
             animate="visible"
           >
             <motion.h1
               variants={heroItem}
-              className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-snug sm:leading-tight text-white drop-shadow-md"
+              className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)]"
             >
               {t("main.title")}
             </motion.h1>
 
             <motion.p
               variants={heroItem}
-              className="text-sm sm:text-base text-white/80 max-w-2xl leading-relaxed drop-shadow-sm font-normal"
+              className="text-sm sm:text-base lg:text-lg text-white/95 max-w-xl leading-relaxed font-normal drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)]"
             >
-              {t("main.description")}
+              {t(
+                "hero.subtitle",
+                "Qadimiy Xivada mazali qovunlar, milliy madaniyat va mehmondo‘stlik bayrami.",
+              )}
             </motion.p>
 
             {/* Action Buttons: Festival haqida (Video Modal trigger) & Biz haqimizda */}
             <motion.div
               variants={heroItem}
-              className="flex flex-wrap items-center justify-start gap-3 sm:gap-4 pt-2"
+              className="flex flex-wrap items-center justify-start gap-3 sm:gap-4 pt-1"
             >
               <button
                 type="button"
                 onClick={() => setIsVideoOpen(true)}
-                className="button-primary relative gap-2 px-6 py-2.5 text-sm sm:text-base rounded-xl focus-ring"
+                className="button-primary relative gap-2 px-6 py-2.5 text-sm sm:text-base rounded-xl shadow-sm focus-ring"
                 title={t(
                   "hero.about_festival_title",
                   "Festival haqida videoni ko'rish",
@@ -105,7 +95,7 @@ export const HeroSection = () => {
 
               <Link
                 to="/about"
-                className="relative inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm sm:text-base font-semibold text-white hover:text-[#14180F] bg-white/10 hover:bg-accent border border-white/25 hover:border-accent backdrop-blur-md rounded-xl cursor-pointer focus-ring transition-colors duration-300"
+                className="relative inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm sm:text-base font-semibold text-content dark:text-white hover:text-[#14180F] bg-surface/80 dark:bg-white/10 hover:bg-accent dark:hover:bg-accent border border-border dark:border-white/25 hover:border-accent dark:hover:border-accent backdrop-blur-md rounded-xl cursor-pointer focus-ring transition-colors duration-300"
                 title={t(
                   "hero.about_us_title",
                   "Festival haqida batafsil ma'lumot olish",
@@ -120,11 +110,6 @@ export const HeroSection = () => {
                 </span>
                 <ChevronRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </Link>
-            </motion.div>
-
-            {/* Countdown to August 7 Timer (Left Side) */}
-            <motion.div variants={heroItem} className="pt-4 max-w-lg sm:max-w-xl">
-              <CountdownTimer />
             </motion.div>
           </motion.div>
         </div>
