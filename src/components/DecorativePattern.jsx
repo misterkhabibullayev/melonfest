@@ -94,6 +94,7 @@ export const GirihPattern = ({ className = '', id = 'khiva-ornament' }) => {
 
 /**
  * Symmetrical Khiva-inspired ornamental flourish for flanking section titles.
+ * Tallest (matching heading height) and boldest beside the title, tapering finer outward.
  */
 export const TitleOrnament = ({ side = 'left', className = '' }) => {
   const gradId = `title-ornament-fade-${side}`;
@@ -101,41 +102,66 @@ export const TitleOrnament = ({ side = 'left', className = '' }) => {
   return (
     <svg
       className={`pointer-events-none select-none shrink-0 ${side === 'right' ? '-scale-x-100' : ''} ${className}`}
-      viewBox="0 0 140 32"
+      viewBox="0 0 160 48"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
       <defs>
-        <linearGradient id={gradId} x1="0" y1="16" x2="54" y2="16" gradientUnits="userSpaceOnUse">
+        <linearGradient id={gradId} x1="2" y1="24" x2="58" y2="24" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="currentColor" stopOpacity="0" />
-          <stop offset="100%" stopColor="currentColor" stopOpacity="0.7" />
+          <stop offset="100%" stopColor="currentColor" stopOpacity="0.75" />
         </linearGradient>
       </defs>
 
       <g stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-        {/* Tapering outer line */}
-        <path d="M2 16 H54" stroke={`url(#${gradId})`} strokeWidth="1.3" />
+        {/* Fine fading outer line */}
+        <path d="M2 24 H58" stroke={`url(#${gradId})`} strokeWidth="1" />
 
-        {/* Small outer bud */}
-        <circle cx="54" cy="16" r="2.2" fill="currentColor" fillOpacity="0.5" strokeWidth="1" />
+        {/* Tiny outer bud */}
+        <circle cx="60" cy="24" r="1.5" fill="currentColor" fillOpacity="0.5" stroke="none" />
 
-        {/* Islimi curved tendrils */}
-        <path d="M74 12 C67 4 56 5 52 11" strokeWidth="1.2" />
-        <path d="M74 20 C67 28 56 27 52 21" strokeWidth="1.2" />
-
-        {/* Pointed Khiva bodom / mehrob motif */}
-        <path d="M62 16 C75 6 95 6 112 16 C95 26 75 26 62 16 Z" strokeWidth="1.5" />
-        <path d="M74 16 C83 10 95 10 103 16 C95 22 83 22 74 16 Z" strokeWidth="1.1" />
-
-        {/* Inner rosette jewel closest to the title */}
+        {/* Small Khiva diamond */}
         <path
-          d="M118 16 L125 10.5 L132 16 L125 21.5 Z"
+          d="M66 24 L72 20 L78 24 L72 28 Z"
           fill="currentColor"
-          fillOpacity="0.22"
+          fillOpacity="0.14"
+          strokeWidth="1.05"
+        />
+
+        {/* Medium stepping bodom motif */}
+        <path
+          d="M82 24 C88 17 100 17 106 24 C100 31 88 31 82 24 Z"
+          fill="currentColor"
+          fillOpacity="0.16"
           strokeWidth="1.3"
         />
-        <circle cx="136" cy="16" r="1.6" fill="currentColor" stroke="none" />
+        <circle cx="94" cy="24" r="1.4" fill="currentColor" fillOpacity="0.65" stroke="none" />
+
+        {/* Tall sweeping Khiva Islimiy wings matching heading height on the title side */}
+        <path
+          d="M108 21 C116 10 132 4 150 4 C155 4 157 7 154 10 C151 12.5 147 10.5 148 8"
+          strokeWidth="1.6"
+        />
+        <path
+          d="M108 27 C116 38 132 44 150 44 C155 44 157 41 154 38 C151 35.5 147 37.5 148 40"
+          strokeWidth="1.6"
+        />
+
+        {/* Large central Khiva mehrob / bodom crown closest to the title */}
+        <path
+          d="M112 24 C123 11 143 11 156 24 C143 37 123 37 112 24 Z"
+          fill="currentColor"
+          fillOpacity="0.18"
+          strokeWidth="1.75"
+        />
+        <path d="M121 24 C128 16 140 16 147 24 C140 32 128 32 121 24 Z" strokeWidth="1.25" />
+        <path
+          d="M129 24 L134 19.5 L139 24 L134 28.5 Z"
+          fill="currentColor"
+          fillOpacity="0.5"
+          strokeWidth="1"
+        />
       </g>
     </svg>
   );

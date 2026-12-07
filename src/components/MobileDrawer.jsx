@@ -4,6 +4,7 @@ import { NavLink, Link } from 'react-router-dom';
 import { siteConfig } from '../config/siteConfig';
 import { useAccessibility } from '../context/AccessibilityContext';
 import { useAuth } from '../context/AuthContext';
+import { FlagIcon } from './FlagIcon';
 import { 
   X, 
   Phone, 
@@ -225,7 +226,7 @@ export const MobileDrawer = ({ isOpen, onClose }) => {
                   title={l.label}
                   aria-label={l.label}
                 >
-                  <img src={l.flag} alt="" aria-hidden="true" className="w-4 h-3 rounded-sm object-cover" />
+                  <FlagIcon code={l.code} className="w-5 h-5 shrink-0" />
                   <span>{l.short}</span>
                 </button>
               ))}

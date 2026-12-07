@@ -2,7 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { Play, ChevronRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import { VideoPlayerModal } from "./VideoPlayerModal";
 
 const heroContainer = {
@@ -29,36 +35,89 @@ export const HeroSection = () => {
   const { t } = useTranslation();
   const [isVideoOpen, setIsVideoOpen] = useState(false);
   const videoRef = useRef(null);
+  const sectionRef = useRef(null);
+  const shouldReduceMotion = useReducedMotion();
 
-  useEffect(() => {
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  const springConfig = { stiffness: 110, damping: 16, mass: 0.6 };
+  const smoothX = useSpring(mouseX, springConfig);
+  const smoothY = useSpring(mouseY, springConfig);
+
+  const imageX = useTransform(smoothX, [-0.5, 0.5], [-14, 14]);
+  const imageY = useTransform(smoothY, [-0.5, 0.5], [-10, 10]);
+  const imageRotateY = useTransform(smoothX, [-0.5, 0.5], [-1.5, 1.5]);
+  const imageRotateX = useTransform(smoothY, [-0.5, 0.5], [1.2, -1.2]);
+
+  const handleMouseMove = (event) => {
+    if (shouldReduceMotion || !sectionRef.current) return;
+    const rect = sectionRef.current.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const normalizedX = Math.max(
+      -0.5,
+      Math.min(0.5, (event.clientX - rect.left) / rect.width - 0.5),
+    );
+    const normalizedY = Math.max(
+      -0.5,
+      Math.min(0.5, (event.clientY - rect.top) / rect.height - 0.5),
+    );
+    mouseX.set(normalizedX);
+    mouseY.set(normalizedY);
+  };
+
+  const handleMouseLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
+  const tryPlay = () => {
     const video = videoRef.current;
     if (!video) return;
-    // React doesn't always serialize the muted attribute before autoplay check
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
     video.defaultMuted = true;
     video.muted = true;
-    const playPromise = video.play();
-    if (playPromise !== undefined) {
-      playPromise.catch(() => {});
+    if (video.paused) {
+      const playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {});
+      }
     }
+  };
+
+  useEffect(() => {
+    tryPlay();
   }, []);
 
   return (
     <>
-      <section className="relative overflow-hidden min-h-screen pt-24 pb-16 sm:pt-28 sm:pb-20 flex items-center">
-        {/* Full Section Background Video */}
-        <div className="absolute inset-0 z-0">
-          <video
-            ref={videoRef}
-            src="/media/videos/herovideo1.mp4"
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="auto"
-            poster="/media/qovunsaylihero.jpeg"
-            className="w-full h-full object-cover object-center"
-            aria-hidden="true"
+      <section
+        ref={sectionRef}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        className="relative overflow-hidden min-h-screen pt-24 pb-16 sm:pt-28 sm:pb-20 flex items-center"
+      >
+        {/* Full Section Background Image */}
+        <div className="absolute inset-0 z-0 pointer-events-none">
+          <motion.img
+            src="/media/qovunsaylihero.jpeg"
+            alt=""
+            className="w-full h-full object-cover will-change-transform"
+            style={
+              shouldReduceMotion
+                ? undefined
+                : {
+                    x: imageX,
+                    y: imageY,
+                    rotateX: imageRotateX,
+                    rotateY: imageRotateY,
+                    scale: 1.08,
+                    transformPerspective: 1200,
+                  }
+            }
           />
+          <div className="absolute inset-0 bg-black/15" aria-hidden="true" />
         </div>
 
         <div className="container max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
@@ -70,14 +129,14 @@ export const HeroSection = () => {
           >
             <motion.h1
               variants={heroItem}
-              className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)]"
+              className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white drop-shadow-md"
             >
               {t("main.title")}
             </motion.h1>
 
             <motion.p
               variants={heroItem}
-              className="text-sm sm:text-base lg:text-lg text-white/95 max-w-xl leading-relaxed font-normal drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)]"
+              className="text-sm sm:text-base lg:text-lg text-white/90 max-w-xl leading-relaxed font-normal drop-shadow-sm"
             >
               {t(
                 "hero.subtitle",

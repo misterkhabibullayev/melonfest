@@ -1,8 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { siteConfig } from '../config/siteConfig';
+import { FlagIcon } from './FlagIcon';
 
-export const LanguageDropdown = () => {
+export const LanguageDropdown = ({ isOverHero = false }) => {
   const { t, i18n } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
@@ -34,18 +35,16 @@ export const LanguageDropdown = () => {
         className={`inline-flex items-center justify-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-bold border transition-colors cursor-pointer focus-ring shrink-0 ${
           isOpen
             ? 'bg-accent text-accent-foreground border-accent'
-            : 'border-border text-content hover:bg-primary/10 hover:border-primary/40'
+            : isOverHero
+              ? 'border-white/30 bg-white/10 text-white hover:bg-white/20 hover:border-white/50'
+              : 'border-border text-content hover:bg-primary/10 hover:border-primary/40'
         }`}
         title={t('ui.change_language', 'Tilni tanlash')}
         aria-label={t('ui.change_language', 'Tilni tanlash')}
         aria-expanded={isOpen}
         aria-haspopup="listbox"
       >
-        <img
-          src={currentLang.flag}
-          alt={currentLang.code}
-          className="w-4 h-4 object-cover rounded-full shadow-xs ring-1 ring-border shrink-0"
-        />
+        <FlagIcon code={currentLang.code} className="w-5 h-5 shrink-0" />
         <span className="sm:hidden tracking-wide">{currentLang.short}</span>
         <span className="hidden sm:inline tracking-wide">{currentLang.label}</span>
       </button>
@@ -74,11 +73,7 @@ export const LanguageDropdown = () => {
                   aria-selected={isSelected}
                 >
                   <div className="flex items-center gap-2.5">
-                    <img
-                      src={item.flag}
-                      alt={item.code}
-                      className="w-5 h-3.5 object-cover rounded-sm shadow-sm ring-1 ring-border"
-                    />
+                    <FlagIcon code={item.code} className="w-5 h-5 shrink-0" />
                     <span className="font-medium">{item.label}</span>
                   </div>
                 </button>

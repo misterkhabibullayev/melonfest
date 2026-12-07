@@ -64,14 +64,14 @@ export const AboutSection = () => {
           <div className="inline-flex items-center justify-center gap-3 sm:gap-5">
             <TitleOrnament
               side="left"
-              className="w-12 sm:w-24 lg:w-28 h-6 sm:h-7 text-primary/75 dark:text-accent/80"
+              className="w-16 sm:w-28 lg:w-36 h-8 sm:h-10 lg:h-12 text-primary/75 dark:text-accent/80"
             />
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-content leading-tight">
               {t('navlinks.about', 'Biz haqimizda')}
             </h2>
             <TitleOrnament
               side="right"
-              className="w-12 sm:w-24 lg:w-28 h-6 sm:h-7 text-primary/75 dark:text-accent/80"
+              className="w-16 sm:w-28 lg:w-36 h-8 sm:h-10 lg:h-12 text-primary/75 dark:text-accent/80"
             />
           </div>
 
@@ -149,7 +149,7 @@ export const AboutSection = () => {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.3 }}
-              className="text-sm sm:text-base leading-relaxed text-content"
+              className="text-sm sm:text-base leading-relaxed text-content text-justify"
             >
               {t(
                 'about.info1',
