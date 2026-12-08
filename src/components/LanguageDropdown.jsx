@@ -35,9 +35,7 @@ export const LanguageDropdown = ({ isOverHero = false }) => {
         className={`inline-flex items-center justify-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-bold border transition-colors cursor-pointer focus-ring shrink-0 ${
           isOpen
             ? 'bg-accent text-accent-foreground border-accent'
-            : isOverHero
-              ? 'border-white/30 bg-white/10 text-white hover:bg-white/20 hover:border-white/50'
-              : 'border-border text-content hover:bg-primary/10 hover:border-primary/40'
+            : 'border-border text-content hover:bg-primary/10 hover:border-primary/40'
         }`}
         title={t('ui.change_language', 'Tilni tanlash')}
         aria-label={t('ui.change_language', 'Tilni tanlash')}

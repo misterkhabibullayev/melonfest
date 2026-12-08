@@ -51,8 +51,8 @@ export const CountdownTimer = () => {
   return (
     <div className="flex flex-col gap-3">
       {/* Title Badge */}
-      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs sm:text-sm font-semibold shadow-sm w-fit">
-        <span className="font-bold text-white tracking-wide">{t('hero.countdown_title', 'Festival boshlanadi')}:</span>
+      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-card/85 backdrop-blur-md border border-border text-xs sm:text-sm font-semibold shadow-sm w-fit">
+        <span className="font-bold text-content tracking-wide">{t('hero.countdown_title', 'Festival boshlanadi')}:</span>
       </div>
 
       {/* 4 Distinct Standalone Unit Cards (card animation only, no number countup) */}
@@ -65,15 +65,15 @@ export const CountdownTimer = () => {
             transition={{ duration: 0.45, delay: 0.22 + idx * 0.07, ease: [0.22, 1, 0.36, 1] }}
             whileHover={{ y: -3 }}
             whileTap={{ scale: 0.98 }}
-            className="flex flex-col items-center justify-center py-2.5 px-2 sm:py-3.5 sm:px-3 rounded-2xl bg-white/[0.08] hover:bg-white/[0.14] backdrop-blur-md border border-white/15 hover:border-accent/60 transition-colors shadow-md group min-w-0 cursor-default"
+            className="flex flex-col items-center justify-center py-2.5 px-2 sm:py-3.5 sm:px-3 rounded-2xl bg-card/85 hover:bg-card backdrop-blur-md border border-border hover:border-accent/60 transition-colors shadow-sm group min-w-0 cursor-default"
           >
             <div
-              className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white font-timer tracking-tight leading-none"
+              className="text-2xl sm:text-3xl lg:text-4xl font-bold text-content font-timer tracking-tight leading-none"
               style={{ fontFamily: "'Space Mono', monospace" }}
             >
               {String(unit.value).padStart(2, '0')}
             </div>
-            <div className="text-[11px] sm:text-xs font-semibold text-white/75 uppercase tracking-wider mt-1.5 sm:mt-2">
+            <div className="text-[11px] sm:text-xs font-semibold text-muted uppercase tracking-wider mt-1.5 sm:mt-2">
               {unit.label}
             </div>
           </motion.div>

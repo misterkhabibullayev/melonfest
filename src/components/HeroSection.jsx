@@ -96,47 +96,26 @@ export const HeroSection = () => {
         ref={sectionRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        className="relative overflow-hidden min-h-screen pt-24 pb-16 sm:pt-28 sm:pb-20 flex items-center"
+        className="relative overflow-hidden min-h-screen pt-24 flex items-center"
       >
-        {/* Full Section Background Image */}
-        <div className="absolute inset-0 z-0 pointer-events-none">
-          <motion.img
-            src="/media/qovunsaylihero.jpeg"
-            alt=""
-            className="w-full h-full object-cover will-change-transform"
-            style={
-              shouldReduceMotion
-                ? undefined
-                : {
-                    x: imageX,
-                    y: imageY,
-                    rotateX: imageRotateX,
-                    rotateY: imageRotateY,
-                    scale: 1.08,
-                    transformPerspective: 1200,
-                  }
-            }
-          />
-          <div className="absolute inset-0 bg-black/15" aria-hidden="true" />
-        </div>
 
-        <div className="container max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+        <div className="container max-w-7xl mx-auto px-4 sm:px-6 relative z-10 flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-12">
           <motion.div
-            className="text-left max-w-2xl space-y-5 sm:space-y-6"
+            className="text-left max-w-2xl space-y-6 sm:space-y-8"
             variants={heroContainer}
             initial="hidden"
             animate="visible"
           >
             <motion.h1
               variants={heroItem}
-              className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white drop-shadow-md"
+              className="text-3xl sm:text-4xl lg:text-5xl xl:text-[52px] font-extrabold tracking-tight leading-[1.15] text-content drop-shadow-md"
             >
               {t("main.title")}
             </motion.h1>
 
             <motion.p
               variants={heroItem}
-              className="text-sm sm:text-base lg:text-lg text-white/90 max-w-xl leading-relaxed font-normal drop-shadow-sm"
+              className="text-base sm:text-lg lg:text-xl text-content/85 max-w-xl leading-relaxed font-normal drop-shadow-sm"
             >
               {t(
                 "hero.subtitle",
@@ -147,12 +126,12 @@ export const HeroSection = () => {
             {/* Action Buttons: Festival haqida (Video Modal trigger) & Biz haqimizda */}
             <motion.div
               variants={heroItem}
-              className="flex flex-wrap items-center justify-start gap-3 sm:gap-4 pt-1"
+              className="flex flex-wrap items-center justify-start gap-4 sm:gap-5 pt-2"
             >
               <button
                 type="button"
                 onClick={() => setIsVideoOpen(true)}
-                className="button-primary relative gap-2 px-6 py-2.5 text-sm sm:text-base rounded-xl shadow-sm focus-ring"
+                className="button-primary relative gap-2.5 px-7 py-3 text-sm sm:text-base rounded-xl shadow-sm focus-ring"
                 title={t(
                   "hero.about_festival_title",
                   "Festival haqida videoni ko'rish",
@@ -168,7 +147,7 @@ export const HeroSection = () => {
 
               <Link
                 to="/about"
-                className="relative inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm sm:text-base font-semibold text-content dark:text-white hover:text-[#14180F] bg-surface/80 dark:bg-white/10 hover:bg-accent dark:hover:bg-accent border border-border dark:border-white/25 hover:border-accent dark:hover:border-accent backdrop-blur-md rounded-xl cursor-pointer focus-ring transition-colors duration-300"
+                className="relative inline-flex items-center justify-center gap-2.5 px-7 py-3 text-sm sm:text-base font-semibold text-content hover:text-[#14180F] bg-surface/80 dark:bg-white/10 hover:bg-accent dark:hover:bg-accent border border-border dark:border-white/25 hover:border-accent dark:hover:border-accent backdrop-blur-md rounded-xl cursor-pointer focus-ring transition-colors duration-300"
                 title={t(
                   "hero.about_us_title",
                   "Festival haqida batafsil ma'lumot olish",
@@ -185,6 +164,22 @@ export const HeroSection = () => {
               </Link>
             </motion.div>
           </motion.div>
+
+          <div className="relative shrink-0 w-[300px] sm:w-[360px] lg:w-[410px] xl:w-[470px] -mb-17">
+            <img
+              src="/media/heroimage.png"
+              alt={t("hero.elder_alt", "Qovun ushlagan Xiva oqsoqoli")}
+              className="w-full h-auto block select-none"
+            />
+            <div
+              className="pointer-events-none select-none absolute left-[6.5%] top-[9%] w-[30%] h-[20%] flex items-center justify-center px-2 text-center -rotate-3"
+              aria-hidden="true"
+            >
+              <span className="font-display font-extrabold text-[#9A5B13] text-[11px] sm:text-[12.5px] lg:text-[14px] xl:text-[15px] leading-[1.15] tracking-tight">
+                {t("hero.bubble_text", "Keling, qovundan oling!")}
+              </span>
+            </div>
+          </div>
         </div>
       </section>
 

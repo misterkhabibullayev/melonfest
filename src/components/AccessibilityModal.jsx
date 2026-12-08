@@ -32,13 +32,9 @@ export const AccessibilityModal = ({ isOverHero = false }) => {
         onClick={() => setIsOpen(!isOpen)}
         title={t("ui.accessibility", "Maxsus imkoniyatlar")}
         className={`p-2 rounded-xl transition-colors flex items-center justify-center cursor-pointer focus-ring ${
-          isOverHero
-            ? isOpen || grayscale
-              ? "text-white bg-white/20"
-              : "text-white/90 hover:text-white hover:bg-white/15"
-            : isOpen || grayscale
-              ? "text-primary bg-primary/10"
-              : "text-muted hover:text-primary hover:bg-primary/10"
+          isOpen || grayscale
+            ? "text-primary bg-primary/10"
+            : "text-muted hover:text-primary hover:bg-primary/10"
         }`}
         aria-label={t("ui.accessibility", "Maxsus imkoniyatlar")}
         aria-expanded={isOpen}
