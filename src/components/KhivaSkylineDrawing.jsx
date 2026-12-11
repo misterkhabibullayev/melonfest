@@ -15,7 +15,7 @@ export const KhivaSkylineDrawing = ({ className = '' }) => {
       <svg
         viewBox="0 0 1440 310"
         fill="none"
-        preserveAspectRatio="xMinYMax slice"
+        preserveAspectRatio="xMinYMax meet"
         xmlns="http://www.w3.org/2000/svg"
         className="w-full h-full block"
       >

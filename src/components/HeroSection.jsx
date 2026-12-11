@@ -90,7 +90,7 @@ export const HeroSection = () => {
     <>
       <section className="relative overflow-hidden min-h-[100svh] lg:h-[100svh] lg:min-h-[650px] lg:max-h-[980px] pt-24 pb-28 sm:pb-32 lg:pb-0 flex items-center">
         {/* Anchored Khiva Ichan Qala architectural line drawing flush on the exact bottom edge of the hero viewport */}
-        <KhivaSkylineDrawing className="absolute inset-x-0 bottom-0 z-[1] h-[150px] sm:h-[200px] lg:h-[265px] xl:h-[305px] text-[#5A5430]/42 dark:text-[#F2C14E]/38" />
+        <KhivaSkylineDrawing className="absolute inset-x-0 -bottom-4 sm:-bottom-5 lg:-bottom-6 xl:-bottom-7 z-[1] h-[150px] sm:h-[200px] lg:h-[265px] xl:h-[305px] origin-bottom-left scale-[0.88] text-[#5A5430]/42 dark:text-[#F2C14E]/38" />
 
         <div className="container max-w-7xl mx-auto px-4 sm:px-6 relative z-10 h-full flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-12">
           <motion.div
