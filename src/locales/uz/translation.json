@@ -14,9 +14,23 @@
     "description": "Xiva qovunlar jannatiga xush kelibsiz! Har yili qadimiy Xivada o‘tkaziladigan Qovun Sayli – bu mazali qovunlar, milliy madaniyat va mehmondo‘stlikni aks ettiruvchi betakror festival!"
   },
   "about": {
+    "subtitle": "Qadimiy Xiva zaminida asrlar davomida sayqal topgan polizchilik san'ati, milliy madaniyat va samimiy mehmondo'stlik bayrami.",
     "info1": "Har yili qadimiy Xiva shahrining Ichan qal’asi bag‘rida o‘tkaziladigan Qovun Sayli – bu nafaqat shirin qovunlarning ko‘rgazmasi, balki asrlar davomida sayqal topgan milliy an’analar, mehmondo‘stlik va dehqonchilik madaniyatining yorqin ifodasidir.",
     "info2": "Festival yildan yilga kengayib, nafaqat O‘zbekistonning turli hududlaridan, balki chet ellardan ham minglab mehmonlarni birlashtirmoqda. Bu yerda eng mazali qovunlarning nodir navlari taqdim etilib, har bir mehmon ularning betakror ta’mini tatib ko‘rish imkoniyatiga ega bo‘ladi. Shuningdek, festival doirasida milliy an’analarga asoslangan turli ko‘ngilochar dasturlar, xalq o‘yinlari, konsertlar va bozorlar tashkil etiladi.",
-    "info3": "Qovun Sayli – bu shunchaki festival emas, balki qadimiy Xivaning mehmondo‘stligini, uning boy madaniyatini va bebaho dehqonchilik merosini his qilish uchun noyob imkoniyatdir. Har yili biz bu festivalni yanada kengroq nishonlashga harakat qilamiz va sizni ham shu ulkan bayramga taklif qilamiz!"
+    "info3": "Qovun Sayli – bu shunchaki festival emas, balki qadimiy Xivaning mehmondo‘stligini, uning boy madaniyatini va bebaho dehqonchilik merosini his qilish uchun noyob imkoniyatdir. Har yili biz bu festivalni yanada kengroq nishonlashga harakat qilamiz va sizni ham shu ulkan bayramga taklif qilamiz!",
+    "read_more": "Batafsil tanishish",
+    "read_more_title": "Festival haqida to'liq ma'lumot olish",
+    "highlights": [
+      "3000+ yillik Xorazm polizchilik merosi",
+      "Mahalliy va xorijiy mehmonlar hamda delegatsiyalar",
+      "Jonli folklor, konsertlar va qovun degustatsiyasi"
+    ],
+    "photo_main_badge": "Ichan Qal'a • Xiva",
+    "photo_main_caption": "Ochiq osmon ostidagi gala sahna",
+    "photo_melons_caption": "Nodir shirin qovun navlari",
+    "photo_pavilions_caption": "Festival pavilonlari va yarmarka",
+    "eyebrow": "Xiva • Xalqaro madaniy festival",
+    "heritage_label": "Yillik meros"
   },
   "section": {
     "melons_types": "Qovun navlari",
@@ -485,7 +499,21 @@
     "about_festival": "Festival haqida",
     "about_festival_title": "Festival dasturi va ma'lumotlari bilan tanishish",
     "about_us": "Biz haqimizda",
+    "elder_alt": "Qovun ushlagan Xiva oqsoqoli",
     "bubble_text": "Keling, qovundan oling!",
+    "bubble_texts": [
+      "Keling, qovundan oling!",
+      "Qovun sayliga marhamat!",
+      "Xorazmning asal qovuni!",
+      "Xivaga xush kelibsiz!",
+      "Asaldek shirin qovunlar!"
+    ],
+    "badge_date_title": "Iyul – Avgust",
+    "badge_date_sub": "Xiva, O'zbekiston",
+    "badge_varieties_title": "160+ Qovun navi",
+    "badge_varieties_sub": "Xorazm shirin hosili",
+    "badge_entry_title": "Bepul kirish",
+    "badge_entry_sub": "Arda Xiva • Ichan Qal'a",
     "badge_dynamic": "7-8-9-avgust, Khiva{{year}}",
     "countdown_title": "Festival boshlanadi",
     "days": "Kun",

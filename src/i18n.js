@@ -18,19 +18,26 @@ const resources = {
 };
 
 // Detect saved language or initial url param if any
-const savedLang = localStorage.getItem('i18nextLng') || 'uz';
-const validLangs = ['uz', 'ru', 'en'];
-const initialLang = validLangs.includes(savedLang) ? savedLang : 'uz';
+const savedLang = localStorage.getItem('i18nextLng') || 'en';
+const validLangs = ['en', 'uz', 'ru'];
+const initialLang = validLangs.includes(savedLang) ? savedLang : 'en';
 
 i18n
   .use(initReactI18next)
   .init({
     resources,
     lng: initialLang,
-    fallbackLng: 'uz',
+    fallbackLng: 'en',
     interpolation: {
       escapeValue: false,
     },
   });
+
+if (typeof document !== 'undefined') {
+  document.documentElement.lang = initialLang;
+  i18n.on('languageChanged', (lng) => {
+    document.documentElement.lang = lng;
+  });
+}
 
 export default i18n;

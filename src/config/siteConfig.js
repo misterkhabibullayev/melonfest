@@ -44,8 +44,8 @@ export const siteConfig = {
     { id: 4, title: "VVIP", badgeClass: "bg-urgent text-urgent-foreground", price: 200000 }
   ],
   languages: [
+    { code: "en", short: "EN", label: "English", flag: "/media/flags/en.svg" },
     { code: "uz", short: "UZ", label: "O'zbekcha", flag: "/media/flags/uz.svg" },
-    { code: "ru", short: "RU", label: "Русский", flag: "/media/flags/ru.svg" },
-    { code: "en", short: "EN", label: "English", flag: "/media/flags/en.svg" }
+    { code: "ru", short: "RU", label: "Русский", flag: "/media/flags/ru.svg" }
   ]
 };

@@ -219,7 +219,7 @@ export const MobileDrawer = ({ isOpen, onClose }) => {
                     onClose();
                   }}
                   className={`py-2 px-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 border transition-all cursor-pointer focus-ring min-h-[44px] ${
-                    (i18n.language || 'uz').slice(0, 2) === l.code
+                    (i18n.language || 'en').slice(0, 2) === l.code
                       ? 'border-accent bg-accent text-accent-foreground font-bold'
                       : 'border-border bg-body text-muted hover:bg-card'
                   }`}

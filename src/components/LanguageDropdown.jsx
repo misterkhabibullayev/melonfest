@@ -8,8 +8,8 @@ export const LanguageDropdown = ({ isOverHero = false }) => {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
 
-  // Normalize current language code (e.g., 'uz-UZ' -> 'uz')
-  const currentLangCode = (i18n.language || 'uz').slice(0, 2);
+  // Normalize current language code (e.g., 'en-US' -> 'en')
+  const currentLangCode = (i18n.language || 'en').slice(0, 2);
   const currentLang = siteConfig.languages.find((l) => l.code === currentLangCode) || siteConfig.languages[0];
 
   useEffect(() => {
@@ -35,7 +35,7 @@ export const LanguageDropdown = ({ isOverHero = false }) => {
         className={`inline-flex items-center justify-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-bold border transition-colors cursor-pointer focus-ring shrink-0 ${
           isOpen
             ? 'bg-accent text-accent-foreground border-accent'
-            : 'border-border text-content hover:bg-primary/10 hover:border-primary/40'
+            : 'border-border text-content hover:bg-accent hover:text-accent-foreground hover:border-accent'
         }`}
         title={t('ui.change_language', 'Tilni tanlash')}
         aria-label={t('ui.change_language', 'Tilni tanlash')}

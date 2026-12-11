@@ -1,14 +1,8 @@
-import { useEffect, useRef, useState } from "react";
-import { Play, ChevronRight } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Play, ChevronRight, CalendarDays, Sprout, Ticket } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-} from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { VideoPlayerModal } from "./VideoPlayerModal";
 
 const heroContainer = {
@@ -32,72 +26,68 @@ const heroItem = {
 };
 
 export const HeroSection = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [isVideoOpen, setIsVideoOpen] = useState(false);
-  const videoRef = useRef(null);
-  const sectionRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
 
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
+  const rawPhrases = t("hero.bubble_texts", { returnObjects: true });
+  const bubblePhrases =
+    Array.isArray(rawPhrases) && rawPhrases.length > 0
+      ? rawPhrases
+      : [t("hero.bubble_text", "Come and taste the melon!")];
+  const phrasesKey = bubblePhrases.join("|");
 
-  const springConfig = { stiffness: 110, damping: 16, mass: 0.6 };
-  const smoothX = useSpring(mouseX, springConfig);
-  const smoothY = useSpring(mouseY, springConfig);
-
-  const imageX = useTransform(smoothX, [-0.5, 0.5], [-14, 14]);
-  const imageY = useTransform(smoothY, [-0.5, 0.5], [-10, 10]);
-  const imageRotateY = useTransform(smoothX, [-0.5, 0.5], [-1.5, 1.5]);
-  const imageRotateX = useTransform(smoothY, [-0.5, 0.5], [1.2, -1.2]);
-
-  const handleMouseMove = (event) => {
-    if (shouldReduceMotion || !sectionRef.current) return;
-    const rect = sectionRef.current.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    const normalizedX = Math.max(
-      -0.5,
-      Math.min(0.5, (event.clientX - rect.left) / rect.width - 0.5),
-    );
-    const normalizedY = Math.max(
-      -0.5,
-      Math.min(0.5, (event.clientY - rect.top) / rect.height - 0.5),
-    );
-    mouseX.set(normalizedX);
-    mouseY.set(normalizedY);
-  };
-
-  const handleMouseLeave = () => {
-    mouseX.set(0);
-    mouseY.set(0);
-  };
-
-  const tryPlay = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    video.setAttribute("muted", "");
-    video.setAttribute("playsinline", "");
-    video.defaultMuted = true;
-    video.muted = true;
-    if (video.paused) {
-      const playPromise = video.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(() => {});
-      }
-    }
-  };
+  const [phraseIndex, setPhraseIndex] = useState(0);
+  const [displayedText, setDisplayedText] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    tryPlay();
-  }, []);
+    setPhraseIndex(0);
+    setDisplayedText("");
+    setIsDeleting(false);
+  }, [i18n.language, phrasesKey]);
+
+  useEffect(() => {
+    const currentPhrase =
+      bubblePhrases[phraseIndex % bubblePhrases.length] || "";
+
+    if (shouldReduceMotion) {
+      setDisplayedText(currentPhrase);
+      const timer = setTimeout(() => {
+        setPhraseIndex((prev) => (prev + 1) % bubblePhrases.length);
+      }, 5000);
+      return () => clearTimeout(timer);
+    }
+
+    let timeoutId;
+
+    if (!isDeleting) {
+      if (displayedText.length < currentPhrase.length) {
+        timeoutId = setTimeout(() => {
+          setDisplayedText(currentPhrase.slice(0, displayedText.length + 1));
+        }, 75);
+      } else {
+        timeoutId = setTimeout(() => {
+          setIsDeleting(true);
+        }, 4200);
+      }
+    } else if (displayedText.length > 0) {
+      timeoutId = setTimeout(() => {
+        setDisplayedText(currentPhrase.slice(0, displayedText.length - 1));
+      }, 42);
+    } else {
+      timeoutId = setTimeout(() => {
+        setIsDeleting(false);
+        setPhraseIndex((prev) => (prev + 1) % bubblePhrases.length);
+      }, 500);
+    }
+
+    return () => clearTimeout(timeoutId);
+  }, [displayedText, isDeleting, phraseIndex, phrasesKey, shouldReduceMotion]);
 
   return (
     <>
-      <section
-        ref={sectionRef}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        className="relative overflow-hidden min-h-screen pt-24 flex items-center"
-      >
+      <section className="relative overflow-hidden min-h-screen pt-24 flex items-center">
 
         <div className="container max-w-7xl mx-auto px-4 sm:px-6 relative z-10 flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-12">
           <motion.div
@@ -165,20 +155,126 @@ export const HeroSection = () => {
             </motion.div>
           </motion.div>
 
-          <div className="relative shrink-0 w-[300px] sm:w-[360px] lg:w-[410px] xl:w-[470px] -mb-17">
-            <img
-              src="/media/heroimage.png"
-              alt={t("hero.elder_alt", "Qovun ushlagan Xiva oqsoqoli")}
-              className="w-full h-auto block select-none"
+          <div className="relative shrink-0 w-[300px] sm:w-[370px] lg:w-[420px] xl:w-[475px] pb-4 lg:pb-0">
+            {/* Warm layered sunset/honey shadow-glow centered behind the elder (away from the thought cloud) */}
+            <div
+              className="pointer-events-none absolute left-[22%] right-[6%] top-[24%] bottom-[8%] rounded-full blur-3xl -z-10 opacity-90 dark:opacity-80"
+              style={{
+                background:
+                  "radial-gradient(ellipse 68% 64% at 50% 50%, rgba(242, 169, 59, 0.42) 0%, rgba(217, 119, 36, 0.24) 44%, rgba(166, 92, 24, 0.06) 72%, transparent 100%)",
+              }}
+              aria-hidden="true"
             />
             <div
-              className="pointer-events-none select-none absolute left-[6.5%] top-[9%] w-[30%] h-[20%] flex items-center justify-center px-2 text-center -rotate-3"
+              className="pointer-events-none absolute left-[30%] right-[14%] top-[34%] bottom-[16%] rounded-full bg-[#E08A2E]/25 dark:bg-[#F2A93B]/20 blur-2xl -z-10"
+              aria-hidden="true"
+            />
+
+            <img
+              src="/media/heroimage.png"
+              alt={t("hero.elder_alt", "Khiva elder holding a melon")}
+              className="w-full h-auto block select-none relative z-[1]"
+              style={{
+                maskImage:
+                  "linear-gradient(to bottom, black 78%, rgba(0, 0, 0, 0.7) 88%, transparent 100%)",
+                WebkitMaskImage:
+                  "linear-gradient(to bottom, black 78%, rgba(0, 0, 0, 0.7) 88%, transparent 100%)",
+              }}
+            />
+
+            {/* Typewriter Speech Bubble Text */}
+            <div
+              className="pointer-events-none select-none absolute left-[6.5%] top-[9%] w-[30%] h-[20%] flex items-center justify-center px-2 text-center -rotate-3 z-[3]"
               aria-hidden="true"
             >
               <span className="font-display font-extrabold text-[#9A5B13] text-[11px] sm:text-[12.5px] lg:text-[14px] xl:text-[15px] leading-[1.15] tracking-tight">
-                {t("hero.bubble_text", "Keling, qovundan oling!")}
+                {displayedText}
+                {!shouldReduceMotion && (
+                  <span
+                    className="typewriter-cursor inline-block w-[2px] h-[0.95em] bg-[#9A5B13] align-middle ml-0.5 rounded-full"
+                    aria-hidden="true"
+                  />
+                )}
               </span>
             </div>
+
+            {/* Floating Info Card 1: Festival Date (top-right) */}
+            <motion.div
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 14, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.55, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute right-0 sm:-right-3 lg:-right-6 top-[10%] sm:top-[12%] z-20"
+            >
+              <div className="hero-float-1 flex items-center gap-2.5 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-2xl bg-card/85 dark:bg-card/80 backdrop-blur-md border border-border/80 shadow-lg shadow-black/5 dark:shadow-black/35">
+                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-accent/15 border border-accent/30 flex items-center justify-center shrink-0">
+                  <CalendarDays className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#B87D14] dark:text-accent" aria-hidden="true" />
+                </div>
+                <div className="leading-tight pr-0.5">
+                  <div className="text-[11px] sm:text-xs font-extrabold text-content whitespace-nowrap">
+                    {t("hero.badge_date_title", "July – August")}
+                  </div>
+                  <div className="text-[10px] sm:text-[11px] text-muted whitespace-nowrap">
+                    {t("hero.badge_date_sub", "Khiva, Uzbekistan")}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Floating Info Card 2: Melon Varieties (bottom-left) */}
+            <motion.div
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 14, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.55, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute left-0 sm:-left-6 lg:-left-10 bottom-[22%] sm:bottom-[24%] z-20"
+            >
+              <div className="hero-float-2 flex items-center gap-2.5 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-2xl bg-card/85 dark:bg-card/80 backdrop-blur-md border border-border/80 shadow-lg shadow-black/5 dark:shadow-black/35">
+                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center shrink-0">
+                  <Sprout className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-primary" aria-hidden="true" />
+                </div>
+                <div className="leading-tight pr-0.5">
+                  <div className="text-[11px] sm:text-xs font-extrabold text-content whitespace-nowrap">
+                    {t("hero.badge_varieties_title", "160+ Varieties")}
+                  </div>
+                  <div className="text-[10px] sm:text-[11px] text-muted whitespace-nowrap">
+                    {t("hero.badge_varieties_sub", "Sweet Khorezm harvest")}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Floating Info Card 3: Free Entry (bottom-right) */}
+            <motion.div
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 14, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.55, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute right-0 sm:-right-3 lg:-right-5 bottom-[7%] sm:bottom-[9%] z-20"
+            >
+              <div className="hero-float-3 flex items-center gap-2.5 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-2xl bg-card/85 dark:bg-card/80 backdrop-blur-md border border-border/80 shadow-lg shadow-black/5 dark:shadow-black/35">
+                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-accent/15 border border-accent/30 flex items-center justify-center shrink-0">
+                  <Ticket className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#B87D14] dark:text-accent" aria-hidden="true" />
+                </div>
+                <div className="leading-tight pr-0.5">
+                  <div className="text-[11px] sm:text-xs font-extrabold text-content whitespace-nowrap">
+                    {t("hero.badge_entry_title", "Free Entry")}
+                  </div>
+                  <div className="text-[10px] sm:text-[11px] text-muted whitespace-nowrap">
+                    {t("hero.badge_entry_sub", "Arda Khiva • Ichan Qala")}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+
+        {/* Clean glowing gradient divider into AboutSection */}
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-20"
+          aria-hidden="true"
+        >
+          <div className="relative w-full">
+            <div className="h-px w-full bg-gradient-to-r from-transparent via-primary/35 dark:via-accent/45 to-transparent" />
+            <div className="absolute inset-x-0 -top-px mx-auto h-[2px] w-48 sm:w-80 bg-gradient-to-r from-transparent via-accent to-transparent opacity-90" />
+            <div className="absolute inset-x-0 -top-2 mx-auto h-4 w-56 sm:w-96 bg-gradient-to-r from-transparent via-accent/20 to-transparent blur-md" />
           </div>
         </div>
       </section>

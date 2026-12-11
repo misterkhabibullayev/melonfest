@@ -14,9 +14,23 @@
     "description": "Welcome to the paradise of Khiva melons! The annual Melon Festival held in ancient Khiva is a unique event showcasing delicious melons, national culture and hospitality!"
   },
   "about": {
+    "subtitle": "A celebration of centuries-old melon-growing artistry, national culture, and warm hospitality in ancient Khiva.",
     "info1": "The annual Melon Festival held in the courtyard of Ichan Kala in ancient Khiva is not just an exhibition of sweet melons, but also a vivid expression of national traditions, hospitality and agricultural culture refined over centuries.",
     "info2": "The festival expands year by year, uniting thousands of guests not only from various regions of Uzbekistan but also from abroad. Here, rare varieties of the most delicious melons are presented, and every guest gets the chance to taste their unique flavor. Additionally, the festival features various entertainment programs, folk games, concerts and bazaars based on national traditions.",
-    "info3": "The Melon Festival is not just a festival but a unique opportunity to experience the hospitality of ancient Khiva, its rich culture and priceless agricultural heritage. Every year we strive to celebrate this festival on an even grander scale and invite you to this magnificent celebration!"
+    "info3": "The Melon Festival is not just a festival but a unique opportunity to experience the hospitality of ancient Khiva, its rich culture and priceless agricultural heritage. Every year we strive to celebrate this festival on an even grander scale and invite you to this magnificent celebration!",
+    "read_more": "Learn More",
+    "read_more_title": "Explore full details about the festival",
+    "highlights": [
+      "3,000+ years of Khorezm melon heritage",
+      "Local & international guests and delegations",
+      "Live folklore, concerts & melon tastings"
+    ],
+    "photo_main_badge": "Ichan Qala • Khiva",
+    "photo_main_caption": "Open-air gala stage at sunset",
+    "photo_melons_caption": "Rare sweet melon varieties",
+    "photo_pavilions_caption": "Festival pavilions & craft fair",
+    "eyebrow": "Khiva • International Cultural Festival",
+    "heritage_label": "Years of heritage"
   },
   "section": {
     "melons_types": "Melon Varieties",
@@ -497,7 +511,21 @@
     "about_festival": "About Festival",
     "about_festival_title": "Explore festival schedule and details",
     "about_us": "About Us",
+    "elder_alt": "Khiva elder holding a melon",
     "bubble_text": "Come and taste the melon!",
+    "bubble_texts": [
+      "Come and taste the melon!",
+      "Welcome to Melon Festival!",
+      "Honey-sweet Khiva melons!",
+      "Welcome to ancient Khiva!",
+      "Taste Khorezm's finest!"
+    ],
+    "badge_date_title": "July – August",
+    "badge_date_sub": "Khiva, Uzbekistan",
+    "badge_varieties_title": "160+ Varieties",
+    "badge_varieties_sub": "Sweet Khorezm harvest",
+    "badge_entry_title": "Free Entry",
+    "badge_entry_sub": "Arda Khiva • Ichan Qala",
     "badge_dynamic": "August 7-8-9, Khiva{{year}}",
     "countdown_title": "Festival begins",
     "days": "Days",
