@@ -16,7 +16,7 @@ import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const VIDEO_LANGUAGES = [
-  { code: 'uz', label: "O'zbek", src: '/media/videos/uz.mp4' },
+  { code: 'uz', label: 'Özbek', src: '/media/videos/uz.mp4' },
   { code: 'en', label: 'English', src: '/media/videos/en.mp4' },
   { code: 'ru', label: 'Русский', src: '/media/videos/ru.mp4' },
   { code: 'tr', label: 'Türkçe', src: '/media/videos/tr.mp4' },

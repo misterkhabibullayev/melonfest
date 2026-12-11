@@ -116,7 +116,7 @@ export const AboutSection = () => {
   return (
     <section
       id="about"
-      className="relative py-16 sm:py-24 bg-surface/40 text-content overflow-hidden"
+      className="relative pt-12 sm:pt-16 pb-16 sm:pb-24 bg-surface/40 text-content overflow-hidden"
     >
       {/* Tasteful corner & subtle center Khiva historical ornament accents */}
       <GirihPattern
@@ -151,17 +151,17 @@ export const AboutSection = () => {
           whileInView="visible"
           viewport={{ once: true, amount: 0.3 }}
         >
-          <div className="inline-flex items-center justify-center gap-3 sm:gap-5">
+          <div className="inline-flex items-center justify-center gap-3 sm:gap-4">
             <TitleOrnament
               side="left"
-              className="w-16 sm:w-28 lg:w-36 h-8 sm:h-10 lg:h-12 text-primary/75 dark:text-accent/80"
+              className="w-16 sm:w-28 lg:w-32 h-5 sm:h-6 lg:h-7 text-primary/80 dark:text-accent/85"
             />
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-content leading-tight">
               {t('navlinks.about', 'About Us')}
             </h2>
             <TitleOrnament
               side="right"
-              className="w-16 sm:w-28 lg:w-36 h-8 sm:h-10 lg:h-12 text-primary/75 dark:text-accent/80"
+              className="w-16 sm:w-28 lg:w-32 h-5 sm:h-6 lg:h-7 text-primary/80 dark:text-accent/85"
             />
           </div>
 
@@ -376,23 +376,23 @@ export const AboutSection = () => {
               })}
             </ul>
 
-            {/* CTA Action aligned with the highlights visual rhythm */}
-            <div className="pt-1">
+            {/* CTA Action matching NewsSection pill + 45deg arrow micro-interaction */}
+            <div className="pt-2">
               <Link
                 to="/about"
-                className="group inline-flex items-center gap-3.5 pr-4 py-1 rounded-xl focus-ring transition-colors"
+                className="group inline-flex items-center gap-3 pr-5 pl-2 py-2 rounded-full bg-card border border-border hover:border-accent/60 shadow-sm hover:shadow-md transition-all focus-ring"
                 title={t(
                   'about.read_more_title',
                   'Explore full details about the festival'
                 )}
               >
-                <span className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border bg-accent/15 border-accent/35 text-[#B87D14] dark:text-accent group-hover:bg-accent group-hover:border-accent group-hover:text-accent-foreground transition-all duration-200">
+                <span className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 bg-accent/15 border border-accent/35 text-[#B87D14] dark:text-accent group-hover:bg-accent group-hover:border-accent group-hover:text-accent-foreground transition-all duration-200">
                   <ArrowRight
-                    className="w-[18px] h-[18px] stroke-[2.2] transition-transform duration-200 group-hover:translate-x-0.5"
+                    className="w-4 h-4 stroke-[2.2] transition-transform duration-300 ease-out group-hover:-rotate-45"
                     aria-hidden="true"
                   />
                 </span>
-                <span className="text-sm sm:text-[15px] font-bold text-[#B87D14] dark:text-accent group-hover:underline underline-offset-4 decoration-accent/70 transition-colors">
+                <span className="text-sm font-bold text-content group-hover:text-[#B87D14] dark:group-hover:text-accent transition-colors">
                   {t('about.read_more', 'Learn More')}
                 </span>
               </Link>

@@ -265,18 +265,6 @@ export const HeroSection = () => {
             </motion.div>
           </div>
         </div>
-
-        {/* Clean glowing gradient divider into AboutSection */}
-        <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-20"
-          aria-hidden="true"
-        >
-          <div className="relative w-full">
-            <div className="h-px w-full bg-gradient-to-r from-transparent via-primary/35 dark:via-accent/45 to-transparent" />
-            <div className="absolute inset-x-0 -top-px mx-auto h-[2px] w-48 sm:w-80 bg-gradient-to-r from-transparent via-accent to-transparent opacity-90" />
-            <div className="absolute inset-x-0 -top-2 mx-auto h-4 w-56 sm:w-96 bg-gradient-to-r from-transparent via-accent/20 to-transparent blur-md" />
-          </div>
-        </div>
       </section>
 
       <VideoPlayerModal

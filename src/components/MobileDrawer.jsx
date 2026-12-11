@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NavLink, Link } from 'react-router-dom';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { siteConfig } from '../config/siteConfig';
 import { useAccessibility } from '../context/AccessibilityContext';
 import { useAuth } from '../context/AuthContext';
@@ -24,8 +25,23 @@ export const MobileDrawer = ({ isOpen, onClose }) => {
   const { t, i18n } = useTranslation();
   const { theme, toggleTheme, grayscale, toggleGrayscale, textSize, changeTextSize } = useAccessibility();
   const { user, logoutUser } = useAuth();
+  const shouldReduceMotion = useReducedMotion();
 
-  if (!isOpen) return null;
+  useEffect(() => {
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen, onClose]);
 
   const changeLang = (code) => {
     i18n.changeLanguage(code);
@@ -33,21 +49,35 @@ export const MobileDrawer = ({ isOpen, onClose }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-[1000] xl:hidden">
-      {/* Backdrop */}
-      <div 
-        className="fixed inset-0 bg-black/75 backdrop-blur-sm transition-opacity"
-        onClick={onClose}
-        aria-hidden="true"
-      />
+    <AnimatePresence>
+      {isOpen && (
+        <div className="fixed inset-0 z-[1000] xl:hidden">
+          {/* Backdrop */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: shouldReduceMotion ? 0.1 : 0.24, ease: 'easeOut' }}
+            className="fixed inset-0 bg-black/70 backdrop-blur-sm"
+            onClick={onClose}
+            aria-hidden="true"
+          />
 
-      {/* Drawer Panel */}
-      <div 
-        className="fixed top-0 left-0 bottom-0 w-[85%] max-w-sm bg-card border-r border-border p-5 flex flex-col justify-between shadow-2xl overflow-y-auto animate-in slide-in-from-left duration-200"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Mobil navigatsiya menyusi"
-      >
+          {/* Drawer Panel */}
+          <motion.div
+            initial={{ x: '-100%' }}
+            animate={{ x: 0 }}
+            exit={{ x: '-100%' }}
+            transition={
+              shouldReduceMotion
+                ? { duration: 0.1 }
+                : { duration: 0.32, ease: [0.22, 1, 0.36, 1] }
+            }
+            className="fixed top-0 left-0 bottom-0 w-[85%] max-w-sm bg-card border-r border-border p-5 flex flex-col justify-between shadow-2xl overflow-y-auto will-change-transform"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobil navigatsiya menyusi"
+          >
         <div className="space-y-6">
           
           {/* Header & Logo */}
@@ -262,7 +292,9 @@ export const MobileDrawer = ({ isOpen, onClose }) => {
             <ExternalLink className="w-3 h-3" aria-hidden="true" />
           </a>
         </div>
-      </div>
-    </div>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
   );
 };

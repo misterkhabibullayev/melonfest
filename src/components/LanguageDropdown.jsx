@@ -32,7 +32,7 @@ export const LanguageDropdown = ({ isOverHero = false }) => {
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`inline-flex items-center justify-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-bold border transition-colors cursor-pointer focus-ring shrink-0 ${
+        className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-bold border transition-colors cursor-pointer focus-ring shrink-0 ${
           isOpen
             ? 'bg-accent text-accent-foreground border-accent'
             : 'border-border text-content hover:bg-accent hover:text-accent-foreground hover:border-accent'
@@ -49,7 +49,7 @@ export const LanguageDropdown = ({ isOverHero = false }) => {
 
       {isOpen && (
         <div 
-          className="absolute right-0 mt-2 w-44 max-w-[calc(100vw-2rem)] p-1.5 z-[200] rounded-2xl bg-card border border-border shadow-2xl shadow-black/10 dark:shadow-black/60 animate-in fade-in zoom-in-95 duration-150"
+          className="absolute right-0 mt-2 w-44 max-w-[calc(100vw-2rem)] max-h-80 overflow-y-auto p-1.5 z-[200] rounded-2xl bg-card border border-border shadow-2xl shadow-black/10 dark:shadow-black/60"
           role="listbox"
           aria-label={t('ui.change_language', 'Mavjud tillar')}
         >

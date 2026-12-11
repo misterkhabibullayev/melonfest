@@ -1,225 +1,233 @@
 {
   "navlinks": {
-    "home": "Bosh sahifa",
+    "home": "Boş sahifa",
     "about": "Biz haqimizda",
     "news": "Yangiliklar",
     "gallery": "Galereya",
-    "contact": "Bog'lanish",
+    "contact": "Boğlaniş",
     "content": "Mundarija",
     "nomination": "Nominatsiya"
   },
   "main": {
     "festival": "Festivali",
-    "title": "Xiva qovun sayli – an’analar va shirin ta’mlar bayrami!",
-    "description": "Xiva qovunlar jannatiga xush kelibsiz! Har yili qadimiy Xivada o‘tkaziladigan Qovun Sayli – bu mazali qovunlar, milliy madaniyat va mehmondo‘stlikni aks ettiruvchi betakror festival!"
+    "title": "Xiva qovun sayli – an’analar va şirin ta’mlar bayrami!",
+    "description": "Xiva qovunlar jannatiga xuş kelibsiz! Har yili qadimiy Xivada ötkaziladigan Qovun Sayli – bu mazali qovunlar, milliy madaniyat va mehmondöstlikni aks ettiruvçi betakror festival!"
   },
   "about": {
-    "subtitle": "Qadimiy Xiva zaminida asrlar davomida sayqal topgan polizchilik san'ati, milliy madaniyat va samimiy mehmondo'stlik bayrami.",
-    "info1": "Har yili qadimiy Xiva shahrining Ichan qal’asi bag‘rida o‘tkaziladigan Qovun Sayli – bu nafaqat shirin qovunlarning ko‘rgazmasi, balki asrlar davomida sayqal topgan milliy an’analar, mehmondo‘stlik va dehqonchilik madaniyatining yorqin ifodasidir.",
-    "info2": "Festival yildan yilga kengayib, nafaqat O‘zbekistonning turli hududlaridan, balki chet ellardan ham minglab mehmonlarni birlashtirmoqda. Bu yerda eng mazali qovunlarning nodir navlari taqdim etilib, har bir mehmon ularning betakror ta’mini tatib ko‘rish imkoniyatiga ega bo‘ladi. Shuningdek, festival doirasida milliy an’analarga asoslangan turli ko‘ngilochar dasturlar, xalq o‘yinlari, konsertlar va bozorlar tashkil etiladi.",
-    "info3": "Qovun Sayli – bu shunchaki festival emas, balki qadimiy Xivaning mehmondo‘stligini, uning boy madaniyatini va bebaho dehqonchilik merosini his qilish uchun noyob imkoniyatdir. Har yili biz bu festivalni yanada kengroq nishonlashga harakat qilamiz va sizni ham shu ulkan bayramga taklif qilamiz!",
-    "read_more": "Batafsil tanishish",
-    "read_more_title": "Festival haqida to'liq ma'lumot olish",
+    "subtitle": "Qadimiy Xiva zaminida asrlar davomida sayqal topgan polizçilik san'ati, milliy madaniyat va samimiy mehmondöstlik bayrami.",
+    "info1": "Har yili qadimiy Xiva şahrining Içan qal’asi bağrida ötkaziladigan Qovun Sayli – bu nafaqat şirin qovunlarning körgazmasi, balki asrlar davomida sayqal topgan milliy an’analar, mehmondöstlik va dehqonçilik madaniyatining yorqin ifodasidir.",
+    "info2": "Festival yildan yilga kengayib, nafaqat Özbekistonning turli hududlaridan, balki çet ellardan ham minglab mehmonlarni birlaştirmoqda. Bu yerda eng mazali qovunlarning nodir navlari taqdim etilib, har bir mehmon ularning betakror ta’mini tatib köriş imkoniyatiga ega böladi. Şuningdek, festival doirasida milliy an’analarga asoslangan turli köngiloçar dasturlar, xalq öyinlari, konsertlar va bozorlar taşkil etiladi.",
+    "info3": "Qovun Sayli – bu şunçaki festival emas, balki qadimiy Xivaning mehmondöstligini, uning boy madaniyatini va bebaho dehqonçilik merosini his qiliş uçun noyob imkoniyatdir. Har yili biz bu festivalni yanada kengroq nişonlaşga harakat qilamiz va sizni ham şu ulkan bayramga taklif qilamiz!",
+    "read_more": "Batafsil tanişiş",
+    "read_more_title": "Festival haqida töliq ma'lumot oliş",
     "highlights": [
-      "3000+ yillik Xorazm polizchilik merosi",
+      "3000+ yillik Xorazm polizçilik merosi",
       "Mahalliy va xorijiy mehmonlar hamda delegatsiyalar",
       "Jonli folklor, konsertlar va qovun degustatsiyasi"
     ],
-    "photo_main_badge": "Ichan Qal'a • Xiva",
-    "photo_main_caption": "Ochiq osmon ostidagi gala sahna",
+    "photo_main_badge": "Içan Qal'a • Xiva",
+    "photo_main_caption": "Oçiq osmon ostidagi gala sahna",
     "photo_melons_badge": "Xorazm hosili",
-    "photo_melons_caption": "Nodir shirin qovun navlari",
+    "photo_melons_caption": "Nodir şirin qovun navlari",
     "photo_pavilions_badge": "Arda Xiva • Yarmarka",
     "photo_pavilions_caption": "Festival pavilonlari va yarmarka",
-    "click_photos_hint": "Rasmlarni ko'rish uchun ustiga bosing",
+    "click_photos_hint": "Rasmlarni köriş uçun ustiga bosing",
     "eyebrow": "Xiva • Xalqaro madaniy festival",
     "heritage_label": "Yillik meros"
   },
   "section": {
     "melons_types": "Qovun navlari",
-    "melons_subtitle": "Qadimiy Xorazm zaminida yetishtiriladigan Gurvak, Obi novvot, Ko'kcha, Shakarpalak kabi mashhur va shirin qovun navlari",
-    "melons_badge": "Saralangan milliy meros • Xorazm polizchiligi",
-    "all_varieties": "Barchasi",
-    "popular": "Mashhur navlar",
+    "melons_subtitle": "Qadimiy Xorazm zaminida yetiştiriladigan Gurvak, Obi novvot, Kökça, Şakarpalak kabi maşhur va şirin qovun navlari",
+    "melons_badge": "Saralangan milliy meros • Xorazm polizçiligi",
+    "all_varieties": "Barçasi",
+    "popular": "Maşhur navlar",
     "summer": "Yozgi asal navlar",
-    "autumn": "Kuzgi va saqlanuvchi",
-    "sweetness": "Shirinligi",
+    "autumn": "Kuzgi va saqlanuvçi",
+    "sweetness": "Şirinligi",
     "weight": "Vazni",
-    "season": "Pishish davri",
-    "quick_view": "Tezkor ko'rish",
-    "close": "Yopish",
+    "season": "Pişiş davri",
+    "quick_view": "Tezkor köriş",
+    "close": "Yopiş",
     "festival_stats": "Festival statistikalari",
     "festival_videos": "Festivaldan lavhalar",
-    "useful_links": "Foydali havolalar"
+    "useful_links": "Foydali havolalar",
+    "melons_tap_hint": "Ma'lumot uçun kartaga bosing • Surib köring",
+    "news_subtitle": "Xiva Qovun Sayli festivali jarayonlari, madaniy tadbirlar va rasmiy xabarlar.",
+    "festival_videos_subtitle": "Xiva Qovun Sayli festivalining eng yorqin lahzalari, gala konsertlar va bayramona muhitidan video lavhalar.",
+    "watch_on_youtube": "YouTube orqali köriş"
   },
   "stat": {
-    "participants": "Qatnashchilar",
+    "participants": "Qatnaşçilar",
     "melon_varieties": "Qovun navlari",
-    "visitors": "Tashrif buyuruvchilar",
+    "visitors": "Taşrif buyuruvçilar",
     "sold_products": "Sotilgan mahsulotlar"
   },
   "social": {
-    "banner_text": "Unutilmas lahzalar, lazzatli taomlar va ajoyib manzaralar!",
-    "subscribers": "obunachi",
+    "eyebrow": "Rasmiy Instagram sahifa",
+    "banner_text": "Festival muhitini jonli tarzda biz bilan kuzating",
+    "subscribers": "obunaçi",
     "posts": "post",
-    "cta_primary": "Hoziroq qo'shiling - sarguzasht sizni kutmoqda!",
-    "cta_secondary": "Bizga qo'shiling"
+    "cta_primary": "Sahna orti tayyorgarliklar, konsert e'lonlari, şirin qovun körgazmalari va har kunlik yangiliklar — barçasi bitta sahifada.",
+    "cta_secondary": "Instagramda kuzatiş"
   },
   "footer": {
-    "all_rights_reserved": "Barcha huquqlar himoyalangan",
-    "developed_by": "Ishlab chiqilgan",
-    "scroll_to_top": "Sahifa tepasiga qaytish",
-    "back_to_top": "Tepaga qaytish"
+    "all_rights_reserved": "Barça huquqlar himoyalangan",
+    "developed_by": "Işlab çiqilgan",
+    "scroll_to_top": "Sahifa tepasiga qaytiş",
+    "back_to_top": "Tepaga qaytiş"
   },
   "contact": {
-    "title": "Biz bilan bog'lanish"
+    "title": "Biz bilan boğlaniş"
   },
   "not_found": {
     "title": "Sahifa topilmadi!",
-    "description": "Afsuski, siz qidirayotgan sahifa topilmadi. Qovun sayli festivali davom etmoqda, boshqa sahifalarni ko'rib chiqing!",
-    "refresh": "Sahifani yangilash",
-    "homepage": "Bosh sahifaga"
+    "description": "Afsuski, siz qidirayotgan sahifa topilmadi. Qovun sayli festivali davom etmoqda, boşqa sahifalarni körib çiqing!",
+    "refresh": "Sahifani yangilaş",
+    "homepage": "Boş sahifaga"
   },
   "ui": {
     "loading": "Yuklanmoqda...",
     "theme_select": "Mavzuni tanlang",
     "grayscale": "Oq-qora rejim",
-    "font_size": "Yozuv o'lchami",
-    "become_sponsor": "Homiy bo'lish",
+    "font_size": "Yozuv ölçami",
+    "become_sponsor": "Homiy böliş",
     "latest_news": "Oxirgi yangiliklar",
-    "all_news": "Barcha yangiliklar",
+    "all_news": "Barça yangiliklar",
     "address": "Manzil",
-    "email": "Elektron pochta",
+    "email": "Elektron poçta",
     "phone": "Telefon raqam",
-    "full_name": "F.I.Sh.",
+    "full_name": "F.I.Ş.",
     "phone_number": "Telefon raqami",
     "message": "Xabar matni",
-    "send": "Yuborish",
+    "send": "Yuboriş",
     "profile": "Profil",
-    "my_tickets": "Chiptalarim",
-    "logout": "Chiqish",
+    "my_tickets": "Çiptalarim",
+    "logout": "Çiqiş",
     "page_not_found": "Sahifa topilmadi!",
-    "view_all": "Hammasini ko'rish",
+    "view_all": "Hammasini köriş",
     "prev": "Oldingisi",
     "next": "Keyingisi",
-    "test_mode": "Sayt test rejimida ishlamoqda",
+    "test_mode": "Sayt test rejimida işlamoqda",
     "password": "Parol",
-    "login": "Kirish",
-    "sign_up": "Ro'yxatdan o'tish",
-    "already_have_account": "Sizning allaqachon akkountingiz bormi?",
+    "login": "Kiriş",
+    "sign_up": "Röyxatdan ötiş",
+    "already_have_account": "Sizning allaqaçon akkountingiz bormi?",
     "first_name": "Ism",
     "last_name": "Familiya",
-    "sign_up_title": "Hisob yaratish",
+    "sign_up_title": "Hisob yaratiş",
     "not_logged_in": "Hisobga kirilmagan",
-    "login_title": "Hisobga kirish",
+    "login_title": "Hisobga kiriş",
     "date": "Sanasi",
     "time": "Vaqti",
-    "seat_number": "O'rindiq raqami",
+    "seat_number": "Örindiq raqami",
     "forgot_password": "Parolni unutdingizmi?",
     "or": "yoki",
-    "send_link": "Havolani yuborish",
+    "send_link": "Havolani yuboriş",
     "link_sent_title": "Havola yuborildi",
-    "link_sent_desc": "Parolni tiklash havolasi sizning elektron pochtangizga yuborildi. Iltimos, pochtangizni tekshiring.",
-    "back_to_login": "Kirishga qaytish",
-    "send_link_desc": "Parolni tiklash havolasini yuborish uchun quyidagi maydonga emailingizni to'ldiring.",
-    "not_registered": "Sizning hali ro'yxatdan o'tmaganmisiz?",
+    "link_sent_desc": "Parolni tiklaş havolasi sizning elektron poçtangizga yuborildi. Iltimos, poçtangizni tekşiring.",
+    "back_to_login": "Kirişga qaytiş",
+    "send_link_desc": "Parolni tiklaş havolasini yuboriş uçun quyidagi maydonga emailingizni töldiring.",
+    "not_registered": "Sizning hali röyxatdan ötmaganmisiz?",
     "scene": "Sahna",
     "token_invalid_or_expired": "Token yaroqsiz yoki muddati tugagan",
-    "token_invalid_or_expired_desc": "Sizga yuborilgan link yaroqsiz yoki muddati tugagan. Iltimos, qayta ro'yxatdan o'ting.",
-    "try_again": "Qaytadan urinish",
-    "update_password": "Parolni yangilash",
-    "tickets_count": "Chiptalar soni",
+    "token_invalid_or_expired_desc": "Sizga yuborilgan link yaroqsiz yoki muddati tugagan. Iltimos, qayta röyxatdan öting.",
+    "try_again": "Qaytadan uriniş",
+    "update_password": "Parolni yangilaş",
+    "tickets_count": "Çiptalar soni",
     "price": "Narxi",
-    "paid": "To'landi",
-    "purchase": "Sotib olish",
+    "paid": "Tölandi",
+    "purchase": "Sotib oliş",
     "not_left": "Qolmadi",
-    "tickets": "Chiptalar",
-    "email_verified": "Elektron pochtangiz tasdiqlandi",
-    "success_message": "Qovun Sayli festivalida ishtirok etish uchun ro'yxatdan o'tish muvaffaqiyatli yakunlandi. Tashrifingiz uchun rahmat!",
+    "tickets": "Çiptalar",
+    "email_verified": "Elektron poçtangiz tasdiqlandi",
+    "success_message": "Qovun Sayli festivalida iştirok etiş uçun röyxatdan ötiş muvaffaqiyatli yakunlandi. Taşrifingiz uçun rahmat!",
     "not_verified": "Tasdiqlanmadi",
-    "verification_error": "Email manzilini tasdiqlashda xatolik yuz berdi. Bu quyidagi sabablarga ko'ra bo'lishi mumkin:",
+    "verification_error": "Email manzilini tasdiqlaşda xatolik yuz berdi. Bu quyidagi sabablarga köra bölişi mumkin:",
     "error_reasons": [
-      "Tasdiqlash havolasi yaroqsiz yoki muddati tugagan",
-      "Bu email allaqachon tasdiqlangan",
-      "Hisob o'chirilgan yoki mavjud emas"
+      "Tasdiqlaş havolasi yaroqsiz yoki muddati tugagan",
+      "Bu email allaqaçon tasdiqlangan",
+      "Hisob öçirilgan yoki mavjud emas"
     ],
-    "register_again": "Qaytadan ro'yxatdan o'tish",
+    "register_again": "Qaytadan röyxatdan ötiş",
     "invitation": "Taklifnoma",
-    "make_payment": "To'lov qilish",
-    "payment": "To'lov",
-    "select_payment_method": "To'lov usulini tanlang",
-    "pay_with": "{{payment}} orqali to'lash",
-    "pay": "To'lash",
-    "unpaid": "To'lanmagan",
-    "add_number": "Raqam qo'shish",
+    "make_payment": "Tölov qiliş",
+    "payment": "Tölov",
+    "select_payment_method": "Tölov usulini tanlang",
+    "pay_with": "{{payment}} orqali tölaş",
+    "pay": "Tölaş",
+    "unpaid": "Tölanmagan",
+    "add_number": "Raqam qöşiş",
     "security": "Xavfsizlik",
     "old_password": "Eski parol",
     "new_password": "Yangi parol",
     "repeat_new_password": "Yangi parolni takrorlang",
-    "change_password": "Parolni o’zgartirish",
-    "edit": "Tahrirlash",
-    "cancel": "Bekor qilish",
-    "save": "Saqlash",
+    "change_password": "Parolni özgartiriş",
+    "edit": "Tahrirlaş",
+    "cancel": "Bekor qiliş",
+    "save": "Saqlaş",
     "father_name": "Otasining ismi",
-    "verify_phone": "Telefon raqamni tasdiqlash",
-    "send_by_sms_code": "Tasdiqlash kodini SMS orqali yuboramiz",
+    "verify_phone": "Telefon raqamni tasdiqlaş",
+    "send_by_sms_code": "Tasdiqlaş kodini SMS orqali yuboramiz",
     "enter_code": "Kodni kiriting",
-    "sent_code_to_phone": "Telefonni tasdiqlash uchun {{phone}} raqamiga 6 xonali kod yuborildi",
-    "verification_code": "Tasdiqlash kodi",
-    "verify": "Tasdiqlash",
+    "sent_code_to_phone": "Telefonni tasdiqlaş uçun {{phone}} raqamiga 6 xonali kod yuborildi",
+    "verification_code": "Tasdiqlaş kodi",
+    "verify": "Tasdiqlaş",
     "title": "Sarlavha",
     "company": "Kompaniya",
     "position": "Lavozimi",
-    "city": "Shahar",
+    "city": "Şahar",
     "country": "Mamlakat",
     "mobile_or_wa": "Mobil / WA",
     "company_website": "Kompaniyaning korporativ veb-sayti",
-    "send_sms_code": "SMS kod yuborish",
+    "send_sms_code": "SMS kod yuboriş",
     "card_number": "Karta raqami",
-    "card_expiry": "Amal qilish muddati",
-    "back_to_news": "Yangiliklarga qaytish",
+    "card_expiry": "Amal qiliş muddati",
+    "back_to_news": "Yangiliklarga qaytiş",
     "saved": "Saqlangan",
-    "share": "Ulashish",
+    "share": "Ulaşiş",
     "photo_gallery": "Fotogalereya",
     "comments": "Izohlar",
-    "view_all_comments": "Barcha izohlarni ko'rish",
-    "leave_comment": "Izoh qoldirish",
+    "view_all_comments": "Barça izohlarni köriş",
+    "leave_comment": "Izoh qoldiriş",
     "write_your_opinion": "Fikringizni yozing",
     "popular_tags": "Ommabop teglar",
     "photo_of_the_week": "Hafta fotosi",
     "hours_ago": "{{hour}} soat oldin",
-    "booking": "Band qilish",
+    "booking": "Band qiliş",
     "accessibility": "Maxsus imkoniyatlar",
-    "user_menu": "Foydalanuvchi menyusi",
-    "open_menu": "Mobil menyuni ochish",
-    "close_menu": "Menyuni yopish",
-    "home_link": "Qovun sayli bosh sahifasi",
-    "change_language": "Tilni tanlash",
-    "toggle_theme": "Mavzuni almashtirish",
-    "font_size_small": "Kichik yozuv o'lchami",
-    "font_size_normal": "O'rta yozuv o'lchami",
-    "font_size_large": "Katta yozuv o'lchami",
+    "user_menu": "Foydalanuvçi menyusi",
+    "open_menu": "Mobil menyuni oçiş",
+    "close_menu": "Menyuni yopiş",
+    "home_link": "Qovun sayli boş sahifasi",
+    "change_language": "Tilni tanlaş",
+    "toggle_theme": "Mavzuni almaştiriş",
+    "font_size_small": "Kiçik yozuv ölçami",
+    "font_size_normal": "Örta yozuv ölçami",
+    "font_size_large": "Katta yozuv ölçami",
     "theme_light": "Kunduzgi",
     "theme_dark": "Tungi",
-    "tickets_purchase": "Chiptalar xaridi"
+    "tickets_purchase": "Çiptalar xaridi",
+    "read_more": "Batafsil öqiş",
+    "news_error": "Yangiliklarni yuklaşda xatolik yuz berdi.",
+    "retry": "Qayta uriniş"
   },
   "alerts": {
     "error_general": "Nimadir xato ketdi!",
     "login_success": "Hisobingizga muvaffaqiyatli kirdingiz",
     "message_sent": "Xabaringiz yetkazildi",
-    "ticket_purchased": "Chipta sotib olindi",
-    "tickets_limited": "Chiptalar yetmaydi",
-    "tickets_sold_out": "Chiptalar tugadi"
+    "ticket_purchased": "Çipta sotib olindi",
+    "tickets_limited": "Çiptalar yetmaydi",
+    "tickets_sold_out": "Çiptalar tugadi"
   },
   "sponsor": {
     "title": "Qovun Sayli Festivaliga sponsorlik qoidalari",
-    "description": "Sizning kompaniyangiz uchun uniq imkoniyat - festival sponsorligi orqali brendingizni rivojlantiring va maqsadli auditoriyaga yaqinlashing.",
+    "description": "Sizning kompaniyangiz uçun uniq imkoniyat - festival sponsorligi orqali brendingizni rivojlantiring va maqsadli auditoriyaga yaqinlaşing.",
     "benefits": {
       "title": "Sponsorlik afzalliklari",
       "list": [
-        "Maqsadli auditoriyaga to'g'ridan-to'g'ri murojaat",
-        "Raqobatdan ustun bo'lish imkoniyati",
-        "Brend taniqligini oshirish"
+        "Maqsadli auditoriyaga töğridan-töğri murojaat",
+        "Raqobatdan ustun böliş imkoniyati",
+        "Brend taniqligini oşiriş"
       ]
     },
     "categories": {
@@ -227,7 +235,7 @@
       "platinum": {
         "title": "Platinum sponsorlik",
         "items": [
-          "Bosh sponsor",
+          "Boş sponsor",
           "Umumiy sponsorlik"
         ]
       },
@@ -243,17 +251,17 @@
       "silver": {
         "title": "Silver sponsorlik",
         "items": [
-          "Rasmiy ichimlik",
-          "Kechki qabul sponsori",
+          "Rasmiy içimlik",
+          "Keçki qabul sponsori",
           "Biznes zonasi sponsori",
-          "Zaryadlash stansiyasi sponsori"
+          "Zaryadlaş stansiyasi sponsori"
         ]
       }
     },
     "opportunity": {
       "title": "Sponsorlik imkoniyatlari",
-      "description": "Har bir sponsorlik paketi sizning kompaniya maqsadlaringiz va ehtiyojlaringizga moslashtirilgan bo'lib, maksimal darajada samaradorlikni ta'minlaydi.",
-      "note": "Eslatma: Sponsorlik bo'yicha qo'shimcha kelishmalar ham amalga oshirilishi mumkin."
+      "description": "Har bir sponsorlik paketi sizning kompaniya maqsadlaringiz va ehtiyojlaringizga moslaştirilgan bölib, maksimal darajada samaradorlikni ta'minlaydi.",
+      "note": "Eslatma: Sponsorlik böyiça qöşimça kelişmalar ham amalga oşirilişi mumkin."
     }
   },
   "nominations": {
@@ -265,35 +273,35 @@
       "info": "Ma'lumot"
     },
     "introduction": {
-      "part1": "Festivalimizdagi eng sara qovunlar uchun mo'ljallangan oliy nominatsiyalar. G'oliblar uchun maxsus avtomobil sovrinlari bilan!"
+      "part1": "Festivalimizdagi eng sara qovunlar uçun möljallangan oliy nominatsiyalar. Ğoliblar uçun maxsus avtomobil sovrinlari bilan!"
     },
     "card_title": {
       "gold": "Oltin nominatsiya",
-      "silver": "Kumush nominatsiya",
+      "silver": "Kumuş nominatsiya",
       "bronze": "Bronza nominatsiya"
     },
     "card_desc": {
-      "gold": "Eng yaxshi qovun yetishtiruvchilar uchun oliy mukofot va avtomobil sovrini.",
-      "silver": "Qovunchilikda innovatsion yondashuv va yuqori natijalar uchun.",
-      "bronze": "An'anaviy usullarda eng yaxshi natija ko'rsatgan ishtirokchilar uchun."
+      "gold": "Eng yaxşi qovun yetiştiruvçilar uçun oliy mukofot va avtomobil sovrini.",
+      "silver": "Qovunçilikda innovatsion yondaşuv va yuqori natijalar uçun.",
+      "bronze": "An'anaviy usullarda eng yaxşi natija körsatgan iştirokçilar uçun."
     },
     "info": {
       "title": "Festival haqida",
-      "desc1": "Mazkur konsepsiyaning asosiy maqsadi O‘zbekiston Respublikasi Prezidentining 2023 yil 26 apreldagi “Respublikaning turizm salohiyatini jadal rivojlantirish hamda mahalliy va xorijiy turistlar sonini yanada oshirishga doir qo‘shimcha chora-tadbirlar to‘g‘risida”gi PQ-135-sonli qarori hamda Vazirlar Mahkamasining “2021-2022 yillarda Xorazm viloyatining turizm salohiyatini yanada rivojlantirish chora-tadbirlari to‘g‘risida” 2021 yil 14 iyundagi 369-son qarorida belgilangan vazifalarning ijrosini ta’minlash hamda mamlakatimizning turizm salohiyatini namoyish etish maqsadida xalqaro “Qovun sayli” festivalini yuqori saviyada tashkil etishdan iborat.",
+      "desc1": "Mazkur konsepsiyaning asosiy maqsadi Özbekiston Respublikasi Prezidentining 2023 yil 26 apreldagi “Respublikaning turizm salohiyatini jadal rivojlantiriş hamda mahalliy va xorijiy turistlar sonini yanada oşirişga doir qöşimça çora-tadbirlar töğrisida”gi PQ-135-sonli qarori hamda Vazirlar Mahkamasining “2021-2022 yillarda Xorazm viloyatining turizm salohiyatini yanada rivojlantiriş çora-tadbirlari töğrisida” 2021 yil 14 iyundagi 369-son qarorida belgilangan vazifalarning ijrosini ta’minlaş hamda mamlakatimizning turizm salohiyatini namoyiş etiş maqsadida xalqaro “Qovun sayli” festivalini yuqori saviyada taşkil etişdan iborat.",
       "festival_info_title": "Festival haqida ma'lumotlar:",
-      "location": "Manzil: Xiva shahar, Arda Xiva majmuasi",
+      "location": "Manzil: Xiva şahar, Arda Xiva majmuasi",
       "date": "Sana: 7-9 Avgust, 2026",
-      "participants": "Ishtirokchilar: O'zbekistonning barcha viloyatlaridan 200+ fermer xo'jaliklari",
-      "prize": "Mukofot jamg'armasi: Umumiy qiymati 300+ million so'm",
-      "desc2": "“Qovun sayli” festivali 2026 yil 7 – 9 avgust kunlari Xiva shahridagi “Arda Xiva” turistik majmuasi hududida hamda “Ichan qal’a” majmuasining “Polvon darvozasi”dan “Alleya maydoni”ga tutash hududda o‘tkaziladi. Festival doirasida viloyatdagi shaharlar va tumanlar hokimliklari pavilonlari tashkil qilinib, o‘z hududlarida yetishtirilgan qovun mahsulotlari, meva-sabzavotlar, poliz ekinlari hamda hunarmandchilik mahsulotlari bilan ishtirok etadilar.",
-      "history_title": "Qovunchilik tarixi:",
-      "history_desc": "O'zbekiston hududida qovun etishtirish an'anasi 3000 yildan ortiq tarixga ega. Bugungi kunda mamlakatda 160 dan ortiq qovun navlari mavjud bo'lib, ularning har biri o'ziga xos ta'm, hid va tashqi ko'rinishga ega."
+      "participants": "Iştirokçilar: Özbekistonning barça viloyatlaridan 200+ fermer xöjaliklari",
+      "prize": "Mukofot jamğarmasi: Umumiy qiymati 300+ million söm",
+      "desc2": "“Qovun sayli” festivali 2026 yil 7 – 9 avgust kunlari Xiva şahridagi “Arda Xiva” turistik majmuasi hududida hamda “Içan qal’a” majmuasining “Polvon darvozasi”dan “Alleya maydoni”ga tutaş hududda ötkaziladi. Festival doirasida viloyatdagi şaharlar va tumanlar hokimliklari pavilonlari taşkil qilinib, öz hududlarida yetiştirilgan qovun mahsulotlari, meva-sabzavotlar, poliz ekinlari hamda hunarmandçilik mahsulotlari bilan iştirok etadilar.",
+      "history_title": "Qovunçilik tarixi:",
+      "history_desc": "Özbekiston hududida qovun etiştiriş an'anasi 3000 yildan ortiq tarixga ega. Bugungi kunda mamlakatda 160 dan ortiq qovun navlari mavjud bölib, ularning har biri öziga xos ta'm, hid va taşqi körinişga ega."
     },
     "nominations_desc": {
-      "gran_pri": "Qovun sayli xalqaro festivalidagi eng oliy mukofot - festival g'olibiga",
-      "first": "Festival davomida eng yuqori ball to'plagan va hakamlar hay'ati tomonidan tanlangan ishtirokchi uchun",
-      "second": "Festival davomida ajralib turgan va hakamlar hay'ati tomonidan tanlab olingan ishtirokchi uchun",
-      "third": "Festival davomida o'ziga xos yutuqlarga erishgan ishtirokchi uchun"
+      "gran_pri": "Qovun sayli xalqaro festivalidagi eng oliy mukofot - festival ğolibiga",
+      "first": "Festival davomida eng yuqori ball töplagan va hakamlar hay'ati tomonidan tanlangan iştirokçi uçun",
+      "second": "Festival davomida ajralib turgan va hakamlar hay'ati tomonidan tanlab olingan iştirokçi uçun",
+      "third": "Festival davomida öziga xos yutuqlarga erişgan iştirokçi uçun"
     },
     "nominations_date": {
       "gran_pri": "10-avgust",
@@ -303,9 +311,9 @@
     },
     "nominations_location": {
       "gran_pri": "Arda Xiva",
-      "first": "Ichan Qal'a",
-      "second": "Ichan Qal'a",
-      "third": "Ichan Qal'a"
+      "first": "Içan Qal'a",
+      "second": "Içan Qal'a",
+      "third": "Içan Qal'a"
     },
     "prizes": {
       "tracker": "Tracker",
@@ -315,9 +323,9 @@
     },
     "titles": {
       "gran_pri": "Gran-pri",
-      "first": "1-o‘rin",
-      "second": "2-o‘rin",
-      "third": "3-o‘rin"
+      "first": "1-örin",
+      "second": "2-örin",
+      "third": "3-örin"
     }
   },
   "contents": {
@@ -325,73 +333,73 @@
     "subtitle": "Mundarijasi",
     "menuItems": {
       "1": {
-        "title": "Festival joyi va kirish",
-        "shortDesc": "Festival o‘tkaziladigan joy va kirish tartibi haqida ma’lumot",
+        "title": "Festival joyi va kiriş",
+        "shortDesc": "Festival ötkaziladigan joy va kiriş tartibi haqida ma’lumot",
         "detailedInfo": {
-          "description": "Festival qadimiy Xiva shahrida, Arda Xiva hududida o‘tkaziladi. Kirish bepul, barcha mehmonlar uchun ochiq.",
+          "description": "Festival qadimiy Xiva şahrida, Arda Xiva hududida ötkaziladi. Kiriş bepul, barça mehmonlar uçun oçiq.",
           "details": [
-            "Manzil: Xiva shahar, Arda Xiva",
-            "Kirish: Bepul",
-            "Ish vaqti: 10:00 – 22:00",
-            "Tashkilotchilar tomonidan xavfsizlik va qulaylik ta’minlanadi"
+            "Manzil: Xiva şahar, Arda Xiva",
+            "Kiriş: Bepul",
+            "Iş vaqti: 10:00 – 22:00",
+            "Taşkilotçilar tomonidan xavfsizlik va qulaylik ta’minlanadi"
           ],
           "note": ""
         }
       },
       "2": {
         "title": "Festival dasturi",
-        "shortDesc": "Festival davomida o‘tkaziladigan asosiy tadbirlar",
+        "shortDesc": "Festival davomida ötkaziladigan asosiy tadbirlar",
         "detailedInfo": {
-          "description": "Festivalda ochilish marosimi, qovun ko‘rgazmasi, tanlovlar va madaniy dasturlar bo‘lib o‘tadi.",
+          "description": "Festivalda oçiliş marosimi, qovun körgazmasi, tanlovlar va madaniy dasturlar bölib ötadi.",
           "details": [
-            "7 avgust kuni – soat 20:00 da Festival doirasida Xorazmning taniqli san’atkorlari konsert dasturi o‘tkaziladi.",
-            "8 avgust kuni – soat 20:00 da Festival doirasida DJ Macarella va taniqli xorijiy xonanda Maksimning konsert dasturi o‘tkaziladi.",
-            "8-9 avgust kunlari – soat 10:00 dan 19:00 gacha viloyatdagi shaharlar va tumanlar hokimliklari pavilonlarida qovun mahsulotlari ko‘rgazmasi o‘tkaziladi.",
-            "9 avgust kuni soat 20:00 da Festivalning taqdirlash marosimi va yopilish gala konsert dasturi o‘tkaziladi",
-            "Yopilish marosimiga bag‘ishlab tashkil qilinadigan konsert dasturida O‘zbekiston xalq artistlari G‘ulomjon Yoqubov va Gulsanam Mamazoitova, O‘zbekiston, Qoraqalpog‘iston xalq artsitlari G‘ofur va G‘ulom Eshchanovlar, O‘zbekistonda xizmat ko‘rsatgan artist Ziyoda, honanda Botir Qodirov va viloyatimizning taniqli san’atkorlari ishtirok etadi.",
-            "Shuningdek, 9 avgust kuni – soat 10:00 dan 19:00 gacha pavilonlarda tashkil qilingan qovun mahsulotlari ko‘rgazmasi hakamlar tomonidan baholanadi.",
-            "9 avgust kuni soat 20:00 da Festivalning taqdirlash marosimi va yopilish gala konsert dasturi tashkil etiladi.",
-            "Bundan tashqari, “Qovun sayli” festivali doirasida quyidagi tadbirlarni 8-9 avgust kunlari kun davomida o‘tkazish rejalashtirildi:",
-            "1. Madaniy tadbirlar: badiiy jamoalar va folklor guruhlarining jonli ijrodagi chiqishlari; Xon va ayonlari chiqishi, teatrlashtirilgan sahna ko‘rinishlari va qo‘g‘irchoq teatri tomoshalari; xalq og‘zaki ijodi namunalari va boshqa madaniy tadbirlar tashkil qilinadi.",
-            "2. Hunarmandchilik: Tasviriy va amaliy san’at asarlari namoyishi; milliy liboslar ko‘rgazmasi; hunarmandchilik mahsulotlari ko‘rgazmasi, kulolchilik ustalari tomonidan tayyorlangan mahsulotlar ko‘rgazmasi tashkil etiladi.",
-            "3. Milliy taomlar va qovun sayli: festival doirasida milliy taomlar va Xorazm nonlarini tayyorlash bo‘yicha mahorat darslari o‘tkaziladi.",
-            "4. Milliy sport turlari va xalq o‘yinlari: milliy sport turlari: milliy kurash, belbog‘li kurash, bel olish va uch kurash bahodirlar o‘yini va tosh ko‘tarish, o‘zbek jang san’ati, turon yakkakurashi, mas restling tashkil etilishi rejalashtirilgan. Xalq o‘yinlari: arqon tortish, oq terakmi – ko‘k terak, mindi, darra, kim oladi-ya, kim kuchli, xamir-patir o‘yinlari tashkil etilishi rejalashtirilgan.",
-            "Shu bilan birga festivalni tashkil etish bo‘yicha: mehmonlar va mahalliy aholi uchun maxsus fotosuratga tushish joylari tashkil etiladi. “Qovun sayli” festivaliga xorijiy va mahalliy sayyohlarni yanada ko‘proq jalb qilish maqsadida, festivalning rasmiy sayti, videorolik va targ‘ibot materiallari tayyorlanadi. Ommaviy axborot vositalari, keng auditoriyaga ega bo‘lgan internet saytlari va ijtimoiy tarmoqlardagi sahifalar orqali yoritib boriladi."
+            "7 avgust kuni – soat 20:00 da Festival doirasida Xorazmning taniqli san’atkorlari konsert dasturi ötkaziladi.",
+            "8 avgust kuni – soat 20:00 da Festival doirasida DJ Macarella va taniqli xorijiy xonanda Maksimning konsert dasturi ötkaziladi.",
+            "8-9 avgust kunlari – soat 10:00 dan 19:00 gaça viloyatdagi şaharlar va tumanlar hokimliklari pavilonlarida qovun mahsulotlari körgazmasi ötkaziladi.",
+            "9 avgust kuni soat 20:00 da Festivalning taqdirlaş marosimi va yopiliş gala konsert dasturi ötkaziladi",
+            "Yopiliş marosimiga bağişlab taşkil qilinadigan konsert dasturida Özbekiston xalq artistlari Ğulomjon Yoqubov va Gulsanam Mamazoitova, Özbekiston, Qoraqalpoğiston xalq artsitlari Ğofur va Ğulom Eşçanovlar, Özbekistonda xizmat körsatgan artist Ziyoda, honanda Botir Qodirov va viloyatimizning taniqli san’atkorlari iştirok etadi.",
+            "Şuningdek, 9 avgust kuni – soat 10:00 dan 19:00 gaça pavilonlarda taşkil qilingan qovun mahsulotlari körgazmasi hakamlar tomonidan baholanadi.",
+            "9 avgust kuni soat 20:00 da Festivalning taqdirlaş marosimi va yopiliş gala konsert dasturi taşkil etiladi.",
+            "Bundan taşqari, “Qovun sayli” festivali doirasida quyidagi tadbirlarni 8-9 avgust kunlari kun davomida ötkaziş rejalaştirildi:",
+            "1. Madaniy tadbirlar: badiiy jamoalar va folklor guruhlarining jonli ijrodagi çiqişlari; Xon va ayonlari çiqişi, teatrlaştirilgan sahna körinişlari va qöğirçoq teatri tomoşalari; xalq oğzaki ijodi namunalari va boşqa madaniy tadbirlar taşkil qilinadi.",
+            "2. Hunarmandçilik: Tasviriy va amaliy san’at asarlari namoyişi; milliy liboslar körgazmasi; hunarmandçilik mahsulotlari körgazmasi, kulolçilik ustalari tomonidan tayyorlangan mahsulotlar körgazmasi taşkil etiladi.",
+            "3. Milliy taomlar va qovun sayli: festival doirasida milliy taomlar va Xorazm nonlarini tayyorlaş böyiça mahorat darslari ötkaziladi.",
+            "4. Milliy sport turlari va xalq öyinlari: milliy sport turlari: milliy kuraş, belboğli kuraş, bel oliş va uç kuraş bahodirlar öyini va toş kötariş, özbek jang san’ati, turon yakkakuraşi, mas restling taşkil etilişi rejalaştirilgan. Xalq öyinlari: arqon tortiş, oq terakmi – kök terak, mindi, darra, kim oladi-ya, kim kuçli, xamir-patir öyinlari taşkil etilişi rejalaştirilgan.",
+            "Şu bilan birga festivalni taşkil etiş böyiça: mehmonlar va mahalliy aholi uçun maxsus fotosuratga tuşiş joylari taşkil etiladi. “Qovun sayli” festivaliga xorijiy va mahalliy sayyohlarni yanada köproq jalb qiliş maqsadida, festivalning rasmiy sayti, videorolik va tarğibot materiallari tayyorlanadi. Ommaviy axborot vositalari, keng auditoriyaga ega bölgan internet saytlari va ijtimoiy tarmoqlardagi sahifalar orqali yoritib boriladi."
           ],
           "note": ""
         }
       },
       "3": {
-        "title": "Tashkilotchilar va hamkorlar",
-        "shortDesc": "Festival tashkilotchilari va hamkorlari haqida ma’lumot",
+        "title": "Taşkilotçilar va hamkorlar",
+        "shortDesc": "Festival taşkilotçilari va hamkorlari haqida ma’lumot",
         "detailedInfo": {
-          "description": "Festival O‘zbekiston Respublikasi Qishloq xo‘jaligi vazirligi va mahalliy hokimiyatlar tomonidan tashkil etiladi.",
+          "description": "Festival Özbekiston Respublikasi Qişloq xöjaligi vazirligi va mahalliy hokimiyatlar tomonidan taşkil etiladi.",
           "details": [
-            "Tashkilotchilar: Qishloq xo‘jaligi vazirligi, Xiva shahar hokimligi",
-            "Hamkorlar: Turli tashkilot va kompaniyalar"
+            "Taşkilotçilar: Qişloq xöjaligi vazirligi, Xiva şahar hokimligi",
+            "Hamkorlar: Turli taşkilot va kompaniyalar"
           ],
           "note": ""
         }
       },
       "4": {
-        "title": "Xalqaro ishtirokchilar",
-        "shortDesc": "Festivalda ishtirok etuvchi xorijiy mehmonlar va delegatsiyalar",
+        "title": "Xalqaro iştirokçilar",
+        "shortDesc": "Festivalda iştirok etuvçi xorijiy mehmonlar va delegatsiyalar",
         "detailedInfo": {
-          "description": "Festivalda chet ellik mehmonlar va delegatsiyalar ham ishtirok etadi.",
+          "description": "Festivalda çet ellik mehmonlar va delegatsiyalar ham iştirok etadi.",
           "details": [
             "Turli davlatlardan kelgan delegatsiyalar",
-            "Xalqaro hamkorlik va tajriba almashinuvi"
+            "Xalqaro hamkorlik va tajriba almaşinuvi"
           ],
           "note": ""
         }
       },
       "5": {
-        "title": "Ishtirokchilar va mehmonlar",
-        "shortDesc": "Festivalda qatnashuvchi fermerlar, hunarmandlar va mehmonlar",
+        "title": "Iştirokçilar va mehmonlar",
+        "shortDesc": "Festivalda qatnaşuvçi fermerlar, hunarmandlar va mehmonlar",
         "detailedInfo": {
-          "description": "Festivalda O‘zbekistonning barcha hududlaridan fermerlar, hunarmandlar va san’atkorlar ishtirok etadi.",
+          "description": "Festivalda Özbekistonning barça hududlaridan fermerlar, hunarmandlar va san’atkorlar iştirok etadi.",
           "note": {
-            "text": "Festivalda 200 dan ortiq fermer xo‘jaliklari va yuzlab mehmonlar qatnashadi."
+            "text": "Festivalda 200 dan ortiq fermer xöjaliklari va yuzlab mehmonlar qatnaşadi."
           }
         }
       },
@@ -399,27 +407,27 @@
         "title": "Nominatsiyalar va sovrinlar",
         "shortDesc": "Festival doirasidagi tanlovlar va mukofotlar",
         "detailedInfo": {
-          "description": "Eng yaxshi qovun yetishtiruvchilar uchun maxsus nominatsiyalar va sovrinlar taqdim etiladi.",
+          "description": "Eng yaxşi qovun yetiştiruvçilar uçun maxsus nominatsiyalar va sovrinlar taqdim etiladi.",
           "note": ""
         }
       },
       "7": {
         "title": "Madaniy dastur",
-        "shortDesc": "Festival davomida o‘tkaziladigan madaniy tadbirlar",
+        "shortDesc": "Festival davomida ötkaziladigan madaniy tadbirlar",
         "detailedInfo": {
-          "description": "Festivalda milliy folklor ansambllari, estrada yulduzlari va raqs guruhlari ishtirok etadi.",
+          "description": "Festivalda milliy folklor ansambllari, estrada yulduzlari va raqs guruhlari iştirok etadi.",
           "details": [
             "Folklor ansambllari",
             "Estrada yulduzlari",
-            "Raqs va o‘yinlar"
+            "Raqs va öyinlar"
           ]
         }
       },
       "8": {
-        "title": "San’atkorlar ishtiroki",
-        "shortDesc": "Mashhur san’atkorlar va ularning chiqishlari",
+        "title": "San’atkorlar iştiroki",
+        "shortDesc": "Maşhur san’atkorlar va ularning çiqişlari",
         "detailedInfo": {
-          "description": "Festivalda mashhur san’atkorlar ishtirok etib, o‘z chiqishlarini namoyish etadi.",
+          "description": "Festivalda maşhur san’atkorlar iştirok etib, öz çiqişlarini namoyiş etadi.",
           "note": {
             "artist1": {
               "date": "16-avgust"
@@ -428,12 +436,12 @@
         }
       },
       "9": {
-        "title": "Milliy kiyimlar va hunarmandchilik",
-        "shortDesc": "Milliy kiyimlar va hunarmandchilik ko‘rgazmasi",
+        "title": "Milliy kiyimlar va hunarmandçilik",
+        "shortDesc": "Milliy kiyimlar va hunarmandçilik körgazmasi",
         "detailedInfo": {
-          "description": "Festivalda milliy kiyimlar va hunarmandchilik mahsulotlari ko‘rgazmasi ham o‘tkaziladi.",
+          "description": "Festivalda milliy kiyimlar va hunarmandçilik mahsulotlari körgazmasi ham ötkaziladi.",
           "note": {
-            "text": "Hunarmandlar o‘z mahsulotlarini namoyish etadi va sotadi."
+            "text": "Hunarmandlar öz mahsulotlarini namoyiş etadi va sotadi."
           }
         }
       }
@@ -444,13 +452,13 @@
         "date": "Sana:",
         "time": "Vaqt:",
         "location": "Manzil:",
-        "visitors": "Tashrif buyuruvchilar soni:",
+        "visitors": "Taşrif buyuruvçilar soni:",
         "prize": "Asosiy mukofot:"
       },
       "values": {
         "date": "15-20 Avgust, 2025",
         "time": "10:00 - 22:00",
-        "location": "Xiva shahar, Arda Xiva",
+        "location": "Xiva şahar, Arda Xiva",
         "visitors": "Kutilayotgan 5000+ mehmon",
         "prize": "Chevrolet Tracker"
       }
@@ -467,61 +475,137 @@
           "content": "Karimova Dilnoza, +998 90 234 56 78"
         },
         {
-          "title": "Ishtirokchilar bilan ishlash bo‘limi:",
+          "title": "Iştirokçilar bilan işlaş bölimi:",
           "content": "+998 90 345 67 89"
         }
       ]
     },
     "additional_elements": {
-      "title": "Qo‘shimcha elementlar",
+      "title": "Qöşimça elementlar",
       "items": [
         "Milliy taomlar festivali",
-        "Folklor kechalari",
+        "Folklor keçalari",
         "Hunarmandlar bozori",
         "Qovun eksporti forumi",
-        "Foto ko‘rgazma",
+        "Foto körgazma",
         "Qovun karalari tanlovi",
-        "Yoshlar dasturi",
+        "Yoşlar dasturi",
         "Virtual sayohat"
       ]
     }
   },
-  "arda_khiva_location": "Arda Xiva joylashuvi",
+  "arda_khiva_location": "Arda Xiva joylaşuvi",
   "header": {
-    "call_phone": "Telefon orqali bog'lanish",
-    "send_email": "Elektron pochta",
-    "open_map": "Google Maps xaritasida ochish",
-    "khiva_360_title": "Xiva shahriga 360° virtual sayohat"
+    "call_phone": "Telefon orqali boğlaniş",
+    "send_email": "Elektron poçta",
+    "open_map": "Google Maps xaritasida oçiş",
+    "khiva_360_title": "Xiva şahriga 360° virtual sayohat"
   },
   "hero": {
     "badge": "Festivali 2026 • Xiva",
-    "subtitle": "Qadimiy Xivada mazali qovunlar, milliy madaniyat va mehmondo‘stlik bayrami.",
-    "bg_alt": "Qovun sayli festivali va Xiva Ichan Qal'a manzarasi",
-    "buy_tickets_title": "Festival chiptalarini xarid qilish sahifasiga o'tish",
-    "about_us_title": "Festival haqida batafsil ma'lumot olish",
+    "subtitle": "Qadimiy Xivada mazali qovunlar, milliy madaniyat va mehmondöstlik bayrami.",
+    "bg_alt": "Qovun sayli festivali va Xiva Içan Qal'a manzarasi",
+    "buy_tickets_title": "Festival çiptalarini xarid qiliş sahifasiga ötiş",
+    "about_us_title": "Festival haqida batafsil ma'lumot oliş",
     "about_festival": "Festival haqida",
-    "about_festival_title": "Festival dasturi va ma'lumotlari bilan tanishish",
+    "about_festival_title": "Festival dasturi va ma'lumotlari bilan tanişiş",
     "about_us": "Biz haqimizda",
-    "elder_alt": "Qovun ushlagan Xiva oqsoqoli",
+    "elder_alt": "Qovun uşlagan Xiva oqsoqoli",
     "bubble_text": "Keling, qovundan oling!",
     "bubble_texts": [
       "Keling, qovundan oling!",
       "Qovun sayliga marhamat!",
       "Xorazmning asal qovuni!",
-      "Xivaga xush kelibsiz!",
-      "Asaldek shirin qovunlar!"
+      "Xivaga xuş kelibsiz!",
+      "Asaldek şirin qovunlar!"
     ],
     "badge_date_title": "Iyul – Avgust",
-    "badge_date_sub": "Xiva, O'zbekiston",
+    "badge_date_sub": "Xiva, Özbekiston",
     "badge_varieties_title": "160+ Qovun navi",
-    "badge_varieties_sub": "Xorazm shirin hosili",
-    "badge_entry_title": "Bepul kirish",
-    "badge_entry_sub": "Arda Xiva • Ichan Qal'a",
+    "badge_varieties_sub": "Xorazm şirin hosili",
+    "badge_entry_title": "Bepul kiriş",
+    "badge_entry_sub": "Arda Xiva • Içan Qal'a",
     "badge_dynamic": "7-8-9-avgust, Khiva{{year}}",
-    "countdown_title": "Festival boshlanadi",
+    "countdown_title": "Festival boşlanadi",
     "days": "Kun",
     "hours": "Soat",
     "minutes": "Daqiqa",
     "seconds": "Soniya"
+  },
+  "melons": {
+    "gurvak": {
+      "name": "Gurvak",
+      "season": "Iyul – Avgust oylarida pişadi",
+      "desc": "Xorazmning ramzi bölgan, xuşböy hidi va oğizda eriydigan asaldek şirin qovun navi."
+    },
+    "obi-novvot": {
+      "name": "Obi novvot",
+      "season": "Iyul – Avgust oylarida pişadi",
+      "desc": "Oltin törli pösti va novvotdek quyuq şirasi bilan maşhur, mayin etli qovun."
+    },
+    "kokcha": {
+      "name": "Kökça",
+      "season": "Avgust – Oktabr oylarida pişadi",
+      "desc": "Zumrad naqşli pösti va qarsildoq, tetiklantiruvçi eti bilan ajralib turadigan nav."
+    },
+    "shakarpalak": {
+      "name": "Şakarpalak",
+      "season": "Iyul – Avgust oylarida pişadi",
+      "desc": "Xuşböy ifori va baxmaldek mayin, şakardek şirin eti bilan qadrlanadigan yozgi nav."
+    },
+    "gulobi": {
+      "name": "Gulobi",
+      "season": "Sentabr – Noyabr oylarida pişadi",
+      "desc": "Saqlangani sari yanada şirin bölib boradigan, gulob iforli nodir kuzgi qovun."
+    },
+    "amiri": {
+      "name": "Amiri",
+      "season": "Iyul – Avgust oylarida pişadi",
+      "desc": "Çözinçoq oltin tusli, sersuv tilimlari iliq asal iforini beruvçi qadimiy sara nav."
+    },
+    "xandalak": {
+      "name": "Xandalak",
+      "season": "Iyun – Iyul oylarida pişadi",
+      "desc": "Qovun mavsumini birinçi oçib beruvçi, dumaloq, xuşböy va nozik şirin erta nav."
+    },
+    "bortma": {
+      "name": "Börtma",
+      "season": "Iyul – Avgust oylarida pişadi",
+      "desc": "Yengil qirrali pösti, möl şirasi va yorqin yozgi ifori bilan taniladigan qovun."
+    },
+    "qizilbosh": {
+      "name": "Qizilboş",
+      "season": "Avgust – Oktabr oylarida pişadi",
+      "desc": "Ziç, qarsildoq eti va uzoq saqlanişi bilan ajralib turuvçi keçki Xorazm navi."
+    },
+    "kirmon": {
+      "name": "Kirmon",
+      "season": "Iyul – Avgust oylarida pişadi",
+      "desc": "Qaymoqsimon mayin eti va uzoq saqlanuvçi şirin ta'miga ega qadimiy voha navi."
+    },
+    "beshak": {
+      "name": "Beşak",
+      "season": "Avgust – Oktabr oylarida pişadi",
+      "desc": "Qalin oltin tusli eti va töyingan mazasi bilan haftalab taze turuvçi kuzgi nav."
+    },
+    "chinoz": {
+      "name": "Çinoz",
+      "season": "Iyul – Avgust oylarida pişadi",
+      "desc": "Sersuv, qarsildoq va toza asal ta'mli, yozgi issiq kunlar uçun ajoyib nav."
+    }
+  },
+  "videos": {
+    "v1": {
+      "title": "Qovun Sayli 2024 — Festivalning eng yorqin lahzalari",
+      "tag": "Festival lavhalari"
+    },
+    "v2": {
+      "title": "Qovun Sayli 2024 — Tantanali yopiliş marosimi",
+      "tag": "Yopiliş galasi"
+    },
+    "v3": {
+      "title": "Qovun Sayli 2023 — Oçiliş marosimi",
+      "tag": "Oçiliş marosimi"
+    }
   }
 }

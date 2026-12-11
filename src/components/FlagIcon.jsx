@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useId } from 'react';
 
 /**
  * Renders the language flag as an inline SVG icon to avoid caching delays and clipping.
  */
 export const FlagIcon = ({ code, className = 'w-5 h-5 shrink-0' }) => {
+  const clipId = useId();
   if (code === 'en') {
     return (
       <svg
@@ -48,6 +49,125 @@ export const FlagIcon = ({ code, className = 'w-5 h-5 shrink-0' }) => {
           fill="#ec1c24"
           d="M0 43c0 6.075 3.373 11 10 11h44c6.627 0 10-4.925 10-11v-4H0z"
         />
+      </svg>
+    );
+  }
+
+  if (code === 'es') {
+    return (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 64 64"
+        className={className}
+        aria-hidden="true"
+      >
+        <defs>
+          <clipPath id={clipId}>
+            <rect x="0" y="10" width="64" height="44" rx="10" />
+          </clipPath>
+        </defs>
+        <g clipPath={`url(#${clipId})`}>
+          <rect x="0" y="10" width="64" height="44" fill="#c60b1e" />
+          <rect x="0" y="21" width="64" height="22" fill="#ffc400" />
+          {/* Simplified Spanish Coat of Arms */}
+          <rect x="14.5" y="26.5" width="9" height="10" rx="2.5" fill="#ad1519" stroke="#9a7b00" strokeWidth="1.2" />
+          <rect x="19" y="27" width="4" height="4.5" fill="#e6e7e8" />
+          <rect x="15" y="31.5" width="4" height="4.5" fill="#ffc400" />
+          <path d="M15.5 25.5h7l-.8-2h-5.4z" fill="#c8b100" />
+          <rect x="12" y="27" width="1.6" height="9" rx="0.6" fill="#d1d5db" />
+          <rect x="24.4" y="27" width="1.6" height="9" rx="0.6" fill="#d1d5db" />
+        </g>
+      </svg>
+    );
+  }
+
+  if (code === 'fr') {
+    return (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 64 64"
+        className={className}
+        aria-hidden="true"
+      >
+        <defs>
+          <clipPath id={clipId}>
+            <rect x="0" y="10" width="64" height="44" rx="10" />
+          </clipPath>
+        </defs>
+        <g clipPath={`url(#${clipId})`}>
+          <rect x="0" y="10" width="21.5" height="44" fill="#002654" />
+          <rect x="21.5" y="10" width="21" height="44" fill="#f3f4f6" />
+          <rect x="42.5" y="10" width="21.5" height="44" fill="#ce1126" />
+        </g>
+      </svg>
+    );
+  }
+
+  if (code === 'zh' || code === 'cn') {
+    return (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 64 64"
+        className={className}
+        aria-hidden="true"
+      >
+        <defs>
+          <clipPath id={clipId}>
+            <rect x="0" y="10" width="64" height="44" rx="10" />
+          </clipPath>
+        </defs>
+        <g clipPath={`url(#${clipId})`}>
+          <rect x="0" y="10" width="64" height="44" fill="#de2910" />
+          {/* Main Star */}
+          <polygon
+            fill="#ffde00"
+            points="13.5,16 15.1,20.8 20.1,20.8 16.1,23.8 17.6,28.6 13.5,25.6 9.4,28.6 10.9,23.8 6.9,20.8 11.9,20.8"
+          />
+          {/* Four Smaller Arcing Stars */}
+          <polygon
+            fill="#ffde00"
+            transform="translate(24, 15.5) scale(0.32) rotate(23)"
+            points="0,-6 1.8,-1.8 6,-1.8 2.6,0.9 3.9,5.2 0,2.5 -3.9,5.2 -2.6,0.9 -6,-1.8 -1.8,-1.8"
+          />
+          <polygon
+            fill="#ffde00"
+            transform="translate(27.5, 20.5) scale(0.32) rotate(45)"
+            points="0,-6 1.8,-1.8 6,-1.8 2.6,0.9 3.9,5.2 0,2.5 -3.9,5.2 -2.6,0.9 -6,-1.8 -1.8,-1.8"
+          />
+          <polygon
+            fill="#ffde00"
+            transform="translate(27.5, 26.8) scale(0.32) rotate(69)"
+            points="0,-6 1.8,-1.8 6,-1.8 2.6,0.9 3.9,5.2 0,2.5 -3.9,5.2 -2.6,0.9 -6,-1.8 -1.8,-1.8"
+          />
+          <polygon
+            fill="#ffde00"
+            transform="translate(24, 31.8) scale(0.32) rotate(20)"
+            points="0,-6 1.8,-1.8 6,-1.8 2.6,0.9 3.9,5.2 0,2.5 -3.9,5.2 -2.6,0.9 -6,-1.8 -1.8,-1.8"
+          />
+        </g>
+      </svg>
+    );
+  }
+
+  if (code === 'ja' || code === 'jp') {
+    return (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 64 64"
+        className={className}
+        aria-hidden="true"
+      >
+        <rect
+          x="0.5"
+          y="10.5"
+          width="63"
+          height="43"
+          rx="9.5"
+          fill="#f8f9fa"
+          stroke="#d1d5db"
+          strokeWidth="1"
+        />
+        <circle cx="32" cy="32" r="11.5" fill="#bc002d" />
       </svg>
     );
   }

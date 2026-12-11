@@ -1,0 +1,623 @@
+{
+  "navlinks": {
+    "home": "ホーム",
+    "about": "フェスティバルについて",
+    "news": "ニュース",
+    "gallery": "ギャラリー",
+    "contact": "お問い合わせ",
+    "content": "プログラム",
+    "nomination": "表彰部門"
+  },
+  "main": {
+    "festival": "フェスティバル",
+    "title": "ヒヴァ・メロンフェスティバル ― 伝統と甘い味わいの祭典！",
+    "description": "ヒヴァのメロンの楽園へようこそ！古都ヒヴァで毎年開催されるメロンフェスティバルは、絶品メロン、伝統文化、そして温かいおもてなしを体感できる特別な祭典です。"
+  },
+  "about": {
+    "subtitle": "古都ヒヴァで幾世紀にもわたり磨かれたメロン栽培の技、民族文化、そして心温まるおもてなしの祭典。",
+    "info1": "古都ヒヴァのイチャン・カラで毎年開催されるメロンフェスティバルは、甘いメロンの展示会にとどまらず、何世紀にもわたり受け継がれてきた民族の伝統、おもてなし、農業文化を鮮やかに表現する祭典です。",
+    "info2": "フェスティバルは年々規模を拡大し、ウズベキスタン各地のみならず海外からも数多くの来場者を迎えています。会場では希少な絶品メロンが並び、その豊かな風味を味わえるほか、伝統芸能やコンサート、民族遊戯、バザールなども開催されます。",
+    "info3": "メロンフェスティバルは単なるお祭りではなく、古都ヒヴァのおもてなし、豊かな文化、そしてかけがえのない農業遺産を体感できる特別な機会です。毎年さらなる賑わいとともに皆様をお迎えいたします。",
+    "read_more": "詳しく見る",
+    "read_more_title": "フェスティバルの詳細情報を見る",
+    "highlights": [
+      "3,000年以上の歴史を誇るホレズムのメロン文化",
+      "ウズベキスタン国内外からの来場者と代表団",
+      "伝統舞踊、ライブコンサート、メロン試食会"
+    ],
+    "photo_main_badge": "イチャン・カラ • ヒヴァ",
+    "photo_main_caption": "夕暮れに映える野外ガラステージ",
+    "photo_melons_badge": "ホレズムの恵み",
+    "photo_melons_caption": "希少な甘いメロン品種",
+    "photo_pavilions_badge": "アルダ・ヒヴァ • 市場",
+    "photo_pavilions_caption": "パビリオンと伝統工芸フェア",
+    "click_photos_hint": "写真をクリックして次を見る",
+    "eyebrow": "ヒヴァ • 国際文化フェスティバル",
+    "heritage_label": "年の歴史"
+  },
+  "section": {
+    "melons_types": "メロンの品種",
+    "melons_subtitle": "古都ホレズムの大地で育まれたグルヴァク、オビ・ノヴォット、ククチャ、シャカルパラクなどの名高い甘いメロン品種",
+    "melons_badge": "選りすぐりの民族遺産 • ホレズムのメロン文化",
+    "all_varieties": "すべて",
+    "popular": "人気品種",
+    "summer": "夏の完熟メロン",
+    "autumn": "秋・貯蔵メロン",
+    "sweetness": "甘さ",
+    "weight": "重さ",
+    "season": "収穫時期",
+    "quick_view": "クイック表示",
+    "close": "閉じる",
+    "festival_stats": "フェスティバル統計",
+    "festival_videos": "フェスティバル映像",
+    "useful_links": "関連リンク",
+    "melons_tap_hint": "タップで詳細表示 • スワイプして閲覧",
+    "news_subtitle": "ヒヴァ・メロンフェスティバルの公式ニュース、文化ハイライト、最新レポートをお届けします。",
+    "festival_videos_subtitle": "ヒヴァ・メロンフェスティバルの華やかなハイライト、ガラコンサート、熱気あふれる会場の様子をご覧ください。",
+    "watch_on_youtube": "YouTubeで見る"
+  },
+  "stat": {
+    "participants": "出展者",
+    "melon_varieties": "メロン品種",
+    "visitors": "来場者",
+    "sold_products": "販売商品"
+  },
+  "social": {
+    "eyebrow": "公式 Instagram",
+    "banner_text": "古都ヒヴァからフェスティバルの熱気をリアルタイムで",
+    "subscribers": "フォロワー",
+    "posts": "投稿",
+    "cta_primary": "準備の舞台裏、コンサート発表、メロン展示、毎日の最新ハイライトをひとつのページでお届けします。",
+    "cta_secondary": "Instagramでフォロー"
+  },
+  "footer": {
+    "all_rights_reserved": "All Rights Reserved",
+    "developed_by": "制作",
+    "scroll_to_top": "ページ上部へ戻る",
+    "back_to_top": "トップへ"
+  },
+  "contact": {
+    "title": "お問い合わせ"
+  },
+  "not_found": {
+    "title": "ページが見つかりません！",
+    "description": "お探しのページは見つかりませんでした。メロンフェスティバルの他のページをご覧ください。",
+    "refresh": "ページを更新",
+    "homepage": "ホームへ戻る"
+  },
+  "ui": {
+    "loading": "読み込み中...",
+    "theme_select": "テーマを選択",
+    "grayscale": "グレースケールモード",
+    "font_size": "文字サイズ",
+    "become_sponsor": "スポンサーになる",
+    "latest_news": "最新ニュース",
+    "all_news": "すべてのニュース",
+    "address": "住所",
+    "email": "メールアドレス",
+    "phone": "電話番号",
+    "full_name": "氏名",
+    "phone_number": "電話番号",
+    "message": "メッセージ",
+    "send": "送信",
+    "profile": "プロフィール",
+    "my_tickets": "マイチケット",
+    "logout": "ログアウト",
+    "page_not_found": "ページが見つかりません！",
+    "view_all": "すべて見る",
+    "prev": "前へ",
+    "next": "次へ",
+    "test_mode": "サイトはテストモードで稼働中です",
+    "password": "パスワード",
+    "login": "ログイン",
+    "sign_up": "新規登録",
+    "already_have_account": "すでにアカウントをお持ちですか？",
+    "first_name": "名",
+    "last_name": "姓",
+    "sign_up_title": "アカウント作成",
+    "not_logged_in": "未ログイン",
+    "login_title": "アカウントにログイン",
+    "date": "日付",
+    "time": "時間",
+    "seat_number": "座席番号",
+    "forgot_password": "パスワードをお忘れですか？",
+    "or": "または",
+    "send_link": "リンクを送信",
+    "link_sent_title": "リンクを送信しました",
+    "link_sent_desc": "パスワード再設定用リンクをメールに送信しました。受信トレイをご確認ください。",
+    "back_to_login": "ログインに戻る",
+    "send_link_desc": "再設定用リンクを受け取るメールアドレスを入力してください。",
+    "not_registered": "まだ登録されていませんか？",
+    "scene": "ステージ",
+    "token_invalid_or_expired": "トークンが無効または期限切れです",
+    "token_invalid_or_expired_desc": "送信されたリンクは無効か期限切れです。もう一度ご登録ください。",
+    "try_again": "再試行",
+    "update_password": "パスワードを更新",
+    "tickets_count": "チケット枚数",
+    "price": "料金",
+    "paid": "支払い済み",
+    "purchase": "購入する",
+    "not_left": "完売",
+    "tickets": "チケット",
+    "email_verified": "メールアドレスが確認されました",
+    "success_message": "メロンフェスティバルへの参加登録が完了しました。ご来場をお待ちしております！",
+    "not_verified": "未確認",
+    "verification_error": "メールアドレスの確認中にエラーが発生しました。以下の原因が考えられます：",
+    "error_reasons": [
+      "確認リンクが無効または期限切れです",
+      "このメールアドレスはすでに確認済みです",
+      "アカウントが削除されたか存在しません"
+    ],
+    "register_again": "再登録する",
+    "invitation": "招待状",
+    "make_payment": "お支払いへ",
+    "payment": "お支払い",
+    "select_payment_method": "お支払い方法を選択",
+    "pay_with": "{{payment}} で支払う",
+    "pay": "支払う",
+    "unpaid": "未払い",
+    "add_number": "番号を追加",
+    "security": "セキュリティ",
+    "old_password": "現在のパスワード",
+    "new_password": "新しいパスワード",
+    "repeat_new_password": "新しいパスワード（確認）",
+    "change_password": "パスワードを変更",
+    "edit": "編集",
+    "cancel": "キャンセル",
+    "save": "保存",
+    "father_name": "父称",
+    "verify_phone": "電話番号を確認",
+    "send_by_sms_code": "SMSで確認コードを送信します",
+    "enter_code": "コードを入力",
+    "sent_code_to_phone": "確認用の6桁コードを {{phone}} に送信しました",
+    "verification_code": "確認コード",
+    "verify": "確認する",
+    "title": "役職名",
+    "company": "会社名",
+    "position": "ポジション",
+    "city": "都市",
+    "country": "国",
+    "mobile_or_wa": "携帯 / WA",
+    "company_website": "企業ウェブサイト",
+    "send_sms_code": "SMSコードを送信",
+    "card_number": "カード番号",
+    "card_expiry": "有効期限",
+    "back_to_news": "ニュース一覧へ戻る",
+    "saved": "保存済み",
+    "share": "共有",
+    "photo_gallery": "フォトギャラリー",
+    "comments": "コメント",
+    "view_all_comments": "すべてのコメントを見る",
+    "leave_comment": "コメントを残す",
+    "write_your_opinion": "ご意見をご記入ください",
+    "popular_tags": "人気のタグ",
+    "photo_of_the_week": "今週の写真",
+    "hours_ago": "{{hour}}時間前",
+    "booking": "予約",
+    "accessibility": "アクセシビリティ設定",
+    "user_menu": "ユーザーメニュー",
+    "open_menu": "モバイルメニューを開く",
+    "close_menu": "メニューを閉じる",
+    "home_link": "メロンフェスティバル トップページ",
+    "change_language": "言語を変更",
+    "toggle_theme": "テーマを切り替え",
+    "font_size_small": "小さい文字サイズ",
+    "font_size_normal": "標準の文字サイズ",
+    "font_size_large": "大きい文字サイズ",
+    "theme_light": "ライト",
+    "theme_dark": "ダーク",
+    "tickets_purchase": "チケット購入",
+    "read_more": "続きを読む",
+    "news_error": "最新ニュースを読み込めませんでした。",
+    "retry": "再試行"
+  },
+  "alerts": {
+    "error_general": "エラーが発生しました！",
+    "login_success": "ログインに成功しました",
+    "message_sent": "メッセージが送信されました",
+    "ticket_purchased": "チケットを購入しました",
+    "tickets_limited": "残りチケットわずか",
+    "tickets_sold_out": "チケット完売"
+  },
+  "sponsor": {
+    "title": "メロンフェスティバル スポンサー案内",
+    "description": "貴社のブランド価値を高め、ターゲット層へ直接アプローチできる特別なスポンサーシップの機会です。",
+    "benefits": {
+      "title": "スポンサーの特典",
+      "list": [
+        "ターゲット層への直接的な訴求",
+        "競合他社との明確な差別化",
+        "ブランド認知度の向上"
+      ]
+    },
+    "categories": {
+      "title": "スポンサーカテゴリー",
+      "platinum": {
+        "title": "プラチナスポンサー",
+        "items": [
+          "メインスポンサー",
+          "総合スポンサー"
+        ]
+      },
+      "gold": {
+        "title": "ゴールドスポンサー",
+        "items": [
+          "公式銀行",
+          "公式自動車",
+          "パートナー国",
+          "通信パートナー"
+        ]
+      },
+      "silver": {
+        "title": "シルバースポンサー",
+        "items": [
+          "公式飲料",
+          "イブニングレセプション協賛",
+          "ビジネスゾーン協賛",
+          "充電ステーション協賛"
+        ]
+      }
+    },
+    "opportunity": {
+      "title": "スポンサーシップの可能性",
+      "description": "各スポンサーパッケージは貴社の目的やニーズに合わせてカスタマイズされ、最大の効果を発揮します。",
+      "note": "注：追加の協賛契約についてもご相談いただけます。"
+    }
+  },
+  "nominations": {
+    "title": "「メロンフェスティバル2025」",
+    "subtitle": "国際フェスティバル最高表彰部門",
+    "tabs": {
+      "nominations": "表彰部門",
+      "sertification": "認定証",
+      "info": "基本情報"
+    },
+    "introduction": {
+      "part1": "フェスティバル最優秀メロンに贈られる最高位の表彰部門。受賞者には特別な自動車賞品が用意されています！"
+    },
+    "card_title": {
+      "gold": "ゴールド部門",
+      "silver": "シルバー部門",
+      "bronze": "ブロンズ部門"
+    },
+    "card_desc": {
+      "gold": "最優秀メロン生産者へ贈られる最高賞および自動車賞品。",
+      "silver": "メロン栽培における革新的な取り組みと高い成果に対して。",
+      "bronze": "伝統的な栽培法で最良の成果を収めた参加者に対して。"
+    },
+    "info": {
+      "title": "フェスティバルについて",
+      "desc1": "「メロンフェスティバル」はウズベキスタンで毎年開催される重要な農業・文化イベントの一つであり、全国各地で栽培された極上のメロン品種が展示・表彰されます。",
+      "festival_info_title": "開催情報：",
+      "location": "会場：ヒヴァ市 アルダ・ヒヴァ複合施設",
+      "date": "時期：7月 – 8月",
+      "participants": "参加団体：ウズベキスタン全土から200以上の農家",
+      "prize": "賞金総額：3億スム以上相当",
+      "desc2": "会場ではメロン試食会、ワークショップ、伝統料理フェア、文化公演が行われ、ウズベキスタンの豊かなメロン文化を体験できます。",
+      "history_title": "メロン栽培の歴史：",
+      "history_desc": "ウズベキスタンでのメロン栽培は3,000年以上の歴史を誇ります。現在、国内には160種以上のメロンが存在し、それぞれ独自の甘み・香り・姿を持っています。"
+    },
+    "nominations_desc": {
+      "gran_pri": "国際メロンフェスティバル総合優勝者へ贈られる最高賞",
+      "first": "審査員により最高得点を獲得した参加者へ",
+      "second": "審査員により高く評価された参加者へ",
+      "third": "優れた成果を挙げた参加者へ"
+    },
+    "nominations_date": {
+      "gran_pri": "8月18日",
+      "first": "8月17日",
+      "second": "8月17日",
+      "third": "8月17日"
+    },
+    "nominations_location": {
+      "gran_pri": "アルダ・ヒヴァ",
+      "first": "イチャン・カラ",
+      "second": "イチャン・カラ",
+      "third": "イチャン・カラ"
+    },
+    "prizes": {
+      "tracker": "Tracker",
+      "onix": "Onix",
+      "gentra": "Gentra",
+      "damas": "Damas"
+    },
+    "titles": {
+      "gran_pri": "グランプリ",
+      "first": "第1位",
+      "second": "第2位",
+      "third": "第3位"
+    }
+  },
+  "contents": {
+    "title": "ヒヴァ・メロンフェスティバル",
+    "subtitle": "プログラム",
+    "menuItems": {
+      "1": {
+        "title": "会場と入場案内",
+        "shortDesc": "フェスティバル会場と入場方法のご案内",
+        "detailedInfo": {
+          "description": "フェスティバルは古都ヒヴァのアルダ・ヒヴァで開催されます。入場無料でどなたでもご参加いただけます。",
+          "details": [
+            "住所：ヒヴァ市 アルダ・ヒヴァ",
+            "入場料：無料",
+            "開場時間：10:00 – 22:00",
+            "主催者が安全で快適な環境を整えています"
+          ],
+          "note": ""
+        }
+      },
+      "2": {
+        "title": "フェスティバル・プログラム",
+        "shortDesc": "開催期間中の主なイベント",
+        "detailedInfo": {
+          "description": "開会式、メロン展示会、コンテスト、各種文化プログラムが開催されます。",
+          "details": [
+            "開会式",
+            "メロン展示会",
+            "コンテスト・競技",
+            "文化公演・コンサート"
+          ],
+          "note": ""
+        }
+      },
+      "3": {
+        "title": "主催者・パートナー",
+        "shortDesc": "主催機関およびパートナーのご案内",
+        "detailedInfo": {
+          "description": "ウズベキスタン共和国農業省および地元自治体により主催されます。",
+          "details": [
+            "主催：農業省、ヒヴァ市役所",
+            "パートナー：各協力機関・企業"
+          ],
+          "note": ""
+        }
+      },
+      "4": {
+        "title": "海外からの参加者",
+        "shortDesc": "海外ゲストおよび公式代表団",
+        "detailedInfo": {
+          "description": "世界各国からの海外ゲストや代表団もフェスティバルに参加します。",
+          "details": [
+            "各国からの代表団",
+            "国際協力と知見の交流"
+          ],
+          "note": ""
+        }
+      },
+      "5": {
+        "title": "参加者とゲスト",
+        "shortDesc": "参加農家、職人、来場者の皆様",
+        "detailedInfo": {
+          "description": "ウズベキスタン全土から農家、伝統工芸職人、アーティストが参加します。",
+          "note": {
+            "text": "200以上の農家と数多くのゲストが参加します。"
+          }
+        }
+      },
+      "6": {
+        "title": "表彰と賞品",
+        "shortDesc": "フェスティバル内のコンテストと表彰",
+        "detailedInfo": {
+          "description": "最優秀メロン生産者には特別な表彰と賞品が授与されます。",
+          "note": ""
+        }
+      },
+      "7": {
+        "title": "文化プログラム",
+        "shortDesc": "開催期間中の伝統・文化イベント",
+        "detailedInfo": {
+          "description": "民族音楽アンサンブル、人気歌手、舞踊団がステージを彩ります。",
+          "details": [
+            "民族アンサンブル",
+            "人気アーティスト",
+            "伝統舞踊・遊戯"
+          ]
+        }
+      },
+      "8": {
+        "title": "出演アーティスト",
+        "shortDesc": "著名アーティストの特別ステージ",
+        "detailedInfo": {
+          "description": "人気アーティストたちがライブパフォーマンスを披露します。",
+          "note": {
+            "artist1": {
+              "name": "ユルドゥズ・ウスモノワ",
+              "date": "8月16日"
+            }
+          }
+        }
+      },
+      "9": {
+        "title": "民族衣装と伝統工芸",
+        "shortDesc": "伝統衣装と工芸品の展示販売",
+        "detailedInfo": {
+          "description": "会場では民族衣装や熟練職人による伝統工芸品の展示販売も行われます。",
+          "note": {
+            "text": "職人が作品を展示・販売します。"
+          }
+        }
+      }
+    },
+    "sections": {
+      "general": {
+        "title": "基本情報"
+      },
+      "program": {
+        "title": "プログラム"
+      },
+      "participants": {
+        "title": "参加者"
+      },
+      "melons": {
+        "title": "メロン展示"
+      },
+      "competitions": {
+        "title": "コンテスト"
+      },
+      "culture": {
+        "title": "文化プログラム"
+      }
+    },
+    "additional_info": {
+      "title": "開催概要",
+      "items": {
+        "date": "時期：",
+        "time": "時間：",
+        "location": "会場：",
+        "visitors": "来場者見込み：",
+        "prize": "最優秀賞："
+      },
+      "values": {
+        "date": "7月 – 8月",
+        "time": "10:00 - 22:00",
+        "location": "ヒヴァ市 アルダ・ヒヴァ",
+        "visitors": "5,000名以上の来場見込み",
+        "prize": "Chevrolet Tracker"
+      }
+    },
+    "contacts": {
+      "title": "お問い合わせ先",
+      "items": [
+        {
+          "title": "フェスティバル代表：",
+          "content": "Abdurahmonov Bahrom, +998 90 123 45 67"
+        },
+        {
+          "title": "広報担当：",
+          "content": "Karimova Dilnoza, +998 90 234 56 78"
+        },
+        {
+          "title": "参加者窓口：",
+          "content": "+998 90 345 67 89"
+        }
+      ]
+    },
+    "additional_elements": {
+      "title": "特別イベント",
+      "items": [
+        "伝統料理フェスティバル",
+        "フォークロア・ナイト",
+        "伝統工芸マーケット",
+        "メロン輸出フォーラム",
+        "写真展",
+        "メロンカービング大会",
+        "ユースプログラム",
+        "バーチャルツアー"
+      ]
+    }
+  },
+  "arda_khiva_location": "アルダ・ヒヴァの場所",
+  "header": {
+    "call_phone": "電話をかける",
+    "send_email": "メールを送る",
+    "open_map": "Google Maps で開く",
+    "khiva_360_title": "ヒヴァ 360° バーチャルツアー"
+  },
+  "hero": {
+    "badge": "フェスティバル 2026 • ヒヴァ",
+    "subtitle": "古都ヒヴァで味わう甘いメロン、伝統文化、そして心温まるおもてなしの祭典。",
+    "bg_alt": "メロンフェスティバルとヒヴァ イチャン・カラのパノラマ",
+    "buy_tickets_title": "チケット購入ページへ進む",
+    "about_us_title": "フェスティバルと主催者の詳細を見る",
+    "about_festival": "フェスティバル紹介",
+    "about_festival_title": "プログラムと詳細を見る",
+    "about_us": "私たちについて",
+    "elder_alt": "メロンを手にしたヒヴァの長老",
+    "bubble_text": "さあ、メロンをどうぞ！",
+    "bubble_texts": [
+      "さあ、メロンをどうぞ！",
+      "メロン祭へようこそ！",
+      "蜜のように甘いヒヴァ産！",
+      "古都ヒヴァへようこそ！",
+      "極上の甘さを味わって！"
+    ],
+    "badge_date_title": "7月 – 8月",
+    "badge_date_sub": "ウズベキスタン・ヒヴァ",
+    "badge_varieties_title": "160+ 品種",
+    "badge_varieties_sub": "ホレズムの甘い恵み",
+    "badge_entry_title": "入場無料",
+    "badge_entry_sub": "アルダ・ヒヴァ • イチャン・カラ",
+    "badge_dynamic": "8月7-8-9日、ヒヴァ{{year}}",
+    "countdown_title": "開催まであと",
+    "days": "日",
+    "hours": "時間",
+    "minutes": "分",
+    "seconds": "秒"
+  },
+  "melons": {
+    "gurvak": {
+      "name": "グルヴァク",
+      "season": "7月〜8月に成熟",
+      "desc": "ホレズムを代表する名品。繊細な香りと蜜のようにとろける甘さが魅力です。"
+    },
+    "obi-novvot": {
+      "name": "オビ・ノヴォット",
+      "season": "7月〜8月に成熟",
+      "desc": "黄金色の網目皮の中に、氷砂糖のように濃厚でなめらかな果汁が詰まっています。"
+    },
+    "kokcha": {
+      "name": "ククチャ",
+      "season": "8月〜10月に成熟",
+      "desc": "翡翠色の模様が特徴の伝統種。シャキッと爽やかな甘みが秋まで続きます。"
+    },
+    "shakarpalak": {
+      "name": "シャカルパラク",
+      "season": "7月〜8月に成熟",
+      "desc": "芳醇な香りとビロードのようになめらかな蜂蜜の甘さで人気の夏品種です。"
+    },
+    "gulobi": {
+      "name": "グロビ",
+      "season": "9月〜11月に成熟",
+      "desc": "貯蔵するほど甘みが増す秋の気品あるメロン。歯ざわりと日持ちに優れます。"
+    },
+    "amiri": {
+      "name": "アミリ",
+      "season": "7月〜8月に成熟",
+      "desc": "かつて宮廷で愛された細長い黄金メロン。ジューシーで豊かな蜜の香りが広がります。"
+    },
+    "xandalak": {
+      "name": "ハンダラク",
+      "season": "6月〜7月に成熟",
+      "desc": "季節の幕開けを告げる丸い早生品種。軽やかな甘みと豊かな香りが魅力です。"
+    },
+    "bortma": {
+      "name": "ボルトマ",
+      "season": "7月〜8月に成熟",
+      "desc": "やさしい縦縞の皮と豊富な果汁が特徴。華やかな夏の甘さを楽しめます。"
+    },
+    "qizilbosh": {
+      "name": "キジルボシュ",
+      "season": "8月〜10月に成熟",
+      "desc": "引き締まった食感と深い香りを持つホレズムの晩生銘品。長期保存に優れます。"
+    },
+    "kirmon": {
+      "name": "キルモン",
+      "season": "7月〜8月に成熟",
+      "desc": "クリーミーでなめらかな口当たりと長い甘い余韻が楽しめる古来品種です。"
+    },
+    "beshak": {
+      "name": "ベシャク",
+      "season": "8月〜10月に成熟",
+      "desc": "肉厚で黄金色の果肉が特徴の秋メロン。収穫後も長くみずみずしさを保ちます。"
+    },
+    "chinoz": {
+      "name": "チノズ",
+      "season": "7月〜8月に成熟",
+      "desc": "爽やかな果汁とすっきりした蜂蜜の甘みで、夏の夜にぴったりの品種です。"
+    }
+  },
+  "videos": {
+    "v1": {
+      "title": "メロンフェスティバル2024 ― ハイライト",
+      "tag": "ハイライト"
+    },
+    "v2": {
+      "title": "メロンフェスティバル2024 ― 閉幕ガラ",
+      "tag": "閉幕式"
+    },
+    "v3": {
+      "title": "メロンフェスティバル2023 ― 開会式",
+      "tag": "開会式"
+    }
+  }
+}

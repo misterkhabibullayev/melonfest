@@ -56,7 +56,7 @@ export const AccessibilityModal = ({ isOverHero = false }) => {
                 {t("ui.accessibility", "Maxsus imkoniyatlar")}
               </h4>
               <p className="text-[11px] text-muted">
-                Sayt ko'rinishini o'zingizga moslang
+                Sayt körinişini özingizga moslang
               </p>
             </div>
 
@@ -159,7 +159,7 @@ export const AccessibilityModal = ({ isOverHero = false }) => {
                   {t("ui.grayscale", "Oq-qora rejim")}
                 </span>
                 <span className="text-[10px] text-muted">
-                  Ko'rishni yengillashtirish
+                  Körişni yengillaştiriş
                 </span>
               </div>
               <button

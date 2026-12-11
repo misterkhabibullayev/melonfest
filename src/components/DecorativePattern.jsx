@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 
 /**
  * Historical Khiva / Uzbek "Islimiy & Shamsa" ornamental medallion pattern.
@@ -93,76 +93,233 @@ export const GirihPattern = ({ className = '', id = 'khiva-ornament' }) => {
 };
 
 /**
- * Symmetrical Khiva-inspired ornamental flourish for flanking section titles.
- * Tallest (matching heading height) and boldest beside the title, tapering finer outward.
+ * Sleek Khiva-inspired geometric 8-pointed star & tapering line ornament
+ * for flanking section titles with refined editorial balance.
  */
 export const TitleOrnament = ({ side = 'left', className = '' }) => {
-  const gradId = `title-ornament-fade-${side}`;
+  const uid = useId();
+  const gradId = `title-ornament-fade-${side}-${uid}`;
 
   return (
     <svg
       className={`pointer-events-none select-none shrink-0 ${side === 'right' ? '-scale-x-100' : ''} ${className}`}
-      viewBox="0 0 160 48"
+      viewBox="0 0 140 28"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
       <defs>
-        <linearGradient id={gradId} x1="2" y1="24" x2="58" y2="24" gradientUnits="userSpaceOnUse">
+        <linearGradient
+          id={gradId}
+          x1="2"
+          y1="14"
+          x2="96"
+          y2="14"
+          gradientUnits="userSpaceOnUse"
+        >
           <stop offset="0%" stopColor="currentColor" stopOpacity="0" />
-          <stop offset="100%" stopColor="currentColor" stopOpacity="0.75" />
+          <stop offset="65%" stopColor="currentColor" stopOpacity="0.45" />
+          <stop offset="100%" stopColor="currentColor" stopOpacity="0.95" />
         </linearGradient>
       </defs>
 
       <g stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-        {/* Fine fading outer line */}
-        <path d="M2 24 H58" stroke={`url(#${gradId})`} strokeWidth="1" />
+        {/* Tapering horizontal filigree line */}
+        <path d="M2 14 H94" stroke={`url(#${gradId})`} strokeWidth="1.25" />
 
-        {/* Tiny outer bud */}
-        <circle cx="60" cy="24" r="1.5" fill="currentColor" fillOpacity="0.5" stroke="none" />
-
-        {/* Small Khiva diamond */}
-        <path
-          d="M66 24 L72 20 L78 24 L72 28 Z"
+        {/* Small accent diamond along the line */}
+        <polygon
+          points="99,14 103,10.5 107,14 103,17.5"
           fill="currentColor"
-          fillOpacity="0.14"
-          strokeWidth="1.05"
+          fillOpacity="0.22"
+          strokeWidth="1.2"
         />
 
-        {/* Medium stepping bodom motif */}
+        {/* Delicate architectural chevron embracing the star */}
         <path
-          d="M82 24 C88 17 100 17 106 24 C100 31 88 31 82 24 Z"
-          fill="currentColor"
-          fillOpacity="0.16"
-          strokeWidth="1.3"
-        />
-        <circle cx="94" cy="24" r="1.4" fill="currentColor" fillOpacity="0.65" stroke="none" />
-
-        {/* Tall sweeping Khiva Islimiy wings matching heading height on the title side */}
-        <path
-          d="M108 21 C116 10 132 4 150 4 C155 4 157 7 154 10 C151 12.5 147 10.5 148 8"
-          strokeWidth="1.6"
-        />
-        <path
-          d="M108 27 C116 38 132 44 150 44 C155 44 157 41 154 38 C151 35.5 147 37.5 148 40"
-          strokeWidth="1.6"
+          d="M113 7.5 L109.5 14 L113 20.5"
+          strokeWidth="1.15"
+          strokeOpacity="0.6"
         />
 
-        {/* Large central Khiva mehrob / bodom crown closest to the title */}
-        <path
-          d="M112 24 C123 11 143 11 156 24 C143 37 123 37 112 24 Z"
-          fill="currentColor"
-          fillOpacity="0.18"
-          strokeWidth="1.75"
-        />
-        <path d="M121 24 C128 16 140 16 147 24 C140 32 128 32 121 24 Z" strokeWidth="1.25" />
-        <path
-          d="M129 24 L134 19.5 L139 24 L134 28.5 Z"
-          fill="currentColor"
-          fillOpacity="0.5"
-          strokeWidth="1"
-        />
+        {/* Crisp Khiva 8-pointed star (Rub el Hizb) closest to the title */}
+        <g transform="translate(125, 14)">
+          <rect
+            x="-6.2"
+            y="-6.2"
+            width="12.4"
+            height="12.4"
+            rx="0.8"
+            fill="currentColor"
+            fillOpacity="0.12"
+            strokeWidth="1.3"
+          />
+          <rect
+            x="-6.2"
+            y="-6.2"
+            width="12.4"
+            height="12.4"
+            rx="0.8"
+            transform="rotate(45)"
+            fill="currentColor"
+            fillOpacity="0.12"
+            strokeWidth="1.3"
+          />
+          <polygon
+            points="0,-2.6 2.6,0 0,2.6 -2.6,0"
+            fill="currentColor"
+            stroke="none"
+          />
+        </g>
       </g>
+    </svg>
+  );
+};
+
+/**
+ * Khiva Majolica / Uzbek geometric 8-pointed star & octagonal tile lattice ornament.
+ * Distinct from the circular GirihPattern medallion for visual variety across sections.
+ */
+export const KhivaTilePattern = ({
+  className = '',
+  id = 'khiva-tile',
+  fullBleed = false,
+}) => {
+  const patternId = `${id}-pat`;
+  const gradId = `${id}-grad`;
+  const maskId = `${id}-mask`;
+
+  if (fullBleed) {
+    return (
+      <svg
+        className={`pointer-events-none select-none ${className}`}
+        width="100%"
+        height="100%"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        style={{
+          maskImage:
+            'linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)',
+          WebkitMaskImage:
+            'linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)',
+        }}
+        aria-hidden="true"
+      >
+        <defs>
+          <pattern
+            id={patternId}
+            width="72"
+            height="72"
+            patternUnits="userSpaceOnUse"
+          >
+            <g stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="18" y="18" width="36" height="36" strokeWidth="1.15" />
+              <rect
+                x="18"
+                y="18"
+                width="36"
+                height="36"
+                transform="rotate(45 36 36)"
+                strokeWidth="1.15"
+              />
+              <polygon
+                points="36,24 44.5,27.5 48,36 44.5,44.5 36,48 27.5,44.5 24,36 27.5,27.5"
+                strokeWidth="0.9"
+              />
+              <polygon
+                points="36,30 42,36 36,42 30,36"
+                fill="currentColor"
+                fillOpacity="0.18"
+                strokeWidth="0.9"
+              />
+              <path
+                d="M0 0 L10 10 M72 0 L62 10 M0 72 L10 62 M72 72 L62 62"
+                strokeWidth="0.9"
+              />
+              <circle cx="0" cy="0" r="4" strokeWidth="0.9" />
+              <circle cx="72" cy="0" r="4" strokeWidth="0.9" />
+              <circle cx="0" cy="72" r="4" strokeWidth="0.9" />
+              <circle cx="72" cy="72" r="4" strokeWidth="0.9" />
+              <circle cx="36" cy="0" r="2.2" fill="currentColor" fillOpacity="0.35" stroke="none" />
+              <circle cx="36" cy="72" r="2.2" fill="currentColor" fillOpacity="0.35" stroke="none" />
+              <circle cx="0" cy="36" r="2.2" fill="currentColor" fillOpacity="0.35" stroke="none" />
+              <circle cx="72" cy="36" r="2.2" fill="currentColor" fillOpacity="0.35" stroke="none" />
+            </g>
+          </pattern>
+        </defs>
+
+        <rect width="100%" height="100%" fill={`url(#${patternId})`} />
+      </svg>
+    );
+  }
+
+  return (
+    <svg
+      className={`pointer-events-none select-none ${className}`}
+      viewBox="0 0 360 360"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <pattern
+          id={patternId}
+          width="72"
+          height="72"
+          patternUnits="userSpaceOnUse"
+        >
+          <g stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+            {/* Interlocking rotated squares forming authentic Uzbek 8-pointed star (Rub el Hizb) */}
+            <rect x="18" y="18" width="36" height="36" strokeWidth="1.15" />
+            <rect
+              x="18"
+              y="18"
+              width="36"
+              height="36"
+              transform="rotate(45 36 36)"
+              strokeWidth="1.15"
+            />
+            {/* Inner delicate octagon & diamond center */}
+            <polygon
+              points="36,24 44.5,27.5 48,36 44.5,44.5 36,48 27.5,44.5 24,36 27.5,27.5"
+              strokeWidth="0.9"
+            />
+            <polygon
+              points="36,30 42,36 36,42 30,36"
+              fill="currentColor"
+              fillOpacity="0.18"
+              strokeWidth="0.9"
+            />
+            {/* Corner connecting cross-diamonds that tile seamlessly */}
+            <path d="M0 0 L10 10 M72 0 L62 10 M0 72 L10 62 M72 72 L62 62" strokeWidth="0.9" />
+            <circle cx="0" cy="0" r="4" strokeWidth="0.9" />
+            <circle cx="72" cy="0" r="4" strokeWidth="0.9" />
+            <circle cx="0" cy="72" r="4" strokeWidth="0.9" />
+            <circle cx="72" cy="72" r="4" strokeWidth="0.9" />
+            <circle cx="36" cy="0" r="2.2" fill="currentColor" fillOpacity="0.35" stroke="none" />
+            <circle cx="36" cy="72" r="2.2" fill="currentColor" fillOpacity="0.35" stroke="none" />
+            <circle cx="0" cy="36" r="2.2" fill="currentColor" fillOpacity="0.35" stroke="none" />
+            <circle cx="72" cy="36" r="2.2" fill="currentColor" fillOpacity="0.35" stroke="none" />
+          </g>
+        </pattern>
+
+        <radialGradient id={gradId} cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="white" stopOpacity="1" />
+          <stop offset="55%" stopColor="white" stopOpacity="0.55" />
+          <stop offset="100%" stopColor="white" stopOpacity="0" />
+        </radialGradient>
+
+        <mask id={maskId}>
+          <rect width="360" height="360" fill={`url(#${gradId})`} />
+        </mask>
+      </defs>
+
+      <rect
+        width="360"
+        height="360"
+        fill={`url(#${patternId})`}
+        mask={`url(#${maskId})`}
+      />
     </svg>
   );
 };

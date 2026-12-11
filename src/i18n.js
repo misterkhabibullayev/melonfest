@@ -1,25 +1,27 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
+import enTranslation from './locales/en/translation.json';
 import uzTranslation from './locales/uz/translation.json';
 import ruTranslation from './locales/ru/translation.json';
-import enTranslation from './locales/en/translation.json';
+import esTranslation from './locales/es/translation.json';
+import frTranslation from './locales/fr/translation.json';
+import zhTranslation from './locales/zh/translation.json';
+import jaTranslation from './locales/ja/translation.json';
 
 const resources = {
-  uz: {
-    translation: uzTranslation,
-  },
-  ru: {
-    translation: ruTranslation,
-  },
-  en: {
-    translation: enTranslation,
-  },
+  en: { translation: enTranslation },
+  uz: { translation: uzTranslation },
+  ru: { translation: ruTranslation },
+  es: { translation: esTranslation },
+  fr: { translation: frTranslation },
+  zh: { translation: zhTranslation },
+  ja: { translation: jaTranslation },
 };
 
-// Detect saved language or initial url param if any
+// Detect saved language or default to English
 const savedLang = localStorage.getItem('i18nextLng') || 'en';
-const validLangs = ['en', 'uz', 'ru'];
+const validLangs = ['en', 'uz', 'ru', 'es', 'fr', 'zh', 'ja'];
 const initialLang = validLangs.includes(savedLang) ? savedLang : 'en';
 
 i18n

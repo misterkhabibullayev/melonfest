@@ -3,7 +3,7 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 const AccessibilityContext = createContext();
 
 export const AccessibilityProvider = ({ children }) => {
-  const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'dark');
+  const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'light');
   const [grayscale, setGrayscale] = useState(() => localStorage.getItem('gray') === 'true');
   const [textSize, setTextSize] = useState(() => localStorage.getItem('text-size') || 'normal');
 

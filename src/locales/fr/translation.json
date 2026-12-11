@@ -1,0 +1,623 @@
+{
+  "navlinks": {
+    "home": "Accueil",
+    "about": "À propos",
+    "news": "Actualités",
+    "gallery": "Galerie",
+    "contact": "Contact",
+    "content": "Programme",
+    "nomination": "Nominations"
+  },
+  "main": {
+    "festival": "Festival",
+    "title": "Festival du Melon de Khiva — Une célébration de traditions et de saveurs sucrées !",
+    "description": "Bienvenue au paradis des melons de Khiva ! Le Festival annuel du Melon organisé dans l'ancienne Khiva est un événement unique mettant à l'honneur de délicieux melons, la culture nationale et l'hospitalité."
+  },
+  "about": {
+    "subtitle": "Une célébration de l'art séculaire de la culture du melon, de la culture nationale et de la chaleureuse hospitalité de l'ancienne Khiva.",
+    "info1": "Le Festival annuel du Melon, organisé dans la cour d'Ichan Kala dans l'ancienne Khiva, n'est pas seulement une exposition de melons sucrés, mais aussi une expression vivante des traditions nationales, de l'hospitalité et du savoir-faire agricole affiné au fil des siècles.",
+    "info2": "Le festival s'agrandit chaque année, réunissant des milliers de visiteurs venus non seulement de toutes les régions d'Ouzbékistan, mais aussi de l'étranger. Des variétés rares des melons les plus savoureux y sont présentées afin que chaque invité puisse goûter leur saveur unique. Le festival propose également des spectacles folkloriques, jeux populaires, concerts et bazars traditionnels.",
+    "info3": "Le Festival du Melon n'est pas qu'une fête, c'est une occasion unique de découvrir l'hospitalité de l'ancienne Khiva, sa riche culture et son précieux patrimoine agricole. Chaque année, nous célébrons cet événement avec toujours plus d'ampleur et vous invitons à nous rejoindre.",
+    "read_more": "En savoir plus",
+    "read_more_title": "Découvrir tous les détails sur le festival",
+    "highlights": [
+      "Plus de 3 000 ans d'héritage melonier du Khorezm",
+      "Invités et délégations locaux et internationaux",
+      "Folklore en direct, concerts et dégustations"
+    ],
+    "photo_main_badge": "Ichan Kala • Khiva",
+    "photo_main_caption": "Scène de gala en plein air au coucher du soleil",
+    "photo_melons_badge": "Récolte du Khorezm",
+    "photo_melons_caption": "Variétés rares de melons sucrés",
+    "photo_pavilions_badge": "Arda Khiva • Foire",
+    "photo_pavilions_caption": "Pavillons du festival et foire artisanale",
+    "click_photos_hint": "Cliquez sur la photo pour voir la suite",
+    "eyebrow": "Khiva • Festival Culturel International",
+    "heritage_label": "Ans d'héritage"
+  },
+  "section": {
+    "melons_types": "Variétés de melons",
+    "melons_subtitle": "Célèbres variétés sucrées telles que Gurvak, Obi Novvot, Kokcha et Shakarpalak cultivées dans l'ancien Khorezm",
+    "melons_badge": "Patrimoine National Sélectionné • Culture du Melon du Khorezm",
+    "all_varieties": "Toutes",
+    "popular": "Variétés populaires",
+    "summer": "Douces d'été",
+    "autumn": "D'automne et de garde",
+    "sweetness": "Douceur",
+    "weight": "Poids",
+    "season": "Saison de récolte",
+    "quick_view": "Aperçu rapide",
+    "close": "Fermer",
+    "festival_stats": "Statistiques du festival",
+    "festival_videos": "Images du festival",
+    "useful_links": "Liens utiles",
+    "melons_tap_hint": "Touchez une carte • Glissez pour explorer",
+    "news_subtitle": "Actualités officielles, temps forts culturels et récits du Festival du Melon de Khiva.",
+    "festival_videos_subtitle": "Revivez les plus beaux moments, concerts de gala et l’ambiance festive du Festival du Melon de Khiva.",
+    "watch_on_youtube": "Voir sur YouTube"
+  },
+  "stat": {
+    "participants": "Participants",
+    "melon_varieties": "Variétés de melons",
+    "visitors": "Visiteurs",
+    "sold_products": "Produits vendus"
+  },
+  "social": {
+    "eyebrow": "Instagram officiel",
+    "banner_text": "Suivez l’ambiance du festival en direct depuis Khiva",
+    "subscribers": "abonnés",
+    "posts": "publications",
+    "cta_primary": "Coulisses des préparatifs, annonces de concerts, expositions de melons et actualités quotidiennes au même endroit.",
+    "cta_secondary": "Suivre sur Instagram"
+  },
+  "footer": {
+    "all_rights_reserved": "Tous droits réservés",
+    "developed_by": "Développé par",
+    "scroll_to_top": "Haut de page",
+    "back_to_top": "Retour en haut"
+  },
+  "contact": {
+    "title": "Contactez-nous"
+  },
+  "not_found": {
+    "title": "Page introuvable !",
+    "description": "Désolé, la page que vous recherchez est introuvable. Le Festival du Melon continue, explorez les autres pages !",
+    "refresh": "Actualiser la page",
+    "homepage": "Retour à l'accueil"
+  },
+  "ui": {
+    "loading": "Chargement...",
+    "theme_select": "Choisir le thème",
+    "grayscale": "Mode niveaux de gris",
+    "font_size": "Taille du texte",
+    "become_sponsor": "Devenir sponsor",
+    "latest_news": "Dernières actualités",
+    "all_news": "Toutes les actualités",
+    "address": "Adresse",
+    "email": "E-mail",
+    "phone": "Numéro de téléphone",
+    "full_name": "Nom complet",
+    "phone_number": "Numéro de téléphone",
+    "message": "Message",
+    "send": "Envoyer",
+    "profile": "Profil",
+    "my_tickets": "Mes billets",
+    "logout": "Déconnexion",
+    "page_not_found": "Page introuvable !",
+    "view_all": "Voir tout",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "test_mode": "Le site fonctionne en mode test",
+    "password": "Mot de passe",
+    "login": "Connexion",
+    "sign_up": "S'inscrire",
+    "already_have_account": "Vous avez déjà un compte ?",
+    "first_name": "Prénom",
+    "last_name": "Nom",
+    "sign_up_title": "Créer un compte",
+    "not_logged_in": "Non connecté",
+    "login_title": "Connexion au compte",
+    "date": "Date",
+    "time": "Heure",
+    "seat_number": "Numéro de siège",
+    "forgot_password": "Mot de passe oublié ?",
+    "or": "ou",
+    "send_link": "Envoyer le lien",
+    "link_sent_title": "Lien envoyé",
+    "link_sent_desc": "Un lien de réinitialisation du mot de passe a été envoyé à votre adresse e-mail. Veuillez vérifier votre boîte de réception.",
+    "back_to_login": "Retour à la connexion",
+    "send_link_desc": "Entrez votre e-mail ci-dessous pour recevoir un lien de réinitialisation.",
+    "not_registered": "Pas encore inscrit ?",
+    "scene": "Scène",
+    "token_invalid_or_expired": "Jeton invalide ou expiré",
+    "token_invalid_or_expired_desc": "Le lien envoyé est invalide ou a expiré. Veuillez vous inscrire à nouveau.",
+    "try_again": "Réessayer",
+    "update_password": "Mettre à jour le mot de passe",
+    "tickets_count": "Nombre de billets",
+    "price": "Prix",
+    "paid": "Payé",
+    "purchase": "Acheter",
+    "not_left": "Épuisé",
+    "tickets": "Billets",
+    "email_verified": "Votre e-mail a été vérifié",
+    "success_message": "L'inscription au Festival du Melon a été effectuée avec succès. Merci pour votre visite !",
+    "not_verified": "Non vérifié",
+    "verification_error": "Une erreur s'est produite lors de la vérification de l'adresse e-mail pour les raisons suivantes :",
+    "error_reasons": [
+      "Le lien de vérification est invalide ou expiré",
+      "Cet e-mail a déjà été vérifié",
+      "Le compte a été supprimé ou n'existe pas"
+    ],
+    "register_again": "S'inscrire à nouveau",
+    "invitation": "Invitation",
+    "make_payment": "Effectuer le paiement",
+    "payment": "Paiement",
+    "select_payment_method": "Choisir le moyen de paiement",
+    "pay_with": "Payer avec {{payment}}",
+    "pay": "Payer",
+    "unpaid": "Non payé",
+    "add_number": "Ajouter un numéro",
+    "security": "Sécurité",
+    "old_password": "Ancien mot de passe",
+    "new_password": "Nouveau mot de passe",
+    "repeat_new_password": "Confirmer le nouveau mot de passe",
+    "change_password": "Changer le mot de passe",
+    "edit": "Modifier",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "father_name": "Patronyme",
+    "verify_phone": "Vérifier le numéro de téléphone",
+    "send_by_sms_code": "Nous enverrons le code de vérification par SMS",
+    "enter_code": "Entrer le code",
+    "sent_code_to_phone": "Un code à 6 chiffres a été envoyé au {{phone}} pour vérification",
+    "verification_code": "Code de vérification",
+    "verify": "Vérifier",
+    "title": "Titre",
+    "company": "Entreprise",
+    "position": "Poste",
+    "city": "Ville",
+    "country": "Pays",
+    "mobile_or_wa": "Mobile / WA",
+    "company_website": "Site web de l'entreprise",
+    "send_sms_code": "Envoyer le code SMS",
+    "card_number": "Numéro de carte",
+    "card_expiry": "Date d'expiration",
+    "back_to_news": "Retour aux actualités",
+    "saved": "Enregistré",
+    "share": "Partager",
+    "photo_gallery": "Galerie photo",
+    "comments": "Commentaires",
+    "view_all_comments": "Voir tous les commentaires",
+    "leave_comment": "Laisser un commentaire",
+    "write_your_opinion": "Écrivez votre avis",
+    "popular_tags": "Tags populaires",
+    "photo_of_the_week": "Photo de la semaine",
+    "hours_ago": "Il y a {{hour}} heures",
+    "booking": "Réservation",
+    "accessibility": "Options d'accessibilité",
+    "user_menu": "Menu utilisateur",
+    "open_menu": "Ouvrir le menu mobile",
+    "close_menu": "Fermer le menu",
+    "home_link": "Page d'accueil du Festival du Melon",
+    "change_language": "Changer de langue",
+    "toggle_theme": "Changer le thème",
+    "font_size_small": "Petite taille de police",
+    "font_size_normal": "Taille de police normale",
+    "font_size_large": "Grande taille de police",
+    "theme_light": "Clair",
+    "theme_dark": "Sombre",
+    "tickets_purchase": "Acheter des billets",
+    "read_more": "Lire la suite",
+    "news_error": "Impossible de charger les dernières actualités.",
+    "retry": "Réessayer"
+  },
+  "alerts": {
+    "error_general": "Une erreur s'est produite !",
+    "login_success": "Connexion réussie",
+    "message_sent": "Votre message a été envoyé",
+    "ticket_purchased": "Billet acheté",
+    "tickets_limited": "Billets bientôt épuisés",
+    "tickets_sold_out": "Billets épuisés"
+  },
+  "sponsor": {
+    "title": "Règles de sponsoring du Festival du Melon",
+    "description": "Une opportunité unique pour votre entreprise : développez votre image de marque et rapprochez-vous de votre public cible grâce au sponsoring du festival.",
+    "benefits": {
+      "title": "Avantages du sponsoring",
+      "list": [
+        "Accès direct au public cible",
+        "Occasion de vous démarquer de la concurrence",
+        "Notoriété accrue de la marque"
+      ]
+    },
+    "categories": {
+      "title": "Catégories de sponsoring",
+      "platinum": {
+        "title": "Sponsoring Platine",
+        "items": [
+          "Sponsor principal",
+          "Sponsoring général"
+        ]
+      },
+      "gold": {
+        "title": "Sponsoring Or",
+        "items": [
+          "Banque officielle",
+          "Automobile officielle",
+          "Pays partenaire",
+          "Partenaire communication"
+        ]
+      },
+      "silver": {
+        "title": "Sponsoring Argent",
+        "items": [
+          "Boisson officielle",
+          "Sponsor de la réception du soir",
+          "Sponsor de l'espace affaires",
+          "Sponsor des bornes de recharge"
+        ]
+      }
+    },
+    "opportunity": {
+      "title": "Opportunités de sponsoring",
+      "description": "Chaque formule de sponsoring est adaptée aux objectifs et besoins de votre entreprise pour une efficacité maximale.",
+      "note": "Remarque : Des accords de partenariat supplémentaires peuvent également être conclus."
+    }
+  },
+  "nominations": {
+    "title": "« Festival du Melon-2025 »",
+    "subtitle": "Nominations suprêmes du Festival International",
+    "tabs": {
+      "nominations": "Nominations",
+      "sertification": "Certificats",
+      "info": "Informations"
+    },
+    "introduction": {
+      "part1": "Les plus hautes nominations récompensant les meilleurs melons de notre festival. Des voitures spéciales attendent les lauréats !"
+    },
+    "card_title": {
+      "gold": "Nomination d'Or",
+      "silver": "Nomination d'Argent",
+      "bronze": "Nomination de Bronze"
+    },
+    "card_desc": {
+      "gold": "La plus haute distinction et une voiture pour les meilleurs producteurs de melons.",
+      "silver": "Pour des approches innovantes et des résultats remarquables dans la culture du melon.",
+      "bronze": "Pour les participants ayant obtenu les meilleurs résultats selon les méthodes traditionnelles."
+    },
+    "info": {
+      "title": "À propos du Festival",
+      "desc1": "Le « Festival du Melon » est l'un des événements agricoles les plus importants organisés chaque année en Ouzbékistan. Les meilleures variétés de melons cultivées dans tout le pays y sont exposées et récompensées.",
+      "festival_info_title": "Informations sur le festival :",
+      "location": "Lieu : Ville de Khiva, complexe Arda Khiva",
+      "date": "Date : Juillet – Août",
+      "participants": "Participants : Plus de 200 exploitations agricoles de toutes les régions d'Ouzbékistan",
+      "prize": "Fonds de prix : Valeur totale supérieure à 300 millions de soums",
+      "desc2": "Le festival propose des dégustations de melons, des ateliers, une foire gastronomique nationale et des programmes culturels.",
+      "history_title": "Histoire de la culture du melon :",
+      "history_desc": "La culture du melon en Ouzbékistan remonte à plus de 3 000 ans. Aujourd'hui, plus de 160 variétés existent dans le pays, chacune dotée d'un goût, d'un parfum et d'un aspect uniques."
+    },
+    "nominations_desc": {
+      "gran_pri": "La plus haute distinction du Festival International du Melon pour le grand vainqueur",
+      "first": "Pour le participant ayant obtenu le meilleur score choisi par le jury",
+      "second": "Pour le participant distingué et sélectionné par le jury",
+      "third": "Pour le participant ayant réalisé des performances remarquables"
+    },
+    "nominations_date": {
+      "gran_pri": "18 août",
+      "first": "17 août",
+      "second": "17 août",
+      "third": "17 août"
+    },
+    "nominations_location": {
+      "gran_pri": "Arda Khiva",
+      "first": "Ichan Kala",
+      "second": "Ichan Kala",
+      "third": "Ichan Kala"
+    },
+    "prizes": {
+      "tracker": "Tracker",
+      "onix": "Onix",
+      "gentra": "Gentra",
+      "damas": "Damas"
+    },
+    "titles": {
+      "gran_pri": "Grand Prix",
+      "first": "1re place",
+      "second": "2e place",
+      "third": "3e place"
+    }
+  },
+  "contents": {
+    "title": "Festival du Melon de Khiva",
+    "subtitle": "Programme",
+    "menuItems": {
+      "1": {
+        "title": "Lieu du festival et accès",
+        "shortDesc": "Informations sur le site du festival et les modalités d'entrée",
+        "detailedInfo": {
+          "description": "Le festival se déroule dans la ville historique de Khiva, sur le site d'Arda Khiva. L'entrée est gratuite et ouverte à tous.",
+          "details": [
+            "Adresse : Ville de Khiva, Arda Khiva",
+            "Entrée : Gratuite",
+            "Horaires : 10h00 – 22h00",
+            "Sécurité et confort assurés par les organisateurs"
+          ],
+          "note": ""
+        }
+      },
+      "2": {
+        "title": "Programme du festival",
+        "shortDesc": "Principaux événements organisés durant le festival",
+        "detailedInfo": {
+          "description": "Le festival comprend la cérémonie d'ouverture, l'exposition de melons, des concours et des programmes culturels.",
+          "details": [
+            "Cérémonie d'ouverture",
+            "Exposition de melons",
+            "Concours et compétitions",
+            "Programmes culturels et concerts"
+          ],
+          "note": ""
+        }
+      },
+      "3": {
+        "title": "Organisateurs et partenaires",
+        "shortDesc": "Informations sur les organisateurs et partenaires du festival",
+        "detailedInfo": {
+          "description": "Le festival est organisé par le Ministère de l'Agriculture de la République d'Ouzbékistan et les autorités locales.",
+          "details": [
+            "Organisateurs : Ministère de l'Agriculture, administration de la ville de Khiva",
+            "Partenaires : Diverses organisations et entreprises"
+          ],
+          "note": ""
+        }
+      },
+      "4": {
+        "title": "Participants internationaux",
+        "shortDesc": "Invités étrangers et délégations participant au festival",
+        "detailedInfo": {
+          "description": "Des invités étrangers et délégations officielles participent également au festival.",
+          "details": [
+            "Délégations de différents pays",
+            "Coopération internationale et échange d'expériences"
+          ],
+          "note": ""
+        }
+      },
+      "5": {
+        "title": "Participants et invités",
+        "shortDesc": "Agriculteurs, artisans et visiteurs du festival",
+        "detailedInfo": {
+          "description": "Des agriculteurs, artisans et artistes de toutes les régions d'Ouzbékistan participent au festival.",
+          "note": {
+            "text": "Plus de 200 fermes et des centaines d'invités participent au festival."
+          }
+        }
+      },
+      "6": {
+        "title": "Nominations et prix",
+        "shortDesc": "Concours et récompenses du festival",
+        "detailedInfo": {
+          "description": "Des nominations et prix spéciaux récompensent les meilleurs producteurs de melons.",
+          "note": ""
+        }
+      },
+      "7": {
+        "title": "Programme culturel",
+        "shortDesc": "Événements culturels organisés pendant le festival",
+        "detailedInfo": {
+          "description": "Des ensembles folkloriques nationaux, artistes pop et troupes de danse participent au festival.",
+          "details": [
+            "Ensembles folkloriques",
+            "Vedettes musicales",
+            "Danses et jeux traditionnels"
+          ]
+        }
+      },
+      "8": {
+        "title": "Participation des artistes",
+        "shortDesc": "Artistes célèbres et leurs prestations",
+        "detailedInfo": {
+          "description": "Des artistes célèbres participent au festival et offrent des spectacles vivants.",
+          "note": {
+            "artist1": {
+              "name": "Yulduz Usmonova",
+              "date": "16 août"
+            }
+          }
+        }
+      },
+      "9": {
+        "title": "Costumes nationaux et artisanat",
+        "shortDesc": "Exposition de costumes traditionnels et d'artisanat",
+        "detailedInfo": {
+          "description": "Une exposition de costumes traditionnels et de créations artisanales a également lieu pendant le festival.",
+          "note": {
+            "text": "Les artisans présentent et vendent leurs œuvres."
+          }
+        }
+      }
+    },
+    "sections": {
+      "general": {
+        "title": "Informations générales"
+      },
+      "program": {
+        "title": "Programme du festival"
+      },
+      "participants": {
+        "title": "Participants"
+      },
+      "melons": {
+        "title": "Exposition de melons"
+      },
+      "competitions": {
+        "title": "Concours"
+      },
+      "culture": {
+        "title": "Programme culturel"
+      }
+    },
+    "additional_info": {
+      "title": "Informations principales",
+      "items": {
+        "date": "Date :",
+        "time": "Horaires :",
+        "location": "Lieu :",
+        "visitors": "Nombre de visiteurs :",
+        "prize": "Grand prix :"
+      },
+      "values": {
+        "date": "Juillet – Août",
+        "time": "10:00 - 22:00",
+        "location": "Ville de Khiva, Arda Khiva",
+        "visitors": "Plus de 5 000 visiteurs attendus",
+        "prize": "Chevrolet Tracker"
+      }
+    },
+    "contacts": {
+      "title": "Coordonnées",
+      "items": [
+        {
+          "title": "Directeur du festival :",
+          "content": "Abdurahmonov Bahrom, +998 90 123 45 67"
+        },
+        {
+          "title": "Attachée de presse :",
+          "content": "Karimova Dilnoza, +998 90 234 56 78"
+        },
+        {
+          "title": "Service des participants :",
+          "content": "+998 90 345 67 89"
+        }
+      ]
+    },
+    "additional_elements": {
+      "title": "Animations complémentaires",
+      "items": [
+        "Festival de gastronomie nationale",
+        "Soirées folkloriques",
+        "Marché artisanal",
+        "Forum sur l'exportation du melon",
+        "Exposition photographique",
+        "Concours de sculpture sur melon",
+        "Programme jeunesse",
+        "Visite virtuelle"
+      ]
+    }
+  },
+  "arda_khiva_location": "Emplacement d'Arda Khiva",
+  "header": {
+    "call_phone": "Appeler par téléphone",
+    "send_email": "Envoyer un e-mail",
+    "open_map": "Ouvrir dans Google Maps",
+    "khiva_360_title": "Visite virtuelle 360° de Khiva"
+  },
+  "hero": {
+    "badge": "Festival 2026 • Khiva",
+    "subtitle": "Une célébration des melons sucrés, de la culture nationale et de l'hospitalité dans l'ancienne Khiva.",
+    "bg_alt": "Festival du Melon et panorama d'Ichan Kala à Khiva",
+    "buy_tickets_title": "Accéder à l'achat des billets du festival",
+    "about_us_title": "En savoir plus sur le festival et ses organisateurs",
+    "about_festival": "Sur le festival",
+    "about_festival_title": "Découvrir le programme et les détails du festival",
+    "about_us": "À propos",
+    "elder_alt": "Sage de Khiva tenant un melon",
+    "bubble_text": "Venez goûter le melon !",
+    "bubble_texts": [
+      "Venez goûter le melon !",
+      "Bienvenue au Festival !",
+      "Melons sucrés de Khiva !",
+      "Bienvenue à Khiva !",
+      "Goûtez le miel du Khorezm !"
+    ],
+    "badge_date_title": "Juillet – Août",
+    "badge_date_sub": "Khiva, Ouzbékistan",
+    "badge_varieties_title": "160+ Variétés",
+    "badge_varieties_sub": "Douce récolte du Khorezm",
+    "badge_entry_title": "Entrée gratuite",
+    "badge_entry_sub": "Arda Khiva • Ichan Kala",
+    "badge_dynamic": "7-8-9 août, Khiva{{year}}",
+    "countdown_title": "Le festival commence",
+    "days": "Jours",
+    "hours": "Heures",
+    "minutes": "Minutes",
+    "seconds": "Secondes"
+  },
+  "melons": {
+    "gurvak": {
+      "name": "Gurvak",
+      "season": "Mûrit en juillet – août",
+      "desc": "Symbole des melons du Khorezm, au parfum délicat et à la chair fondante."
+    },
+    "obi-novvot": {
+      "name": "Obi Novvot",
+      "season": "Mûrit en juillet – août",
+      "desc": "Melon doré brodé célèbre pour son jus soyeux d’une douceur de nectar."
+    },
+    "kokcha": {
+      "name": "Kokcha",
+      "season": "Mûrit en août – octobre",
+      "desc": "Classique à peau émeraude offrant une chair croquante et fraîche jusqu’à l’automne."
+    },
+    "shakarpalak": {
+      "name": "Shakarpalak",
+      "season": "Mûrit en juillet – août",
+      "desc": "Variété d’été parfumée, prisée pour sa texture veloutée et ses notes de miel."
+    },
+    "gulobi": {
+      "name": "Gulobi",
+      "season": "Mûrit en septembre – novembre",
+      "desc": "Noble melon d’automne dont la douceur s’intensifie encore lors de la garde."
+    },
+    "amiri": {
+      "name": "Amiri",
+      "season": "Mûrit en juillet – août",
+      "desc": "Melon doré allongé jadis servi aux banquets royaux, riche en arômes de miel."
+    },
+    "xandalak": {
+      "name": "Khandalak",
+      "season": "Mûrit en juin – juillet",
+      "desc": "Variété précoce ronde et très parfumée qui ouvre chaque saison estivale."
+    },
+    "bortma": {
+      "name": "Bortma",
+      "season": "Mûrit en juillet – août",
+      "desc": "Melon légèrement côtelé apprécié pour son jus généreux et sa douceur florale."
+    },
+    "qizilbosh": {
+      "name": "Qizilbosh",
+      "season": "Mûrit en août – octobre",
+      "desc": "Variété tardive du Khorezm à chair ferme, croquante et de longue conservation."
+    },
+    "kirmon": {
+      "name": "Kirmon",
+      "season": "Mûrit en juillet – août",
+      "desc": "Ancienne variété d’oasis réputée pour sa chair onctueuse et sa douce finale."
+    },
+    "beshak": {
+      "name": "Beshak",
+      "season": "Mûrit en août – octobre",
+      "desc": "Melon d’automne à chair dorée épaisse, gardant fraîcheur et douceur des semaines."
+    },
+    "chinoz": {
+      "name": "Chinoz",
+      "season": "Mûrit en juillet – août",
+      "desc": "Melon d’été croquant et juteux au goût pur et rafraîchissant de miel."
+    }
+  },
+  "videos": {
+    "v1": {
+      "title": "Festival du Melon 2024 — Temps forts",
+      "tag": "Temps forts"
+    },
+    "v2": {
+      "title": "Festival du Melon 2024 — Gala de clôture",
+      "tag": "Gala de clôture"
+    },
+    "v3": {
+      "title": "Festival du Melon 2023 — Cérémonie d’ouverture",
+      "tag": "Ouverture"
+    }
+  }
+}

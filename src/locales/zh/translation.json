@@ -1,0 +1,623 @@
+{
+  "navlinks": {
+    "home": "首页",
+    "about": "关于我们",
+    "news": "新闻",
+    "gallery": "图库",
+    "contact": "联系我们",
+    "content": "活动日程",
+    "nomination": "奖项评选"
+  },
+  "main": {
+    "festival": "甜瓜节",
+    "title": "希瓦甜瓜节——传统与甘甜滋味的盛会！",
+    "description": "欢迎来到希瓦甜瓜的天堂！每年在古城希瓦举办的甜瓜节是一场展现香甜瓜果、民族文化与热情好客的独特盛会！"
+  },
+  "about": {
+    "subtitle": "在古城希瓦致敬传承数百年的甜瓜种植艺术、民族文化与真挚好客之道。",
+    "info1": "每年在古城希瓦伊钦卡拉古城内举办的甜瓜节，不仅是一场香甜瓜果的盛大展览，更是数百年沉淀下来的民族传统、好客精神与农耕文化的生动体现。",
+    "info2": "甜瓜节规模逐年扩大，汇聚了来自乌兹别克斯坦各地及海外的数千名游客。这里展出珍稀美味的甜瓜品种，每位来宾都能品尝其独特风味。此外，节日还举办丰富多彩的民俗演出、传统游戏、音乐会与市集活动。",
+    "info3": "甜瓜节不仅是一场节庆，更是感受古城希瓦热情好客、灿烂文化与珍贵农耕遗产的难得契机。每年我们都致力于以更盛大的规模庆祝这一节日，诚邀您的到来！",
+    "read_more": "了解更多",
+    "read_more_title": "了解甜瓜节的详细信息",
+    "highlights": [
+      "花剌子模3000多年甜瓜种植传承",
+      "汇聚乌兹别克斯坦及国际来宾与代表团",
+      "现场民俗表演、音乐会与甜瓜品鉴"
+    ],
+    "photo_main_badge": "伊钦卡拉 • 希瓦",
+    "photo_main_caption": "落日余晖下的露天盛典舞台",
+    "photo_melons_badge": "花剌子模丰收",
+    "photo_melons_caption": "珍稀香甜瓜果品种",
+    "photo_pavilions_badge": "阿尔达希瓦 • 市集",
+    "photo_pavilions_caption": "节庆展馆与手工艺市集",
+    "click_photos_hint": "点击照片查看更多",
+    "eyebrow": "希瓦 • 国际文化节",
+    "heritage_label": "年历史传承"
+  },
+  "section": {
+    "melons_types": "甜瓜品种",
+    "melons_subtitle": "在古老花剌子模大地培育的古尔瓦克、奥比诺沃特、库克恰、沙卡尔帕拉克等著名香甜品种",
+    "melons_badge": "精选民族遗产 • 花剌子模甜瓜文化",
+    "all_varieties": "全部",
+    "popular": "热门品种",
+    "summer": "夏季蜜甜",
+    "autumn": "秋季耐藏",
+    "sweetness": "甜度",
+    "weight": "重量",
+    "season": "成熟季节",
+    "quick_view": "快速查看",
+    "close": "关闭",
+    "festival_stats": "节日数据",
+    "festival_videos": "节日影像",
+    "useful_links": "实用链接",
+    "melons_tap_hint": "点击卡片查看详情 • 左右滑动浏览",
+    "news_subtitle": "希瓦甜瓜节官方资讯、文化亮点与精彩现场报道。",
+    "festival_videos_subtitle": "重温希瓦甜瓜节的精彩瞬间、盛大演出与热烈欢腾的节庆氛围。",
+    "watch_on_youtube": "在 YouTube 观看"
+  },
+  "stat": {
+    "participants": "参与者",
+    "melon_varieties": "甜瓜品种",
+    "visitors": "参观游客",
+    "sold_products": "售出产品"
+  },
+  "social": {
+    "eyebrow": "官方 Instagram",
+    "banner_text": "在线直击希瓦甜瓜节的精彩现场",
+    "subscribers": "粉丝",
+    "posts": "帖子",
+    "cta_primary": "幕后筹备花絮、音乐会预告、甜瓜展览与每日精彩动态，尽在官方主页。",
+    "cta_secondary": "关注 Instagram"
+  },
+  "footer": {
+    "all_rights_reserved": "版权所有",
+    "developed_by": "开发团队",
+    "scroll_to_top": "返回页面顶部",
+    "back_to_top": "返回顶部"
+  },
+  "contact": {
+    "title": "联系我们"
+  },
+  "not_found": {
+    "title": "页面未找到！",
+    "description": "抱歉，您查找的页面不存在。甜瓜节仍在精彩进行中，请浏览其他页面！",
+    "refresh": "刷新页面",
+    "homepage": "返回首页"
+  },
+  "ui": {
+    "loading": "加载中...",
+    "theme_select": "选择主题",
+    "grayscale": "黑白模式",
+    "font_size": "字体大小",
+    "become_sponsor": "成为赞助商",
+    "latest_news": "最新动态",
+    "all_news": "全部新闻",
+    "address": "地址",
+    "email": "电子邮箱",
+    "phone": "联系电话",
+    "full_name": "姓名",
+    "phone_number": "手机号码",
+    "message": "留言内容",
+    "send": "发送",
+    "profile": "个人中心",
+    "my_tickets": "我的门票",
+    "logout": "退出登录",
+    "page_not_found": "页面未找到！",
+    "view_all": "查看全部",
+    "prev": "上一页",
+    "next": "下一页",
+    "test_mode": "网站正在测试模式运行",
+    "password": "密码",
+    "login": "登录",
+    "sign_up": "注册",
+    "already_have_account": "已有账号？",
+    "first_name": "名",
+    "last_name": "姓",
+    "sign_up_title": "创建账号",
+    "not_logged_in": "尚未登录",
+    "login_title": "账号登录",
+    "date": "日期",
+    "time": "时间",
+    "seat_number": "座位号",
+    "forgot_password": "忘记密码？",
+    "or": "或",
+    "send_link": "发送链接",
+    "link_sent_title": "链接已发送",
+    "link_sent_desc": "密码重置链接已发送至您的电子邮箱，请查收邮件。",
+    "back_to_login": "返回登录",
+    "send_link_desc": "请在下方输入您的电子邮箱以接收密码重置链接。",
+    "not_registered": "还没有账号？",
+    "scene": "舞台",
+    "token_invalid_or_expired": "链接无效或已过期",
+    "token_invalid_or_expired_desc": "您收到的链接无效或已过期，请重新注册。",
+    "try_again": "重试",
+    "update_password": "更新密码",
+    "tickets_count": "门票数量",
+    "price": "价格",
+    "paid": "已支付",
+    "purchase": "购买",
+    "not_left": "已售罄",
+    "tickets": "门票",
+    "email_verified": "您的邮箱已验证",
+    "success_message": "甜瓜节参会报名已成功完成，感谢您的到来！",
+    "not_verified": "未验证",
+    "verification_error": "验证邮箱地址时发生错误，可能原因如下：",
+    "error_reasons": [
+      "验证链接无效或已过期",
+      "该邮箱已完成验证",
+      "账号已删除或不存在"
+    ],
+    "register_again": "重新注册",
+    "invitation": "邀请函",
+    "make_payment": "立即支付",
+    "payment": "支付",
+    "select_payment_method": "选择支付方式",
+    "pay_with": "使用 {{payment}} 支付",
+    "pay": "支付",
+    "unpaid": "未支付",
+    "add_number": "添加号码",
+    "security": "安全设置",
+    "old_password": "旧密码",
+    "new_password": "新密码",
+    "repeat_new_password": "确认新密码",
+    "change_password": "修改密码",
+    "edit": "编辑",
+    "cancel": "取消",
+    "save": "保存",
+    "father_name": "父名",
+    "verify_phone": "验证手机号",
+    "send_by_sms_code": "我们将通过短信发送验证码",
+    "enter_code": "输入验证码",
+    "sent_code_to_phone": "6位验证码已发送至 {{phone}}",
+    "verification_code": "验证码",
+    "verify": "验证",
+    "title": "称谓",
+    "company": "公司",
+    "position": "职位",
+    "city": "城市",
+    "country": "国家",
+    "mobile_or_wa": "手机 / WhatsApp",
+    "company_website": "公司官网",
+    "send_sms_code": "发送短信验证码",
+    "card_number": "卡号",
+    "card_expiry": "有效期",
+    "back_to_news": "返回新闻列表",
+    "saved": "已保存",
+    "share": "分享",
+    "photo_gallery": "照片画廊",
+    "comments": "评论",
+    "view_all_comments": "查看全部评论",
+    "leave_comment": "发表评论",
+    "write_your_opinion": "写下您的看法",
+    "popular_tags": "热门标签",
+    "photo_of_the_week": "每周精选",
+    "hours_ago": "{{hour}} 小时前",
+    "booking": "预订",
+    "accessibility": "无障碍选项",
+    "user_menu": "用户菜单",
+    "open_menu": "打开移动菜单",
+    "close_menu": "关闭菜单",
+    "home_link": "甜瓜节首页",
+    "change_language": "切换语言",
+    "toggle_theme": "切换主题",
+    "font_size_small": "小号字体",
+    "font_size_normal": "标准字体",
+    "font_size_large": "大号字体",
+    "theme_light": "浅色",
+    "theme_dark": "深色",
+    "tickets_purchase": "购买门票",
+    "read_more": "阅读更多",
+    "news_error": "暂时无法加载最新新闻。",
+    "retry": "重试"
+  },
+  "alerts": {
+    "error_general": "出错了！",
+    "login_success": "登录成功",
+    "message_sent": "您的消息已发送",
+    "ticket_purchased": "购票成功",
+    "tickets_limited": "余票紧张",
+    "tickets_sold_out": "门票已售罄"
+  },
+  "sponsor": {
+    "title": "甜瓜节赞助指南",
+    "description": "面向贵企业的独特机遇——通过赞助甜瓜节提升品牌影响力并触达目标受众。",
+    "benefits": {
+      "title": "赞助优势",
+      "list": [
+        "直接触达目标受众",
+        "在市场竞争中脱颖而出",
+        "显著提升品牌知名度"
+      ]
+    },
+    "categories": {
+      "title": "赞助类别",
+      "platinum": {
+        "title": "白金赞助",
+        "items": [
+          "首席赞助商",
+          "总赞助商"
+        ]
+      },
+      "gold": {
+        "title": "黄金赞助",
+        "items": [
+          "官方合作银行",
+          "官方指定汽车",
+          "主宾国合作伙伴",
+          "通信合作伙伴"
+        ]
+      },
+      "silver": {
+        "title": "白银赞助",
+        "items": [
+          "官方指定饮品",
+          "晚宴招待赞助商",
+          "商务区赞助商",
+          "充电站赞助商"
+        ]
+      }
+    },
+    "opportunity": {
+      "title": "赞助机会",
+      "description": "每项赞助方案均可根据贵公司的目标与需求量身定制，确保最佳传播效果。",
+      "note": "注：亦可根据双方需求签订补充赞助协议。"
+    }
+  },
+  "nominations": {
+    "title": "“2025甜瓜节”",
+    "subtitle": "国际甜瓜节最高奖项评选",
+    "tabs": {
+      "nominations": "奖项评选",
+      "sertification": "获奖证书",
+      "info": "节日信息"
+    },
+    "introduction": {
+      "part1": "专为本届甜瓜节最优质甜瓜设立的最高奖项，优胜者将获得特别汽车大奖！"
+    },
+    "card_title": {
+      "gold": "金奖提名",
+      "silver": "银奖提名",
+      "bronze": "铜奖提名"
+    },
+    "card_desc": {
+      "gold": "授予最优秀甜瓜种植者的最高荣誉与汽车大奖。",
+      "silver": "表彰在甜瓜种植中采用创新方式并取得优异成果的参与者。",
+      "bronze": "表彰以传统工艺培育出卓越成果的参与者。"
+    },
+    "info": {
+      "title": "关于甜瓜节",
+      "desc1": "“甜瓜节”是乌兹别克斯坦每年举办的重要农业与文化盛会之一，集中展示并表彰全国各地培育的优质甜瓜品种。",
+      "festival_info_title": "节庆信息：",
+      "location": "地点：希瓦市，阿尔达希瓦景区",
+      "date": "时间：7月 – 8月",
+      "participants": "参与者：来自乌兹别克斯坦各州的200多家农场",
+      "prize": "奖金池：总价值超过3亿苏姆",
+      "desc2": "节日期间举办甜瓜品鉴、大师课、民族美食市集及文化演出，让来宾深入体验乌兹别克斯坦悠久的甜瓜文化。",
+      "history_title": "甜瓜种植历史：",
+      "history_desc": "乌兹别克斯坦种植甜瓜已有3000多年历史。如今全国拥有160多个甜瓜品种，每一种都具备独特的风味、香气与外形。"
+    },
+    "nominations_desc": {
+      "gran_pri": "国际甜瓜节最高荣誉——授予总冠军",
+      "first": "授予评委会评选得分最高的参赛者",
+      "second": "授予表现突出并获评委会选中的参赛者",
+      "third": "授予取得独特成就的参赛者"
+    },
+    "nominations_date": {
+      "gran_pri": "8月18日",
+      "first": "8月17日",
+      "second": "8月17日",
+      "third": "8月17日"
+    },
+    "nominations_location": {
+      "gran_pri": "阿尔达希瓦",
+      "first": "伊钦卡拉",
+      "second": "伊钦卡拉",
+      "third": "伊钦卡拉"
+    },
+    "prizes": {
+      "tracker": "Tracker",
+      "onix": "Onix",
+      "gentra": "Gentra",
+      "damas": "Damas"
+    },
+    "titles": {
+      "gran_pri": "特等奖",
+      "first": "一等奖",
+      "second": "二等奖",
+      "third": "三等奖"
+    }
+  },
+  "contents": {
+    "title": "希瓦甜瓜节",
+    "subtitle": "活动日程",
+    "menuItems": {
+      "1": {
+        "title": "举办地点与入场方式",
+        "shortDesc": "关于节日场地与入场规则的介绍",
+        "detailedInfo": {
+          "description": "甜瓜节在古城希瓦的阿尔达希瓦景区举办，免费向所有游客开放。",
+          "details": [
+            "地址：希瓦市，阿尔达希瓦",
+            "门票：免费入场",
+            "开放时间：10:00 – 22:00",
+            "主办方全程保障安全与舒适体验"
+          ],
+          "note": ""
+        }
+      },
+      "2": {
+        "title": "节日活动安排",
+        "shortDesc": "节日期间举办的主要活动",
+        "detailedInfo": {
+          "description": "节日包含开幕式、甜瓜展览、主题竞赛及丰富文化演出。",
+          "details": [
+            "开幕式",
+            "甜瓜展览",
+            "竞赛与评比",
+            "文化演出与音乐会"
+          ],
+          "note": ""
+        }
+      },
+      "3": {
+        "title": "主办方与合作伙伴",
+        "shortDesc": "节日主办单位与合作伙伴信息",
+        "detailedInfo": {
+          "description": "甜瓜节由乌兹别克斯坦共和国农业部及地方政府联合主办。",
+          "details": [
+            "主办方：乌兹别克斯坦农业部、希瓦市政府",
+            "合作伙伴：多家机构与企业"
+          ],
+          "note": ""
+        }
+      },
+      "4": {
+        "title": "国际参与者",
+        "shortDesc": "出席节日的海外来宾与代表团",
+        "detailedInfo": {
+          "description": "来自多个国家的海外来宾与代表团亦受邀参与本次盛会。",
+          "details": [
+            "多国友好代表团",
+            "国际合作与经验交流"
+          ],
+          "note": ""
+        }
+      },
+      "5": {
+        "title": "参与者与来宾",
+        "shortDesc": "参展农户、手工艺人与节日游客",
+        "detailedInfo": {
+          "description": "来自乌兹别克斯坦全国各地的农户、手工艺人和艺术家齐聚盛会。",
+          "note": {
+            "text": "超过200家农场与数百名嘉宾共同参与本届甜瓜节。"
+          }
+        }
+      },
+      "6": {
+        "title": "奖项与荣誉",
+        "shortDesc": "节日期间的评比竞赛与奖励",
+        "detailedInfo": {
+          "description": "为表现最出色的甜瓜种植者颁发专项提名与丰厚奖品。",
+          "note": ""
+        }
+      },
+      "7": {
+        "title": "文化演出",
+        "shortDesc": "节日期间的文艺活动",
+        "detailedInfo": {
+          "description": "民族民俗乐团、知名歌手及舞蹈团体将献上精彩表演。",
+          "details": [
+            "民俗艺术团",
+            "知名歌手演出",
+            "民族舞蹈与传统游戏"
+          ]
+        }
+      },
+      "8": {
+        "title": "特邀艺术家",
+        "shortDesc": "知名艺术家及演出安排",
+        "detailedInfo": {
+          "description": "多位知名艺术家将登台献艺，带来精彩演出。",
+          "note": {
+            "artist1": {
+              "name": "尤尔杜兹·乌斯莫诺娃",
+              "date": "8月16日"
+            }
+          }
+        }
+      },
+      "9": {
+        "title": "民族服饰与手工艺",
+        "shortDesc": "传统服饰与手工艺品展览",
+        "detailedInfo": {
+          "description": "节日期间还将举办民族服饰与传统手工艺品展销活动。",
+          "note": {
+            "text": "手工艺人现场展示并出售精美作品。"
+          }
+        }
+      }
+    },
+    "sections": {
+      "general": {
+        "title": "基本信息"
+      },
+      "program": {
+        "title": "活动日程"
+      },
+      "participants": {
+        "title": "参与者"
+      },
+      "melons": {
+        "title": "甜瓜展览"
+      },
+      "competitions": {
+        "title": "竞赛活动"
+      },
+      "culture": {
+        "title": "文化演出"
+      }
+    },
+    "additional_info": {
+      "title": "核心信息",
+      "items": {
+        "date": "日期：",
+        "time": "时间：",
+        "location": "地点：",
+        "visitors": "预计游客：",
+        "prize": "最高奖项："
+      },
+      "values": {
+        "date": "7月 – 8月",
+        "time": "10:00 - 22:00",
+        "location": "希瓦市，阿尔达希瓦",
+        "visitors": "预计5000+名游客",
+        "prize": "Chevrolet Tracker"
+      }
+    },
+    "contacts": {
+      "title": "联系方式",
+      "items": [
+        {
+          "title": "节日总监：",
+          "content": "Abdurahmonov Bahrom, +998 90 123 45 67"
+        },
+        {
+          "title": "新闻发言人：",
+          "content": "Karimova Dilnoza, +998 90 234 56 78"
+        },
+        {
+          "title": "参展联络部：",
+          "content": "+998 90 345 67 89"
+        }
+      ]
+    },
+    "additional_elements": {
+      "title": "特色配套活动",
+      "items": [
+        "民族美食节",
+        "民俗之夜",
+        "手工艺市集",
+        "甜瓜出口论坛",
+        "主题摄影展",
+        "甜瓜雕刻大赛",
+        "青年文化活动",
+        "360°虚拟游览"
+      ]
+    }
+  },
+  "arda_khiva_location": "阿尔达希瓦位置",
+  "header": {
+    "call_phone": "拨打电话",
+    "send_email": "发送电子邮件",
+    "open_map": "在 Google Maps 中打开",
+    "khiva_360_title": "希瓦 360° 虚拟游览"
+  },
+  "hero": {
+    "badge": "2026 甜瓜节 • 希瓦",
+    "subtitle": "在古城希瓦共享香甜瓜果、民族文化与热情好客的盛会。",
+    "bg_alt": "希瓦甜瓜节与伊钦卡拉全景",
+    "buy_tickets_title": "前往甜瓜节购票页面",
+    "about_us_title": "了解更多关于节日与主办方的信息",
+    "about_festival": "关于节日",
+    "about_festival_title": "浏览节日日程与详情",
+    "about_us": "关于我们",
+    "elder_alt": "手捧甜瓜的希瓦长者",
+    "bubble_text": "快来尝尝甜瓜吧！",
+    "bubble_texts": [
+      "快来尝尝甜瓜吧！",
+      "欢迎来到甜瓜节！",
+      "花剌子模蜜甜瓜！",
+      "古城希瓦欢迎您！",
+      "品尝丝路甘甜滋味！"
+    ],
+    "badge_date_title": "7月 – 8月",
+    "badge_date_sub": "乌兹别克斯坦，希瓦",
+    "badge_varieties_title": "160+ 品种",
+    "badge_varieties_sub": "花剌子模甘甜丰收",
+    "badge_entry_title": "免费入场",
+    "badge_entry_sub": "阿尔达希瓦 • 伊钦卡拉",
+    "badge_dynamic": "8月7-8-9日，希瓦{{year}}",
+    "countdown_title": "距离开幕还有",
+    "days": "天",
+    "hours": "时",
+    "minutes": "分",
+    "seconds": "秒"
+  },
+  "melons": {
+    "gurvak": {
+      "name": "古尔瓦克 (Gurvak)",
+      "season": "7月 – 8月成熟",
+      "desc": "花剌子模经典甜瓜，香气清雅，果肉脆嫩、入口蜜甜。"
+    },
+    "obi-novvot": {
+      "name": "奥比诺沃特 (Obi Novvot)",
+      "season": "7月 – 8月成熟",
+      "desc": "金黄网纹瓜皮，果汁如蜜糖般浓甜丝滑，备受赞誉。"
+    },
+    "kokcha": {
+      "name": "库克恰 (Kokcha)",
+      "season": "8月 – 10月成熟",
+      "desc": "翠绿花纹瓜皮配清脆爽口果肉，夏末成熟且耐储藏。"
+    },
+    "shakarpalak": {
+      "name": "沙卡尔帕拉克 (Shakarpalak)",
+      "season": "7月 – 8月成熟",
+      "desc": "香气馥郁、果肉绵甜如丝绒，散发自然柔和的蜜香。"
+    },
+    "gulobi": {
+      "name": "古洛比 (Gulobi)",
+      "season": "9月 – 11月成熟",
+      "desc": "秋季珍贵晚熟品种，肉质紧实脆甜，越放越香甜。"
+    },
+    "amiri": {
+      "name": "阿米里 (Amiri)",
+      "season": "7月 – 8月成熟",
+      "desc": "长椭圆金黄甜瓜，昔日宫廷珍品，汁多嫩滑、蜜香浓郁。"
+    },
+    "xandalak": {
+      "name": "汉达拉克 (Khandalak)",
+      "season": "6月 – 7月成熟",
+      "desc": "最早上市的圆润早熟甜瓜，清香扑鼻、脆甜解暑。"
+    },
+    "bortma": {
+      "name": "布尔特马 (Bortma)",
+      "season": "7月 – 8月成熟",
+      "desc": "微棱瓜皮极具特色，汁水丰盈，带有清新花果甜香。"
+    },
+    "qizilbosh": {
+      "name": "基齐尔博什 (Qizilbosh)",
+      "season": "8月 – 10月成熟",
+      "desc": "花剌子模晚熟佳品，果肉厚实清脆，香气醇厚耐储存。"
+    },
+    "kirmon": {
+      "name": "基尔蒙 (Kirmon)",
+      "season": "7月 – 8月成熟",
+      "desc": "古老绿洲品种，口感细腻顺滑，回味甘甜悠长。"
+    },
+    "beshak": {
+      "name": "别沙克 (Beshak)",
+      "season": "8月 – 10月成熟",
+      "desc": "秋季耐藏甜瓜，果肉厚实微金，采摘数周仍鲜甜多汁。"
+    },
+    "chinoz": {
+      "name": "奇诺兹 (Chinoz)",
+      "season": "7月 – 8月成熟",
+      "desc": "清爽多汁的夏季甜瓜，脆嫩芳香，散发纯净蜂蜜甘甜。"
+    }
+  },
+  "videos": {
+    "v1": {
+      "title": "2024希瓦甜瓜节 — 精彩集锦",
+      "tag": "精彩瞬间"
+    },
+    "v2": {
+      "title": "2024希瓦甜瓜节 — 盛大闭幕晚会",
+      "tag": "闭幕盛典"
+    },
+    "v3": {
+      "title": "2023希瓦甜瓜节 — 开幕盛典",
+      "tag": "开幕式"
+    }
+  }
+}

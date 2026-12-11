@@ -1,7 +1,7 @@
 export const siteConfig = {
   title: "Qovun sayli",
   web_title: "qovunsayli.uz",
-  map_title: "Xorazm, Xiva shahri",
+  map_title: "Xorazm, Xiva şahri",
   map_url: "https://maps.app.goo.gl/eLhSqxC66cmZpBij8",
   map_view: "https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d1863.2674000754719!2d60.37974963965113!3d41.40412425805915!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1suz!2s!4v1753272197812!5m2!1suz!2s",
   arda_khiva_map_url: "https://maps.app.goo.gl/dqjbyjXDByp9K7G17",
@@ -13,7 +13,7 @@ export const siteConfig = {
     end: "18:00"
   },
   work_week: {
-    start: "Dushanba",
+    start: "Duşanba",
     end: "Juma"
   },
   socials: {
@@ -45,7 +45,11 @@ export const siteConfig = {
   ],
   languages: [
     { code: "en", short: "EN", label: "English", flag: "/media/flags/en.svg" },
-    { code: "uz", short: "UZ", label: "O'zbekcha", flag: "/media/flags/uz.svg" },
-    { code: "ru", short: "RU", label: "Русский", flag: "/media/flags/ru.svg" }
+    { code: "uz", short: "UZ", label: "Özbekça", flag: "/media/flags/uz.svg" },
+    { code: "ru", short: "RU", label: "Русский", flag: "/media/flags/ru.svg" },
+    { code: "es", short: "ES", label: "Español", flag: "/media/flags/es.svg" },
+    { code: "fr", short: "FR", label: "Français", flag: "/media/flags/fr.svg" },
+    { code: "zh", short: "ZH", label: "中文", flag: "/media/flags/cn.svg" },
+    { code: "ja", short: "JA", label: "日本語", flag: "/media/flags/jp.svg" }
   ]
 };

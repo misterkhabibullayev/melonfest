@@ -42,51 +42,51 @@ export const Header = () => {
       <header
         className={`${
           isHomePage ? "fixed left-0 right-0" : "sticky"
-        } top-5 z-50`}
+        } top-3 sm:top-5 z-50 px-3 sm:px-5 lg:px-6`}
       >
         <div
-          className={`backdrop-blur-lg mx-auto container max-w-7xl rounded-[40px] border border-border/70 shadow-sm ${
+          className={`backdrop-blur-lg mx-auto max-w-7xl rounded-[28px] sm:rounded-[40px] border border-border/70 shadow-sm ${
             isOverHero ? "bg-card/85" : "bg-card/95"
           }`}
         >
-          <div className="container max-w-7xl mx-auto px-4 sm:px-6">
-            <div className="flex items-center justify-between py-3 gap-4">
+          <div className="px-3 sm:px-6">
+            <div className="flex items-center justify-between py-2 sm:py-3 gap-2 sm:gap-4">
             {/* Logo and Mobile Toggle */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 sm:gap-3 min-w-0">
               {/* Mobile Menu Hamburger Button */}
               <button
                 onClick={() => setIsMobileMenuOpen(true)}
-                className="xl:hidden p-2 rounded-xl transition-colors focus-ring cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center border bg-body hover:bg-primary/10 text-content border-border"
+                className="xl:hidden p-2 rounded-full transition-colors focus-ring cursor-pointer min-h-[40px] min-w-[40px] sm:min-h-[44px] sm:min-w-[44px] flex items-center justify-center border bg-body hover:bg-accent hover:text-accent-foreground hover:border-accent text-content border-border shrink-0"
                 title={t("ui.open_menu", "Mobil menyuni ochish")}
                 aria-label={t("ui.open_menu", "Mobil menyuni ochish")}
               >
-                <Menu className="w-6 h-6 stroke-[2]" aria-hidden="true" />
+                <Menu className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2]" aria-hidden="true" />
               </button>
 
               {/* Authentic Logo */}
               <Link
                 to="/"
-                className="flex items-center gap-3 group focus-ring rounded-xl p-1"
+                className="flex items-center gap-2 sm:gap-3 group focus-ring rounded-xl p-0.5 sm:p-1 min-w-0"
                 title={t("ui.home_link", "Qovun sayli bosh sahifasi")}
                 aria-label={t("ui.home_link", "Qovun sayli bosh sahifasi")}
               >
                 <img
                   src="/media/logo.png"
                   alt="Qovun sayli logotipi"
-                  className="h-12 sm:h-14 w-auto object-contain"
+                  className="h-9 sm:h-12 md:h-14 w-auto object-contain shrink-0"
                   onError={(e) => {
                     e.target.onerror = null;
                     e.target.src = "/media/logo.png";
                   }}
                 />
-                <div className="flex flex-col leading-tight">
+                <div className="flex flex-col leading-tight min-w-0">
                   <span
-                    className={`text-base sm:text-lg font-black tracking-wide transition-colors ${isOverHero ? "text-content" : "text-content"}`}
+                    className="text-sm sm:text-lg font-black tracking-wide transition-colors text-content truncate"
                   >
                     Qovun Sayli
                   </span>
                   <span
-                    className="text-[11px] sm:text-xs tracking-wider font-medium transition-colors text-primary"
+                    className="text-[10px] sm:text-xs tracking-wider font-medium transition-colors text-primary"
                   >
                     festivali
                   </span>
@@ -212,7 +212,7 @@ export const Header = () => {
               ) : (
                 <Link
                   to="/login"
-                  className="button-primary group gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm border border-transparent focus-ring shrink-0"
+                  className="button-primary group gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm border border-transparent focus-ring shrink-0"
                   title={t("ui.login", "Kirish")}
                 >
                   <CircleUser
