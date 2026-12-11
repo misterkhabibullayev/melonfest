@@ -22,6 +22,29 @@ export const siteConfig = {
     youtube: "https://instagram.com/qovunsayli",
     facebook: "https://instagram.com/qovunsayli"
   },
+  usefulLinks: [
+    {
+      id: "xorazm_hokimligi",
+      logo: "/media/partners/xorazm-hokimligi.png",
+      url: "https://xorazm.uz",
+      domain: "xorazm.uz",
+      imgClass: "max-h-[76px] sm:max-h-[82px] max-w-[195px]"
+    },
+    {
+      id: "uzbekistan_travel",
+      logo: "/media/partners/uzbekistan-travel.png",
+      url: "https://uzbekistan.travel",
+      domain: "uzbekistan.travel",
+      imgClass: "max-h-[60px] sm:max-h-[66px] max-w-[205px]"
+    },
+    {
+      id: "khorezm_heritage",
+      logo: "/media/partners/khorezm-heritage.png",
+      url: "https://my-khorezm.uz",
+      domain: "my-khorezm.uz",
+      imgClass: "max-h-[54px] sm:max-h-[60px] max-w-[235px]"
+    }
+  ],
   stats: [
     { id: 1, value: "120", titleKey: "stat.participants" },
     { id: 2, value: "24", titleKey: "stat.melon_varieties" },

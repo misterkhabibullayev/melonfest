@@ -54,7 +54,10 @@
     "melons_tap_hint": "タップで詳細表示 • スワイプして閲覧",
     "news_subtitle": "ヒヴァ・メロンフェスティバルの公式ニュース、文化ハイライト、最新レポートをお届けします。",
     "festival_videos_subtitle": "ヒヴァ・メロンフェスティバルの華やかなハイライト、ガラコンサート、熱気あふれる会場の様子をご覧ください。",
-    "watch_on_youtube": "YouTubeで見る"
+    "watch_on_youtube": "YouTubeで見る",
+    "gallery_subtitle": "会場パビリオンの熱気、ホラズム産メロンの展示、心に残る祝祭のひとコマを写真でお届けします。",
+    "view_gallery": "すべての写真を見る",
+    "gallery_error": "ギャラリー写真を読み込めませんでした。"
   },
   "stat": {
     "participants": "出展者",
@@ -73,11 +76,50 @@
   "footer": {
     "all_rights_reserved": "All Rights Reserved",
     "developed_by": "制作",
+    "developed_by_prefix": "",
+    "developed_by_suffix": "により制作",
     "scroll_to_top": "ページ上部へ戻る",
-    "back_to_top": "トップへ"
+    "back_to_top": "トップへ",
+    "cta_eyebrow": "2026年8月7日〜9日 • アルダ・ヒヴァ & イチャン・カラ",
+    "cta_title": "古都ヒヴァで甘い収穫の祭典を体感しよう！",
+    "pages": "ナビゲーション",
+    "festival_links": "フェスティバル",
+    "location_footer": "ウズベキスタン・ヒヴァ"
   },
   "contact": {
-    "title": "お問い合わせ"
+    "title": "お問い合わせ",
+    "subtitle": "来場・出展・協賛に関するご質問は事務局までお気軽にご連絡ください。アルダ・ヒヴァへのアクセスもご確認いただけます。",
+    "card_eyebrow": "アルダ・ヒヴァ • ホラズム",
+    "card_title": "フェスティバル事務局・会場",
+    "address_value": "ホラズム州ヒヴァ市",
+    "address_detail": "アルダ・ヒヴァ観光複合施設",
+    "website_label": "公式ウェブサイト",
+    "hours_label": "営業時間",
+    "work_days": "月曜〜金曜",
+    "open_now": "営業中",
+    "open_in_maps": "マップで開く",
+    "virtual_tour": "Khiva 360°",
+    "write_us": "メッセージを送る",
+    "copied": "コピー済み",
+    "copy": "コピー",
+    "follow_us": "公式SNS"
+  },
+  "useful_links": {
+    "subtitle": "ヒヴァ・メロンフェスティバルを支援する公的機関および公式観光ポータル。",
+    "items": {
+      "xorazm_hokimligi": {
+        "tag": "公式ポータル",
+        "title": "ホラズム州政府"
+      },
+      "uzbekistan_travel": {
+        "tag": "公式観光ポータル",
+        "title": "Uzbekistan Travel"
+      },
+      "khorezm_heritage": {
+        "tag": "文化遺産・観光ガイド",
+        "title": "Khorezm — Live Heritage"
+      }
+    }
   },
   "not_found": {
     "title": "ページが見つかりません！",

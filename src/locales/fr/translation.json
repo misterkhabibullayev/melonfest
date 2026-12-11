@@ -54,7 +54,10 @@
     "melons_tap_hint": "Touchez une carte • Glissez pour explorer",
     "news_subtitle": "Actualités officielles, temps forts culturels et récits du Festival du Melon de Khiva.",
     "festival_videos_subtitle": "Revivez les plus beaux moments, concerts de gala et l’ambiance festive du Festival du Melon de Khiva.",
-    "watch_on_youtube": "Voir sur YouTube"
+    "watch_on_youtube": "Voir sur YouTube",
+    "gallery_subtitle": "Instantanés des pavillons du festival, expositions de melons du Khorezm et moments festifs inoubliables.",
+    "view_gallery": "Voir toute la galerie",
+    "gallery_error": "Impossible de charger les photos de la galerie."
   },
   "stat": {
     "participants": "Participants",
@@ -73,11 +76,50 @@
   "footer": {
     "all_rights_reserved": "Tous droits réservés",
     "developed_by": "Développé par",
+    "developed_by_prefix": "Développé par",
+    "developed_by_suffix": "",
     "scroll_to_top": "Haut de page",
-    "back_to_top": "Retour en haut"
+    "back_to_top": "Retour en haut",
+    "cta_eyebrow": "7–9 août 2026 • Arda Khiva & Ichan Qala",
+    "cta_title": "Célébrez la récolte sucrée de l'ancienne Khiva !",
+    "pages": "Navigation",
+    "festival_links": "Festival",
+    "location_footer": "Khiva, Ouzbékistan"
   },
   "contact": {
-    "title": "Contactez-nous"
+    "title": "Contactez-nous",
+    "subtitle": "Des questions sur votre visite, votre participation ou un partenariat ? Contactez notre équipe ou tracez votre itinéraire vers Arda Khiva.",
+    "card_eyebrow": "Arda Khiva • Khorezm",
+    "card_title": "Bureau du festival et lieu",
+    "address_value": "Khiva, Région du Khorezm",
+    "address_detail": "Complexe touristique Arda Khiva",
+    "website_label": "Site officiel",
+    "hours_label": "Horaires d'ouverture",
+    "work_days": "Lundi – Vendredi",
+    "open_now": "Ouvert",
+    "open_in_maps": "Ouvrir dans Maps",
+    "virtual_tour": "Khiva 360°",
+    "write_us": "Envoyer un message",
+    "copied": "Copié",
+    "copy": "Copier",
+    "follow_us": "Réseaux sociaux"
+  },
+  "useful_links": {
+    "subtitle": "Institutions officielles et portails touristiques de l'Ouzbékistan et du Khorezm.",
+    "items": {
+      "xorazm_hokimligi": {
+        "tag": "Portail officiel",
+        "title": "Administration régionale du Khorezm"
+      },
+      "uzbekistan_travel": {
+        "tag": "Portail national du tourisme",
+        "title": "Uzbekistan Travel"
+      },
+      "khorezm_heritage": {
+        "tag": "Patrimoine et tourisme",
+        "title": "Khorezm — Live Heritage"
+      }
+    }
   },
   "not_found": {
     "title": "Page introuvable !",

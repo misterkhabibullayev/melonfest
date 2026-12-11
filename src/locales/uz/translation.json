@@ -54,7 +54,10 @@
     "melons_tap_hint": "Ma'lumot uçun kartaga bosing • Surib köring",
     "news_subtitle": "Xiva Qovun Sayli festivali jarayonlari, madaniy tadbirlar va rasmiy xabarlar.",
     "festival_videos_subtitle": "Xiva Qovun Sayli festivalining eng yorqin lahzalari, gala konsertlar va bayramona muhitidan video lavhalar.",
-    "watch_on_youtube": "YouTube orqali köriş"
+    "watch_on_youtube": "YouTube orqali köriş",
+    "gallery_subtitle": "Festival maydonlaridan jonli fotoreportajlar, Xorazm qovunlari körgazmasi va unutilmas bayram lahzalari.",
+    "view_gallery": "Barça suratlarni köriş",
+    "gallery_error": "Galereya suratlarini yuklaşda xatolik yuz berdi."
   },
   "stat": {
     "participants": "Qatnaşçilar",
@@ -73,11 +76,50 @@
   "footer": {
     "all_rights_reserved": "Barça huquqlar himoyalangan",
     "developed_by": "Işlab çiqilgan",
+    "developed_by_prefix": "",
+    "developed_by_suffix": "tomonidan işlab çiqildi",
     "scroll_to_top": "Sahifa tepasiga qaytiş",
-    "back_to_top": "Tepaga qaytiş"
+    "back_to_top": "Tepaga qaytiş",
+    "cta_eyebrow": "7–9 Avgust, 2026 • Arda Xiva & Içan Qal'a",
+    "cta_title": "Qadimiy Xivada qovun bayramiga marhamat!",
+    "pages": "Sahifalar",
+    "festival_links": "Festival",
+    "location_footer": "Xiva, Özbekiston"
   },
   "contact": {
-    "title": "Biz bilan boğlaniş"
+    "title": "Biz bilan boğlaniş",
+    "subtitle": "Festivalda iştirok etiş, hamkorlik yoki taşrif böyiça savollaringiz bölsa, biz bilan aloqaga çiqing — Xiva sizni kutmoqda.",
+    "card_eyebrow": "Arda Xiva • Xorazm",
+    "card_title": "Taşkiliy qömita va manzil",
+    "address_value": "Xorazm, Xiva şahri",
+    "address_detail": "Arda Xiva turistik majmuasi",
+    "website_label": "Rasmiy veb-sayt",
+    "hours_label": "Iş vaqti",
+    "work_days": "Duşanba – Juma",
+    "open_now": "Oçiq",
+    "open_in_maps": "Xaritada oçiş",
+    "virtual_tour": "Khiva 360°",
+    "write_us": "Xabar yuboriş",
+    "copied": "Nusxalandi",
+    "copy": "Nusxalaş",
+    "follow_us": "Ijtimoiy tarmoqlar"
+  },
+  "useful_links": {
+    "subtitle": "Festivalni qöllab-quvvatlovçi rasmiy taşkilotlar hamda Özbekiston va Xorazm turizm portallari.",
+    "items": {
+      "xorazm_hokimligi": {
+        "tag": "Rasmiy portal",
+        "title": "Xorazm viloyati hokimligi"
+      },
+      "uzbekistan_travel": {
+        "tag": "Milliy turizm portali",
+        "title": "Uzbekistan Travel"
+      },
+      "khorezm_heritage": {
+        "tag": "Xorazm merosi va turizm",
+        "title": "Khorezm — Live Heritage"
+      }
+    }
   },
   "not_found": {
     "title": "Sahifa topilmadi!",

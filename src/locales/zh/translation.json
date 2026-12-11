@@ -54,7 +54,10 @@
     "melons_tap_hint": "点击卡片查看详情 • 左右滑动浏览",
     "news_subtitle": "希瓦甜瓜节官方资讯、文化亮点与精彩现场报道。",
     "festival_videos_subtitle": "重温希瓦甜瓜节的精彩瞬间、盛大演出与热烈欢腾的节庆氛围。",
-    "watch_on_youtube": "在 YouTube 观看"
+    "watch_on_youtube": "在 YouTube 观看",
+    "gallery_subtitle": "来自节庆展馆的精彩实拍、花剌子模甜瓜展示与难忘的欢庆时刻。",
+    "view_gallery": "浏览全部图库",
+    "gallery_error": "暂时无法加载图库照片。"
   },
   "stat": {
     "participants": "参与者",
@@ -73,11 +76,50 @@
   "footer": {
     "all_rights_reserved": "版权所有",
     "developed_by": "开发团队",
+    "developed_by_prefix": "由",
+    "developed_by_suffix": "开发制作",
     "scroll_to_top": "返回页面顶部",
-    "back_to_top": "返回顶部"
+    "back_to_top": "返回顶部",
+    "cta_eyebrow": "2026年8月7–9日 • 阿尔达希瓦 & 伊钦卡拉",
+    "cta_title": "相约古都希瓦，共赴甜瓜盛会！",
+    "pages": "网站导航",
+    "festival_links": "节庆专区",
+    "location_footer": "乌兹别克斯坦 · 希瓦"
   },
   "contact": {
-    "title": "联系我们"
+    "title": "联系我们",
+    "subtitle": "如需咨询参节、合作或参观事宜，欢迎随时联系组委会或导航前往阿尔达希瓦景区。",
+    "card_eyebrow": "阿尔达希瓦 • 花剌子模",
+    "card_title": "组委会与举办地点",
+    "address_value": "花剌子模州，希瓦市",
+    "address_detail": "阿尔达希瓦旅游综合体",
+    "website_label": "官方网站",
+    "hours_label": "工作时间",
+    "work_days": "周一至周五",
+    "open_now": "营业中",
+    "open_in_maps": "在地图中打开",
+    "virtual_tour": "Khiva 360°",
+    "write_us": "发送消息",
+    "copied": "已复制",
+    "copy": "复制",
+    "follow_us": "关注我们"
+  },
+  "useful_links": {
+    "subtitle": "支持希瓦甜瓜节的官方机构及乌兹别克斯坦与花剌子模旅游门户网站。",
+    "items": {
+      "xorazm_hokimligi": {
+        "tag": "官方政务门户",
+        "title": "花剌子模州政府"
+      },
+      "uzbekistan_travel": {
+        "tag": "国家旅游门户",
+        "title": "Uzbekistan Travel"
+      },
+      "khorezm_heritage": {
+        "tag": "遗产与旅游指南",
+        "title": "Khorezm — Live Heritage"
+      }
+    }
   },
   "not_found": {
     "title": "页面未找到！",

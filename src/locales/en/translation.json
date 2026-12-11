@@ -54,7 +54,10 @@
     "melons_tap_hint": "Tap a card for details • Swipe to explore",
     "news_subtitle": "Official updates, cultural highlights, and stories from the Khiva Melon Festival.",
     "festival_videos_subtitle": "Relive the brightest moments, gala concerts, and warm atmosphere of the Khiva Melon Festival.",
-    "watch_on_youtube": "Watch on YouTube"
+    "watch_on_youtube": "Watch on YouTube",
+    "gallery_subtitle": "Live photo highlights from festival pavilions, sweet Khorezm melon displays, and unforgettable celebrations.",
+    "view_gallery": "Explore Full Gallery",
+    "gallery_error": "Unable to load gallery photos right now."
   },
   "stat": {
     "participants": "Participants",
@@ -73,11 +76,50 @@
   "footer": {
     "all_rights_reserved": "All Rights Reserved",
     "developed_by": "Developed by",
+    "developed_by_prefix": "Developed by",
+    "developed_by_suffix": "",
     "scroll_to_top": "Scroll to top",
-    "back_to_top": "Back to top"
+    "back_to_top": "Back to top",
+    "cta_eyebrow": "August 7–9, 2026 • Arda Khiva & Ichan Qala",
+    "cta_title": "Celebrate the sweet harvest of ancient Khiva!",
+    "pages": "Explore",
+    "festival_links": "Festival",
+    "location_footer": "Khiva, Uzbekistan"
   },
   "contact": {
-    "title": "Contact Us"
+    "title": "Contact Us",
+    "subtitle": "Questions about visiting, participating, or partnering with the festival? Reach our team or get directions to Arda Khiva.",
+    "card_eyebrow": "Arda Khiva • Khorezm",
+    "card_title": "Festival Office & Location",
+    "address_value": "Khiva, Khorezm Region",
+    "address_detail": "Arda Khiva Tourist Complex",
+    "website_label": "Official Website",
+    "hours_label": "Working Hours",
+    "work_days": "Monday – Friday",
+    "open_now": "Open",
+    "open_in_maps": "Open in Maps",
+    "virtual_tour": "Khiva 360°",
+    "write_us": "Send a Message",
+    "copied": "Copied",
+    "copy": "Copy",
+    "follow_us": "Follow Us"
+  },
+  "useful_links": {
+    "subtitle": "Official regional institutions and tourism portals supporting the Khiva Melon Festival.",
+    "items": {
+      "xorazm_hokimligi": {
+        "tag": "Regional Administration",
+        "title": "Khorezm Regional Hokimiyat"
+      },
+      "uzbekistan_travel": {
+        "tag": "National Tourism Portal",
+        "title": "Uzbekistan Travel"
+      },
+      "khorezm_heritage": {
+        "tag": "Heritage & Travel Guide",
+        "title": "Khorezm — Live Heritage"
+      }
+    }
   },
   "not_found": {
     "title": "Page Not Found!",

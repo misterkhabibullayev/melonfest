@@ -54,7 +54,10 @@
     "melons_tap_hint": "Toca una tarjeta para detalles • Desliza",
     "news_subtitle": "Noticias oficiales, momentos culturales y novedades del Festival del Melón de Jiva.",
     "festival_videos_subtitle": "Revive los momentos más vibrantes, conciertos de gala y el ambiente festivo del Festival del Melón de Jiva.",
-    "watch_on_youtube": "Ver en YouTube"
+    "watch_on_youtube": "Ver en YouTube",
+    "gallery_subtitle": "Fotografías en directo de los pabellones del festival, exhibiciones de melones y celebraciones inolvidables.",
+    "view_gallery": "Ver toda la galería",
+    "gallery_error": "No se pudieron cargar las fotos de la galería."
   },
   "stat": {
     "participants": "Participantes",
@@ -73,11 +76,50 @@
   "footer": {
     "all_rights_reserved": "Todos los derechos reservados",
     "developed_by": "Desarrollado por",
+    "developed_by_prefix": "Desarrollado por",
+    "developed_by_suffix": "",
     "scroll_to_top": "Volver arriba",
-    "back_to_top": "Subir"
+    "back_to_top": "Subir",
+    "cta_eyebrow": "7–9 de agosto, 2026 • Arda Jiva e Ichan Qala",
+    "cta_title": "¡Celebra la dulce cosecha en la antigua Jiva!",
+    "pages": "Explorar",
+    "festival_links": "Festival",
+    "location_footer": "Jiva, Uzbekistán"
   },
   "contact": {
-    "title": "Contáctanos"
+    "title": "Contáctanos",
+    "subtitle": "¿Tienes preguntas sobre la visita, participación o colaboración? Comunícate con nuestro equipo o abre la ruta hacia Arda Jiva.",
+    "card_eyebrow": "Arda Jiva • Jorezm",
+    "card_title": "Oficina del festival y ubicación",
+    "address_value": "Jiva, Región de Jorezm",
+    "address_detail": "Complejo Turístico Arda Jiva",
+    "website_label": "Sitio web oficial",
+    "hours_label": "Horario de atención",
+    "work_days": "Lunes – Viernes",
+    "open_now": "Abierto",
+    "open_in_maps": "Abrir en Maps",
+    "virtual_tour": "Khiva 360°",
+    "write_us": "Enviar mensaje",
+    "copied": "Copiado",
+    "copy": "Copiar",
+    "follow_us": "Redes sociales"
+  },
+  "useful_links": {
+    "subtitle": "Instituciones oficiales y portales turísticos de Uzbekistán y la región de Jorezm.",
+    "items": {
+      "xorazm_hokimligi": {
+        "tag": "Portal oficial",
+        "title": "Administración Regional de Jorezm"
+      },
+      "uzbekistan_travel": {
+        "tag": "Portal Nacional de Turismo",
+        "title": "Uzbekistan Travel"
+      },
+      "khorezm_heritage": {
+        "tag": "Patrimonio y turismo",
+        "title": "Khorezm — Live Heritage"
+      }
+    }
   },
   "not_found": {
     "title": "¡Página no encontrada!",

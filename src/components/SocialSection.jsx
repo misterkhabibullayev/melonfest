@@ -5,12 +5,11 @@ import {
   Heart,
   Image as ImageIcon,
   Instagram,
-  Wifi,
-  BatteryFull,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { siteConfig } from '../config/siteConfig';
 import { KhivaTilePattern } from './DecorativePattern';
+import { MacBook3DMockup } from './MacBook3DMockup';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -137,7 +136,7 @@ export const SocialSection = () => {
               </div>
             </motion.div>
 
-            {/* Right: Real MacBook Pro 16" Frame with Uploaded @qovunsayli Instagram Screenshot */}
+            {/* Right: 3D Open MacBook Pro Mockup with @qovunsayli Instagram Screenshot */}
             <motion.div
               variants={fadeUp}
               custom={0.14}
@@ -151,57 +150,13 @@ export const SocialSection = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="@qovunsayli Instagram"
-                className="group relative block w-full max-w-[610px] focus-ring rounded-2xl transition-transform duration-500 ease-out hover:-translate-y-1"
+                className="group relative block w-full max-w-[590px] focus-ring rounded-2xl transition-transform duration-500 ease-out hover:-translate-y-1.5"
               >
-                {/* Exact Aspect Container matching macbook-frame.svg (1118.57 x 682.88) */}
-                <div className="relative w-full aspect-[1118.57/682.88] drop-shadow-[0_24px_38px_rgba(68,46,12,0.22)] dark:drop-shadow-[0_24px_42px_rgba(0,0,0,0.65)]">
-                  {/* Screen Aperture Layer */}
-                  <div
-                    className="absolute overflow-hidden bg-white flex flex-col rounded-t-[4px]"
-                    style={{
-                      left: '9.18%',
-                      top: '2.45%',
-                      width: '81.65%',
-                      height: '86.3%',
-                    }}
-                  >
-                    {/* Slim macOS Menu Bar sitting seamlessly behind the notch */}
-                    <div
-                      className="h-[5.8%] w-full bg-[#F8F9FA] border-b border-black/10 px-2.5 flex items-center justify-between text-[7px] sm:text-[8.5px] font-semibold text-[#1F2937] shrink-0 select-none"
-                      aria-hidden="true"
-                    >
-                      <div className="flex items-center gap-2">
-                        <span className="font-black">Safari</span>
-                        <span className="text-[#6B7280] hidden sm:inline">
-                          instagram.com/qovunsayli
-                        </span>
-                      </div>
-                      <div className="flex items-center gap-1.5 text-[#374151]">
-                        <Wifi className="w-2.5 h-2.5" />
-                        <BatteryFull className="w-3 h-3" />
-                      </div>
-                    </div>
-
-                    {/* Real Uploaded @qovunsayli Instagram Desktop Screenshot */}
-                    <div className="relative flex-1 w-full overflow-hidden bg-white">
-                      <img
-                        src="/media/instagram-screen.jpg"
-                        alt="Qovun Sayli Instagram page"
-                        loading="lazy"
-                        className="w-full h-full object-cover object-[50%_top] transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Transparent MacBook Pro 16" Hardware Frame Overlay */}
-                  <img
-                    src="/media/macbook-frame.svg"
-                    alt=""
-                    aria-hidden="true"
-                    draggable={false}
-                    className="pointer-events-none select-none relative z-10 w-full h-full block"
-                  />
-                </div>
+                <MacBook3DMockup
+                  screenSrc="/media/instagram-screen.jpg"
+                  screenAlt="Qovun Sayli Instagram page"
+                  urlLabel="instagram.com/qovunsayli"
+                />
               </a>
             </motion.div>
           </div>

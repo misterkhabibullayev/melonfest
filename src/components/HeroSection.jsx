@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { VideoPlayerModal } from "./VideoPlayerModal";
+import { KhivaSkylineDrawing } from "./KhivaSkylineDrawing";
 
 const heroContainer = {
   hidden: { opacity: 0 },
@@ -87,11 +88,13 @@ export const HeroSection = () => {
 
   return (
     <>
-      <section className="relative overflow-hidden min-h-screen pt-24 flex items-center">
+      <section className="relative overflow-hidden min-h-[100svh] lg:h-[100svh] lg:min-h-[650px] lg:max-h-[980px] pt-24 pb-28 sm:pb-32 lg:pb-0 flex items-center">
+        {/* Anchored Khiva Ichan Qala architectural line drawing flush on the exact bottom edge of the hero viewport */}
+        <KhivaSkylineDrawing className="absolute inset-x-0 bottom-0 z-[1] h-[150px] sm:h-[200px] lg:h-[265px] xl:h-[305px] text-[#5A5430]/42 dark:text-[#F2C14E]/38" />
 
-        <div className="container max-w-7xl mx-auto px-4 sm:px-6 relative z-10 flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-12">
+        <div className="container max-w-7xl mx-auto px-4 sm:px-6 relative z-10 h-full flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-12">
           <motion.div
-            className="text-left max-w-2xl space-y-6 sm:space-y-8"
+            className="text-left max-w-2xl space-y-5 sm:space-y-6 lg:-mt-28 xl:-mt-32"
             variants={heroContainer}
             initial="hidden"
             animate="visible"
@@ -155,7 +158,7 @@ export const HeroSection = () => {
             </motion.div>
           </motion.div>
 
-          <div className="relative shrink-0 w-[300px] sm:w-[370px] lg:w-[420px] xl:w-[475px] pb-4 lg:pb-0">
+          <div className="relative shrink-0 w-[300px] sm:w-[370px] lg:w-[min(410px,56vh)] xl:w-[min(465px,61vh)] pb-4 lg:pb-0 lg:self-end lg:mb-2">
             {/* Warm layered sunset/honey shadow-glow centered behind the elder (away from the thought cloud) */}
             <div
               className="pointer-events-none absolute left-[22%] right-[6%] top-[24%] bottom-[8%] rounded-full blur-3xl -z-10 opacity-90 dark:opacity-80"

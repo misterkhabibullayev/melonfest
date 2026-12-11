@@ -307,3 +307,44 @@ html.text-size-large {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Seamless 2-row Gallery Marquee */
+@keyframes gallery-marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes gallery-marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.gallery-marquee-track-left {
+  animation: gallery-marquee-left 54s linear infinite;
+  will-change: transform;
+}
+
+.gallery-marquee-track-right {
+  animation: gallery-marquee-right 60s linear infinite;
+  will-change: transform;
+}
+
+.gallery-marquee-row:hover .gallery-marquee-track-left,
+.gallery-marquee-row:hover .gallery-marquee-track-right {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-marquee-track-left,
+  .gallery-marquee-track-right {
+    animation: none;
+  }
+}

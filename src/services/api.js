@@ -139,3 +139,31 @@ export const fetchNews = async ({
 
   return res.json();
 };
+
+/**
+ * Fetches paginated gallery images from the Qovun Sayli backend.
+ */
+export const fetchGallery = async ({
+  lang = 'en',
+  page = 1,
+  limit = 10,
+  signal,
+} = {}) => {
+  const apiLang = toApiLang(lang);
+  const params = new URLSearchParams({
+    page: String(page),
+    limit: String(limit),
+  });
+
+  const res = await fetch(`${API_BASE_URL}/${apiLang}/gallery?${params.toString()}`, {
+    method: 'GET',
+    headers: { Accept: 'application/json' },
+    signal,
+  });
+
+  if (!res.ok) {
+    throw new Error(`Gallery request failed (${res.status})`);
+  }
+
+  return res.json();
+};
