@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import {
@@ -7,11 +7,45 @@ import {
   Landmark,
   Globe2,
   Music,
+  MousePointerClick,
 } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { GirihPattern, TitleOrnament } from './DecorativePattern';
 
 const highlightIcons = [Landmark, Globe2, Music];
+
+const aboutPhotos = [
+  {
+    id: 0,
+    src: '/media/about1.jpg',
+    badgeKey: 'about.photo_main_badge',
+    badgeFallback: 'Ichan Qala • Khiva',
+    captionKey: 'about.photo_main_caption',
+    captionFallback: 'Open-air gala stage at sunset',
+  },
+  {
+    id: 1,
+    src: '/media/about3.jpg',
+    badgeKey: 'about.photo_melons_badge',
+    badgeFallback: 'Khorezm Harvest',
+    captionKey: 'about.photo_melons_caption',
+    captionFallback: 'Rare sweet melon varieties',
+  },
+  {
+    id: 2,
+    src: '/media/about2.jpg',
+    badgeKey: 'about.photo_pavilions_badge',
+    badgeFallback: 'Arda Khiva • Fair',
+    captionKey: 'about.photo_pavilions_caption',
+    captionFallback: 'Festival pavilions & craft fair',
+  },
+];
+
+const stackSlots = [
+  { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1, zIndex: 30 },
+  { x: -12, y: 11, rotate: -1.8, scale: 0.965, opacity: 0.92, zIndex: 20 },
+  { x: -23, y: 21, rotate: -3.5, scale: 0.93, opacity: 0.78, zIndex: 10 },
+];
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -24,6 +58,50 @@ const fadeUp = {
 
 export const AboutSection = () => {
   const { t } = useTranslation();
+  const shouldReduceMotion = useReducedMotion();
+
+  const [order, setOrder] = useState([0, 1, 2]);
+  const [leavingId, setLeavingId] = useState(null);
+  const isShufflingRef = useRef(false);
+  const timersRef = useRef([]);
+
+  useEffect(() => {
+    return () => {
+      timersRef.current.forEach((id) => clearTimeout(id));
+    };
+  }, []);
+
+  const handleNextPhoto = () => {
+    if (shouldReduceMotion) {
+      setOrder(([first, ...rest]) => [...rest, first]);
+      return;
+    }
+    if (isShufflingRef.current) return;
+
+    isShufflingRef.current = true;
+    const frontId = order[0];
+    setLeavingId(frontId);
+
+    const t1 = setTimeout(() => {
+      setOrder(([first, ...rest]) => [...rest, first]);
+      setLeavingId(null);
+    }, 220);
+
+    const t2 = setTimeout(() => {
+      isShufflingRef.current = false;
+    }, 430);
+
+    timersRef.current.push(t1, t2);
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      handleNextPhoto();
+    }
+  };
+
+  const activePhotoId = leavingId !== null ? order[1] : order[0];
 
   const rawHighlights = t('about.highlights', { returnObjects: true });
   const highlights =
@@ -95,51 +173,150 @@ export const AboutSection = () => {
           </p>
         </motion.div>
 
-        {/* Clean Airy Editorial Split: Framed Visual Left + Open Story Right */}
+        {/* Clean Airy Editorial Split: Interactive Photo Stack Left + Open Story Right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          {/* Left: Offset-Framed Panoramic Visual with Floating Badges */}
+          {/* Left: Interactive Stacked Photo Deck */}
           <motion.div
             variants={fadeUp}
             custom={0.06}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.25 }}
-            className="lg:col-span-6 relative px-2 sm:px-3"
+            className="lg:col-span-6"
           >
-            {/* Subtle Khiva golden architectural offset outline */}
-            <div
-              className="pointer-events-none absolute -bottom-3 left-0 right-5 top-5 sm:-bottom-4 sm:-left-1 sm:right-7 sm:top-6 rounded-[28px] border border-accent/40 dark:border-accent/30 bg-accent/[0.04]"
-              aria-hidden="true"
-            />
-
-            {/* Main Panoramic Photo */}
-            <div className="relative aspect-[16/11] rounded-3xl overflow-hidden border border-border/80 bg-card shadow-xl shadow-black/10 dark:shadow-black/40 group">
-              <img
-                src="/media/about1.jpg"
-                alt={t('about.photo_main_caption', 'Open-air gala stage at sunset')}
-                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                loading="eager"
-              />
+            <div className="pl-6 sm:pl-7 pb-6 sm:pb-7 pr-1 sm:pr-2">
               <div
-                className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent pointer-events-none"
-                aria-hidden="true"
-              />
+                role="button"
+                tabIndex={0}
+                onClick={handleNextPhoto}
+                onKeyDown={handleKeyDown}
+                aria-label={t(
+                  'about.click_photos_hint',
+                  'Click on the photo to see more'
+                )}
+                className="relative aspect-[16/11] w-full cursor-pointer select-none focus-ring rounded-3xl group"
+              >
+                {aboutPhotos.map((photo) => {
+                  const rawSlot = order.indexOf(photo.id);
+                  const isLeaving = leavingId === photo.id;
+                  const visualSlot =
+                    leavingId !== null && !isLeaving
+                      ? Math.max(0, rawSlot - 1)
+                      : rawSlot;
 
-              {/* Bottom-left Location Pill */}
-              <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5">
-                <div className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-black/45 backdrop-blur-md border border-white/15 text-white">
-                  <span className="w-7 h-7 rounded-xl bg-accent/25 border border-accent/40 flex items-center justify-center shrink-0">
-                    <MapPin className="w-4 h-4 text-accent" aria-hidden="true" />
-                  </span>
-                  <div className="leading-tight pr-1">
-                    <div className="text-xs sm:text-sm font-bold tracking-wide">
-                      {t('about.photo_main_badge', 'Ichan Qala • Khiva')}
-                    </div>
-                    <div className="text-[11px] text-white/80">
-                      {t('about.photo_main_caption', 'Open-air gala stage at sunset')}
-                    </div>
-                  </div>
-                </div>
+                  const targetPose = isLeaving
+                    ? {
+                        x: 42,
+                        y: -14,
+                        rotate: 4.5,
+                        scale: 0.97,
+                        opacity: 0.96,
+                        zIndex: 35,
+                      }
+                    : stackSlots[visualSlot] || stackSlots[2];
+
+                  const isFront = visualSlot === 0 && !isLeaving;
+
+                  return (
+                    <motion.div
+                      key={photo.id}
+                      animate={{
+                        x: targetPose.x,
+                        y: targetPose.y,
+                        rotate: targetPose.rotate,
+                        scale: targetPose.scale,
+                        opacity: targetPose.opacity,
+                      }}
+                      transition={
+                        shouldReduceMotion
+                          ? { duration: 0.15 }
+                          : isLeaving
+                            ? { duration: 0.22, ease: [0.32, 0.72, 0, 1] }
+                            : {
+                                type: 'spring',
+                                stiffness: 260,
+                                damping: 24,
+                                mass: 0.85,
+                              }
+                      }
+                      style={{ zIndex: targetPose.zIndex }}
+                      className="absolute inset-0 rounded-3xl overflow-hidden border border-border/90 bg-card shadow-xl shadow-black/15 dark:shadow-black/50 will-change-transform"
+                    >
+                      <img
+                        src={photo.src}
+                        alt={t(photo.captionKey, photo.captionFallback)}
+                        draggable={false}
+                        className={`w-full h-full object-cover transition-transform duration-500 ease-out ${
+                          isFront ? 'group-hover:scale-[1.02]' : ''
+                        }`}
+                        loading="eager"
+                      />
+                      <div
+                        className={`absolute inset-0 transition-opacity duration-300 pointer-events-none ${
+                          isFront
+                            ? 'bg-gradient-to-t from-black/70 via-black/15 to-transparent opacity-100'
+                            : 'bg-black/25 opacity-100'
+                        }`}
+                        aria-hidden="true"
+                      />
+
+                      {/* Bottom-left Location / Caption Pill (visible on front card) */}
+                      <div
+                        className={`absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 flex items-end justify-between gap-3 transition-opacity duration-300 ${
+                          isFront ? 'opacity-100' : 'opacity-0'
+                        }`}
+                      >
+                        <div className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-black/45 backdrop-blur-md border border-white/15 text-white">
+                          <span className="w-7 h-7 rounded-xl bg-accent/25 border border-accent/40 flex items-center justify-center shrink-0">
+                            <MapPin className="w-4 h-4 text-accent" aria-hidden="true" />
+                          </span>
+                          <div className="leading-tight pr-1">
+                            <div className="text-xs sm:text-sm font-bold tracking-wide">
+                              {t(photo.badgeKey, photo.badgeFallback)}
+                            </div>
+                            <div className="text-[11px] text-white/80">
+                              {t(photo.captionKey, photo.captionFallback)}
+                            </div>
+                          </div>
+                        </div>
+
+                        <span className="px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-[11px] font-bold text-white/90 tabular-nums shrink-0">
+                          {photo.id + 1} / {aboutPhotos.length}
+                        </span>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Subtle Click Hint + Dot Indicators Below Stack */}
+            <div className="mt-1 pl-6 sm:pl-7 pr-2 flex items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={handleNextPhoto}
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-muted hover:text-content transition-colors cursor-pointer focus-ring rounded-lg py-0.5"
+              >
+                <MousePointerClick
+                  className="w-3.5 h-3.5 text-[#B87D14] dark:text-accent shrink-0"
+                  aria-hidden="true"
+                />
+                <span>
+                  {t('about.click_photos_hint', 'Click on the photo to see more')}
+                </span>
+              </button>
+
+              <div className="flex items-center gap-1.5" aria-hidden="true">
+                {aboutPhotos.map((photo) => (
+                  <span
+                    key={photo.id}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      activePhotoId === photo.id
+                        ? 'w-5 bg-accent'
+                        : 'w-1.5 bg-border'
+                    }`}
+                  />
+                ))}
               </div>
             </div>
           </motion.div>
