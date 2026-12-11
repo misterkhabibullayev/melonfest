@@ -57,7 +57,8 @@ export const MelonsSection = () => {
     const el = trackRef.current;
     if (!el) return;
     const firstCard = el.querySelector('[data-melon-card]');
-    const step = firstCard ? firstCard.offsetWidth + 20 : el.clientWidth * 0.8;
+    const gap = window.innerWidth < 640 ? 16 : 20;
+    const step = firstCard ? firstCard.offsetWidth + gap : el.clientWidth * 0.8;
     el.scrollBy({ left: direction * step, behavior: 'smooth' });
   };
 
@@ -192,7 +193,7 @@ export const MelonsSection = () => {
             type="button"
             onClick={() => handleSlide(-1)}
             disabled={!canPrev}
-            className="absolute left-1.5 sm:left-3 xl:-left-5 top-[175px] sm:top-[187px] -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-border/90 bg-card/90 backdrop-blur-md text-content hover:bg-accent hover:text-accent-foreground hover:border-accent disabled:opacity-0 disabled:pointer-events-none flex items-center justify-center transition-all duration-200 cursor-pointer focus-ring shadow-lg shadow-black/15"
+            className="absolute left-[calc(10%-20px)] sm:left-3 xl:-left-5 top-[175px] sm:top-[187px] -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-border/90 bg-card/90 backdrop-blur-md text-content hover:bg-accent hover:text-accent-foreground hover:border-accent disabled:opacity-0 disabled:pointer-events-none flex items-center justify-center transition-all duration-200 cursor-pointer focus-ring shadow-lg shadow-black/15"
             title={t('ui.prev', 'Previous')}
             aria-label={t('ui.prev', 'Previous')}
           >
@@ -204,7 +205,7 @@ export const MelonsSection = () => {
             type="button"
             onClick={() => handleSlide(1)}
             disabled={!canNext}
-            className="absolute right-1.5 sm:right-3 xl:-right-5 top-[175px] sm:top-[187px] -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-border/90 bg-card/90 backdrop-blur-md text-content hover:bg-accent hover:text-accent-foreground hover:border-accent disabled:opacity-0 disabled:pointer-events-none flex items-center justify-center transition-all duration-200 cursor-pointer focus-ring shadow-lg shadow-black/15"
+            className="absolute right-[calc(10%-20px)] sm:right-3 xl:-right-5 top-[175px] sm:top-[187px] -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-border/90 bg-card/90 backdrop-blur-md text-content hover:bg-accent hover:text-accent-foreground hover:border-accent disabled:opacity-0 disabled:pointer-events-none flex items-center justify-center transition-all duration-200 cursor-pointer focus-ring shadow-lg shadow-black/15"
             title={t('ui.next', 'Next')}
             aria-label={t('ui.next', 'Next')}
           >
@@ -220,7 +221,7 @@ export const MelonsSection = () => {
             onPointerUp={endMouseDrag}
             onPointerLeave={endMouseDrag}
             onPointerCancel={endMouseDrag}
-            className="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-2 -mx-4 px-4 sm:mx-0 sm:px-0"
+            className="flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-2 px-[10%] sm:px-0 rounded-3xl"
           >
             {melonsData.map((melon) => {
               const isExpanded = expandedId === melon.id;
@@ -242,7 +243,7 @@ export const MelonsSection = () => {
                   aria-expanded={isExpanded}
                   onClick={() => handleCardClick(melon.id)}
                   onKeyDown={(e) => handleCardKeyDown(e, melon.id)}
-                  className="group relative shrink-0 snap-start w-[82%] sm:w-[46%] lg:w-[31.8%] xl:w-[23.75%] h-[350px] sm:h-[375px] rounded-3xl overflow-hidden border border-border/80 bg-card shadow-md hover:shadow-xl hover:border-accent/50 transition-all duration-300 select-none cursor-pointer lg:cursor-default focus-ring"
+                  className="group relative shrink-0 snap-center sm:snap-start w-[80%] sm:w-[46%] lg:w-[31.8%] xl:w-[23.75%] h-[350px] sm:h-[375px] rounded-3xl overflow-hidden border border-border/80 bg-card shadow-md hover:shadow-xl hover:border-accent/50 transition-all duration-300 select-none cursor-pointer lg:cursor-default focus-ring"
                 >
                   {/* Full-bleed Melon Background Photo */}
                   <picture>
