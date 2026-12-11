@@ -212,14 +212,15 @@ export const Header = () => {
               ) : (
                 <Link
                   to="/login"
-                  className="button-primary group gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm border border-transparent focus-ring shrink-0"
+                  className="button-primary group gap-0 sm:gap-2 p-2 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm border border-transparent focus-ring shrink-0"
                   title={t("ui.login", "Kirish")}
+                  aria-label={t("ui.login", "Kirish")}
                 >
                   <CircleUser
-                    className="w-4 h-4 shrink-0 stroke-[2.3]"
+                    className="w-[18px] h-[18px] sm:w-4 sm:h-4 shrink-0 stroke-[2.2]"
                     aria-hidden="true"
                   />
-                  <span>{t("ui.login", "Kirish")}</span>
+                  <span className="hidden sm:inline">{t("ui.login", "Kirish")}</span>
                 </Link>
               )}
             </div>
