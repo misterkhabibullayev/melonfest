@@ -332,7 +332,7 @@
       "desc1": "El \"Festival del Melón\" es uno de los eventos agrícolas más importantes celebrados anualmente en Uzbekistán. Durante el festival se exhiben y premian las mejores variedades de melón cultivadas en todo el país.",
       "festival_info_title": "Información del festival:",
       "location": "Lugar: Ciudad de Jiva, complejo Arda Jiva",
-      "date": "Fecha: Julio – Agosto",
+      "date": "Fechas: Julio – Agosto (fechas exactas anunciadas al acercarse el festival)",
       "participants": "Participantes: Más de 200 granjas de todas las regiones de Uzbekistán",
       "prize": "Fondo de premios: Valor total superior a 300 millones de sums",
       "desc2": "El festival ofrece degustaciones de melón, talleres, feria de gastronomía nacional y programas culturales. Los visitantes podrán descubrir las ricas tradiciones meloneras de Uzbekistán.",
@@ -661,5 +661,318 @@
       "title": "Festival del Melón 2023 — Ceremonia de apertura",
       "tag": "Apertura"
     }
+  },
+  "about_page": {
+    "eyebrow": "Antigua Jiva • Festival Internacional Cultural y Gastronómico",
+    "title": "Sobre el Festival del Melón de Jiva",
+    "subtitle": "Una celebración internacional única que reúne el arte centenario del cultivo del melón en Jorezm, la cultura nacional, la artesanía y la cálida hospitalidad uzbeka.",
+    "story": {
+      "badge": "Historia y Patrimonio",
+      "title": "Un dulce legado conservado durante siglos",
+      "photo_caption": "Ambiente festivo al aire libre en el corazón de Itchan Kala",
+      "timeline_title": "Hitos clave del patrimonio melonero de Jorezm",
+      "timeline": [
+        {
+          "era": "Hace más de 3000 años",
+          "title": "Orígenes del cultivo en Jorezm",
+          "desc": "Las fértiles tierras del oasis del Amu Daria y el intenso sol forjaron el sabor meloso inconfundible y la gran durabilidad de los melones de Jorezm."
+        },
+        {
+          "era": "Era de la Ruta de la Seda",
+          "title": "Un manjar admirado en el mundo",
+          "desc": "Las crónicas históricas relatan que los melones de Jiva se transportaban en cofres con hielo por la Ruta de la Seda como obsequios dignos de reyes."
+        },
+        {
+          "era": "Tradición viva",
+          "title": "Renacimiento de Qovun Sayli",
+          "desc": "El encuentro veraniego donde los agricultores compartían sus mejores cosechas evolucionó hasta convertirse en un festival emblemático."
+        },
+        {
+          "era": "Hoy",
+          "title": "Escenario cultural internacional",
+          "desc": "Hoy el festival reúne a productores, artesanos, artistas, delegaciones extranjeras y miles de viajeros de todo el mundo."
+        }
+      ]
+    },
+    "stats_section": {
+      "title": "El festival en cifras",
+      "subtitle": "Una celebración en constante crecimiento con variedades raras de melón, maestros agricultores y miles de visitantes."
+    },
+    "zones": {
+      "badge": "Zonas de experiencia",
+      "title": "¿Qué te espera en el festival?",
+      "subtitle": "Cultura, gastronomía, música en vivo y tradiciones pensadas para visitantes de todas las edades.",
+      "nomination_link": "Ver nominaciones",
+      "items": [
+        {
+          "id": "tasting",
+          "title": "Exposición y degustación de melones",
+          "desc": "Prueba más de 24 variedades únicas de Jorezm —Gurvak, Obi Novvot, Kokcha y Shakarpalak— directamente en los pabellones de los agricultores."
+        },
+        {
+          "id": "awards",
+          "title": "Concurso de agricultores y grandes premios",
+          "desc": "Un jurado especializado evalúa las cosechas más dulces y excepcionales para otorgar premios mayores y reconocimientos."
+        },
+        {
+          "id": "concerts",
+          "title": "Folclore de Jorezm y conciertos de gala",
+          "desc": "Danza tradicional Lazgi, conjuntos folclóricos y conciertos nocturnos bajo el cielo estrellado de Jiva."
+        },
+        {
+          "id": "crafts",
+          "title": "Feria de artesanía y gastronomía",
+          "desc": "Cerámica de Jiva, talla en madera y bordados junto a platos típicos como Shivit Oshi, Tukhum Barak y pan de tandoor."
+        },
+        {
+          "id": "tourism",
+          "title": "Invitados internacionales y rutas culturales",
+          "desc": "Recorridos especiales por la histórica Itchan Kala y el complejo Arda Khiva para delegaciones, prensa y turistas."
+        },
+        {
+          "id": "family",
+          "title": "Ocio familiar y talleres interactivos",
+          "desc": "Juegos populares, clases magistrales de tallado de melones, zonas fotográficas y actividades para toda la familia."
+        }
+      ]
+    },
+    "program": {
+      "badge": "Programa del festival",
+      "title": "Agenda de 3 días de celebración",
+      "subtitle": "Cada jornada combina exposiciones agrícolas, degustaciones, cultura viva y grandes espectáculos nocturnos.",
+      "date_notice": "El festival se celebra cada año en julio – agosto. Las fechas y horarios exactos se anunciarán cuando se acerque el evento.",
+      "days": [
+        {
+          "tab": "Día 1",
+          "title": "Inauguración oficial y apertura de pabellones",
+          "summary": "Ceremonia inaugural, presentación de pabellones regionales, primeras degustaciones y concierto de apertura.",
+          "slots": [
+            {
+              "time": "Mañana",
+              "title": "Apertura de pabellones y feria del melón",
+              "desc": "Agricultores de Jorezm y regiones invitadas presentan sus mejores cosechas en pabellones decorados."
+            },
+            {
+              "time": "Tarde",
+              "title": "Música folclórica y talleres artesanales",
+              "desc": "Espectáculos tradicionales, demostraciones de cerámica y clases abiertas de tallado de melón."
+            },
+            {
+              "time": "Noche",
+              "title": "Ceremonia oficial y concierto inaugural",
+              "desc": "Gran espectáculo de apertura en el escenario al aire libre de Arda Khiva e Itchan Kala."
+            }
+          ]
+        },
+        {
+          "tab": "Día 2",
+          "title": "Degustaciones, concursos y fiesta gastronómica",
+          "summary": "Evaluación del jurado, muestra de variedades raras, cocina de Jorezm y juegos populares.",
+          "slots": [
+            {
+              "time": "Mañana",
+              "title": "Evaluación de nominaciones y cata",
+              "desc": "Especialistas y visitantes valoran el dulzor, aroma y autenticidad de los melones participantes."
+            },
+            {
+              "time": "Tarde",
+              "title": "Gastronomía de Jorezm y juegos tradicionales",
+              "desc": "Feria culinaria, lucha tradicional kurash, equilibristas y concursos familiares."
+            },
+            {
+              "time": "Noche",
+              "title": "Noche cultural y concierto en vivo",
+              "desc": "Actuaciones de artistas destacados, grupos de danza y espectáculo de luces."
+            }
+          ]
+        },
+        {
+          "tab": "Día 3",
+          "title": "Entrega de premios y gala de clausura",
+          "summary": "Anuncio de los ganadores, entrega del gran premio y gran concierto de cierre.",
+          "slots": [
+            {
+              "time": "Mañana",
+              "title": "Mercado final y recuerdos artesanales",
+              "desc": "Última oportunidad para adquirir melones frescos, melón seco y piezas artesanales de Jiva."
+            },
+            {
+              "time": "Tarde",
+              "title": "Resultados finales y encuentros de socios",
+              "desc": "Cierre de las evaluaciones del jurado y reuniones culturales y turísticas."
+            },
+            {
+              "time": "Noche",
+              "title": "Ceremonia de premiación y gran gala final",
+              "desc": "Entrega de los premios principales y diplomas seguida de concierto de clausura y fuegos artificiales."
+            }
+          ]
+        }
+      ]
+    },
+    "venue_partners": {
+      "badge": "Información clave y socios",
+      "title": "Sede, gran premio y socios oficiales",
+      "subtitle": "Datos esenciales para planificar tu visita y las instituciones que respaldan el festival.",
+      "prize_label": "Gran Premio",
+      "prize_value": "Chevrolet Tracker",
+      "prize_desc": "Otorgado a los ganadores de las categorías principales, incluido «El melón más dulce», junto con diplomas y valiosos obsequios.",
+      "location_label": "Sede del festival",
+      "location_value": "Jiva — Itchan Kala y Arda Khiva",
+      "location_detail": "Región de Jorezm, Uzbekistán. En el moderno complejo turístico Arda Khiva y las plazas históricas de Itchan Kala.",
+      "date_label": "Temporada",
+      "date_value": "Julio – Agosto",
+      "date_note": "Las fechas exactas se anunciarán en el sitio web oficial y redes sociales al acercarse el festival.",
+      "maps_btn": "Ver en el mapa",
+      "tour_btn": "Tour Khiva 360°",
+      "partners_title": "Organizadores y socios oficiales"
+    },
+    "faq": {
+      "badge": "Preguntas frecuentes",
+      "title": "Preguntas frecuentes",
+      "subtitle": "Respuestas rápidas sobre la visita, la participación y la organización de tu viaje.",
+      "items": [
+        {
+          "q": "¿Cuándo se celebra el Festival del Melón de Jiva?",
+          "a": "Se celebra cada año durante el pico de la cosecha en julio – agosto. Las fechas exactas se anuncian en nuestro sitio web oficial e Instagram al acercarse el evento."
+        },
+        {
+          "q": "¿La entrada al festival es gratuita o de pago?",
+          "a": "La entrada al festival Qovun Sayli es completamente gratuita para todos los visitantes. No se necesitan entradas para las exposiciones de melones, degustaciones, feria artesanal y conciertos."
+        },
+        {
+          "q": "¿Cómo llegar a Jiva y al recinto del festival?",
+          "a": "Se puede llegar fácilmente a través del Aeropuerto Internacional de Urgench (a unos 35 minutos en coche) o por tren hasta la estación de Jiva."
+        },
+        {
+          "q": "¿Qué variedades de melón se pueden degustar?",
+          "a": "Más de 24 variedades emblemáticas de Jorezm, entre ellas Gurvak, Obi Novvot, Kokcha, Shakarpalak, Gulobi, Amiri, Qizilbosh y Xandalak."
+        },
+        {
+          "q": "¿Cómo participar como agricultor o artesano?",
+          "a": "Los productores y artesanos interesados en montar un pabellón pueden enviar su solicitud desde la página de Contacto o comunicarse con el comité organizador."
+        },
+        {
+          "q": "¿Existen opciones de patrocinio o colaboración?",
+          "a": "Sí, ofrecemos paquetes Platinum, Gold y Silver para marcas locales e internacionales. Contáctanos para conocer las condiciones."
+        }
+      ]
+    },
+    "cta": {
+      "eyebrow": "Julio – Agosto • Jiva te espera",
+      "title": "Forma parte de la celebración más dulce de la antigua Jiva",
+      "subtitle": "Explora la galería fotográfica, descubre las nominaciones o ponte en contacto con el equipo organizador.",
+      "gallery_btn": "Ver galería",
+      "nominations_btn": "Nominaciones",
+      "contact_btn": "Contáctanos"
+    }
+  },
+  "gallery_page": {
+    "title": "Galería de Fotos",
+    "subtitle": "Instantes inolvidables del Festival del Melón de Jiva: exposiciones de melones, pabellones festivos, folclore y tradición viva.",
+    "total_photos": "{{count}} fotos en total",
+    "showing_count": "Mostrando {{shown}} de {{total}} fotos",
+    "page_indicator": "Página {{page}} de {{totalPages}}",
+    "load_more": "Cargar más",
+    "loading_more": "Cargando...",
+    "all_loaded": "Todas las fotos cargadas",
+    "empty": "Aún no hay fotos disponibles en la galería.",
+    "open_full": "Abrir en tamaño completo",
+    "download": "Descargar",
+    "photo_alt": "Foto del Festival del Melón de Jiva #{{id}}"
+  },
+  "news_page": {
+    "title": "Noticias",
+    "subtitle": "Comunicados oficiales, eventos culturales, resultados de concursos y crónicas del Festival del Melón de Jiva.",
+    "all_years": "Todos los años",
+    "search_placeholder": "Buscar noticias...",
+    "clear_search": "Limpiar búsqueda",
+    "featured_badge": "Destacada",
+    "read_time": "{{min}} min de lectura",
+    "views_label": "Vistas",
+    "empty_title": "No se encontraron noticias",
+    "empty_desc": "No hay artículos que coincidan con el filtro o búsqueda seleccionados.",
+    "reset_filters": "Restablecer filtros",
+    "back_to_news": "Volver a todas las noticias",
+    "share": "Compartir",
+    "copy_link": "Copiar enlace",
+    "link_copied": "Enlace copiado",
+    "photo_gallery_label": "Fotos de la noticia",
+    "related_title": "Más noticias recientes",
+    "not_found_title": "Noticia no encontrada",
+    "not_found_desc": "La noticia que buscas no existe o fue eliminada.",
+    "share_title": "Compartir noticia",
+    "share_subtitle": "Envía por redes sociales o copia el enlace directo",
+    "copy_url_label": "Enlace de la página",
+    "native_share": "Compartir con otras aplicaciones",
+    "messages": "Mensajes",
+    "ig_copied_hint": "Enlace copiado — pégalo en Instagram",
+    "edition_label": "Qovun Sayli • Edición Oficial"
+  },
+  "contents_page": {
+    "subtitle": "Guía completa del Festival del Melón de Jiva: secciones principales, programa, detalles de participación e información oficial.",
+    "sections_title": "Secciones principales",
+    "details_btn": "Ver detalles",
+    "details_heading": "Detalles clave",
+    "official_contacts_title": "Contacto del comité organizador",
+    "official_contacts_desc": "Comunícate a través de los números oficiales para consultas sobre el programa o participación.",
+    "contact_page_btn": "Página de contacto",
+    "date_tba_note": "Las fechas exactas se anunciarán al acercarse el festival"
+  },
+  "nominations_page": {
+    "grand_prize_badge": "Gran Premio Principal",
+    "podium_title": "Premios Automovilísticos de 1.º, 2.º y 3.º Lugar",
+    "podium_subtitle": "Vehículos especiales otorgados a los agricultores y participantes mejor evaluados por el jurado.",
+    "tiers_title": "Nominaciones de Oro, Plata y Bronce",
+    "tiers_subtitle": "Certificados y nominaciones oficiales en reconocimiento a la innovación y la maestría tradicional.",
+    "info_section_title": "Concepto Oficial y Fondo de Premios",
+    "participate_cta_title": "¿Deseas participar en las nominaciones?",
+    "participate_cta_desc": "Comunícate con el comité organizador para inscribirte y conocer todos los requisitos.",
+    "participate_btn": "Contactar y participar",
+    "prize_label": "Premio"
+  },
+  "contact_page": {
+    "form_title": "Enviar un mensaje",
+    "form_subtitle": "¿Tienes preguntas, propuestas de colaboración o deseas participar? Escríbenos.",
+    "topics_label": "Tema rápido (opcional)",
+    "topics": [
+      {
+        "label": "Participación",
+        "starter": "¡Hola! Me gustaría recibir información sobre cómo participar en el festival. "
+      },
+      {
+        "label": "Colaboración",
+        "starter": "¡Hola! Tengo una propuesta de patrocinio o colaboración para el festival. "
+      },
+      {
+        "label": "Programa del festival",
+        "starter": "¡Hola! Tengo una consulta sobre el programa y los horarios del festival. "
+      },
+      {
+        "label": "Consulta general",
+        "starter": "¡Hola! "
+      }
+    ],
+    "full_name_placeholder": "Ej.: Aziz Rahimov",
+    "phone_placeholder": "+998 90 123 45 67",
+    "message_placeholder": "Escribe tu mensaje aquí...",
+    "sending": "Enviando...",
+    "success_title": "¡Mensaje enviado con éxito!",
+    "success_desc": "¡Gracias! Nuestro equipo se pondrá en contacto contigo pronto al número indicado.",
+    "send_another": "Enviar otro mensaje",
+    "error_name": "Por favor, introduce tu nombre completo.",
+    "error_phone": "Por favor, introduce un número de teléfono válido.",
+    "error_message": "Por favor, escribe un mensaje de al menos 5 caracteres.",
+    "error_network": "No se pudo enviar tu mensaje. Inténtalo de nuevo.",
+    "info_title": "Información de contacto oficial",
+    "phones_label": "Teléfonos",
+    "map_title": "Ubicación del festival en el mapa",
+    "map_subtitle": "Jiva — Complejo Turístico Arda Khiva e Itchan Kala",
+    "more_phones": "Más números",
+    "phone_label": "Teléfono",
+    "hours_label": "Horario",
+    "country_search": "Buscar país o código...",
+    "country_picker_title": "Seleccionar código de país",
+    "country_not_found": "País no encontrado"
   }
 }

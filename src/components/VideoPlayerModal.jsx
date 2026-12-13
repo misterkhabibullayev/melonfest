@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   Play,
   Pause,
@@ -11,6 +11,7 @@ import {
   ChevronDown,
   X,
   Film,
+  Loader2,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -21,12 +22,11 @@ const VIDEO_LANGUAGES = [
   { code: 'ru', label: 'Русский', src: '/media/videos/ru.mp4' },
   { code: 'tr', label: 'Türkçe', src: '/media/videos/tr.mp4' },
   { code: 'ar', label: 'العربية', src: '/media/videos/ar.mp4' },
-  { code: 'zh', label: '中文', src: '/media/videos/zh.mp4' },
+  { code: 'zh', label: '中文', src: '/media/videos/cn.mp4' },
   { code: 'de', label: 'Deutsch', src: '/media/videos/de.mp4' },
   { code: 'es', label: 'Español', src: '/media/videos/es.mp4' },
   { code: 'fr', label: 'Français', src: '/media/videos/fr.mp4' },
-  { code: 'ja', label: '日本語', src: '/media/videos/ja.mp4' },
-  { code: 'ko', label: '한국어', src: '/media/videos/ko.mp4' },
+  { code: 'ja', label: '日本語', src: '/media/videos/jp.mp4' },
 ];
 
 const PLAYBACK_SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2];
@@ -43,17 +43,30 @@ const formatTime = (seconds) => {
   return `${mins}:${String(secs).padStart(2, '0')}`;
 };
 
+const blurOnMouseClick = (e) => {
+  if (e.detail > 0) {
+    e.currentTarget.blur();
+  }
+};
+
 export const VideoPlayerModal = ({ isOpen, onClose }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const videoRef = useRef(null);
   const playerWrapperRef = useRef(null);
   const langMenuRef = useRef(null);
   const speedMenuRef = useRef(null);
-  const pendingRestoreRef = useRef(null);
+  const hideTimerRef = useRef(null);
+  const isHoveringControlsRef = useRef(false);
 
-  const [selectedLangCode, setSelectedLangCode] = useState('en');
+  const resolveInitialLang = () => {
+    const siteLang = (i18n.language || 'en').slice(0, 2).toLowerCase();
+    return VIDEO_LANGUAGES.some((l) => l.code === siteLang) ? siteLang : 'en';
+  };
+
+  const [selectedLangCode, setSelectedLangCode] = useState(resolveInitialLang);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isBuffering, setIsBuffering] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [volume, setVolume] = useState(1);
@@ -63,9 +76,45 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
   const [isSpeedOpen, setIsSpeedOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [videoError, setVideoError] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isControlsIdle, setIsControlsIdle] = useState(false);
+  const [isFocusWithin, setIsFocusWithin] = useState(false);
 
   const activeLang =
     VIDEO_LANGUAGES.find((l) => l.code === selectedLangCode) || VIDEO_LANGUAGES[1];
+
+  const clearHideTimer = useCallback(() => {
+    if (hideTimerRef.current) {
+      clearTimeout(hideTimerRef.current);
+      hideTimerRef.current = null;
+    }
+  }, []);
+
+  const scheduleIdleHide = useCallback(
+    (delay = 2500) => {
+      clearHideTimer();
+      hideTimerRef.current = setTimeout(() => {
+        if (!isHoveringControlsRef.current) {
+          setIsControlsIdle(true);
+        }
+      }, delay);
+    },
+    [clearHideTimer]
+  );
+
+  useEffect(() => {
+    return () => clearHideTimer();
+  }, [clearHideTimer]);
+
+  // Manage idle auto-hide while playing
+  useEffect(() => {
+    if (!isPlaying || isLangOpen || isSpeedOpen) {
+      clearHideTimer();
+      setIsControlsIdle(false);
+    } else if (isHovered && !isHoveringControlsRef.current) {
+      scheduleIdleHide(2500);
+    }
+  }, [isPlaying, isHovered, isLangOpen, isSpeedOpen, clearHideTimer, scheduleIdleHide]);
 
   // Lock background scroll while modal is open
   useEffect(() => {
@@ -81,34 +130,29 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
     };
   }, [isOpen]);
 
-  // Reset transient state when closing modal
+  // Sync default video language to site language when opening & reset transient state when closing
   useEffect(() => {
-    if (!isOpen) {
+    if (isOpen) {
+      const siteLang = (i18n.language || 'en').slice(0, 2).toLowerCase();
+      if (VIDEO_LANGUAGES.some((l) => l.code === siteLang)) {
+        setSelectedLangCode(siteLang);
+      }
+      setVideoError(false);
+    } else {
+      clearHideTimer();
       if (videoRef.current) {
         videoRef.current.pause();
       }
       setIsPlaying(false);
+      setIsBuffering(false);
       setIsLangOpen(false);
       setIsSpeedOpen(false);
+      setIsHovered(false);
+      setIsControlsIdle(false);
+      setIsFocusWithin(false);
+      isHoveringControlsRef.current = false;
     }
-  }, [isOpen]);
-
-  // Escape key closes dropdowns first, otherwise closes modal
-  useEffect(() => {
-    if (!isOpen) return;
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        if (isLangOpen || isSpeedOpen) {
-          setIsLangOpen(false);
-          setIsSpeedOpen(false);
-        } else {
-          onClose();
-        }
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, isLangOpen, isSpeedOpen, onClose]);
+  }, [isOpen, i18n.language, clearHideTimer]);
 
   // Close language / speed popovers on outside click
   useEffect(() => {
@@ -142,7 +186,7 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
     video.playbackRate = playbackSpeed;
   }, [volume, isMuted, playbackSpeed, selectedLangCode]);
 
-  const togglePlay = () => {
+  const togglePlay = useCallback(() => {
     const video = videoRef.current;
     if (!video || videoError) return;
     if (video.paused) {
@@ -150,7 +194,66 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
     } else {
       video.pause();
     }
-  };
+  }, [videoError]);
+
+  const toggleMute = useCallback(() => {
+    if (isMuted || volume === 0) {
+      setIsMuted(false);
+      if (volume === 0) setVolume(0.7);
+    } else {
+      setIsMuted(true);
+    }
+  }, [isMuted, volume]);
+
+  const toggleFullscreen = useCallback(() => {
+    const el = playerWrapperRef.current;
+    if (!el) return;
+    if (!document.fullscreenElement) {
+      el.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  }, []);
+
+  // Keyboard shortcuts (Escape, Space/K, M, F, Left/Right seek)
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e) => {
+      const tag = e.target?.tagName;
+      if (e.key === 'Escape') {
+        if (isLangOpen || isSpeedOpen) {
+          setIsLangOpen(false);
+          setIsSpeedOpen(false);
+        } else if (!document.fullscreenElement) {
+          onClose();
+        }
+        return;
+      }
+
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+      if ((e.key === ' ' && tag !== 'BUTTON') || e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        togglePlay();
+      } else if (e.key.toLowerCase() === 'm') {
+        e.preventDefault();
+        toggleMute();
+      } else if (e.key.toLowerCase() === 'f') {
+        e.preventDefault();
+        toggleFullscreen();
+      } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        const video = videoRef.current;
+        if (!video || !Number.isFinite(video.duration)) return;
+        e.preventDefault();
+        const delta = e.key === 'ArrowRight' ? 5 : -5;
+        const nextTime = Math.max(0, Math.min(video.duration, video.currentTime + delta));
+        video.currentTime = nextTime;
+        setCurrentTime(nextTime);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, isLangOpen, isSpeedOpen, onClose, togglePlay, toggleMute, toggleFullscreen]);
 
   const handleSeek = (e) => {
     const nextTime = Number(e.target.value);
@@ -166,25 +269,19 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
     setIsMuted(nextVol === 0);
   };
 
-  const toggleMute = () => {
-    if (isMuted || volume === 0) {
-      setIsMuted(false);
-      if (volume === 0) setVolume(0.7);
-    } else {
-      setIsMuted(true);
-    }
-  };
-
   const handleSelectLanguage = (code) => {
     if (code === selectedLangCode) {
       setIsLangOpen(false);
       return;
     }
-    const video = videoRef.current;
-    pendingRestoreRef.current = {
-      time: video ? video.currentTime : 0,
-      wasPlaying: video ? !video.paused : false,
-    };
+    if (videoRef.current) {
+      videoRef.current.pause();
+      videoRef.current.currentTime = 0;
+    }
+    setIsPlaying(false);
+    setIsBuffering(false);
+    setCurrentTime(0);
+    setDuration(0);
     setVideoError(false);
     setSelectedLangCode(code);
     setIsLangOpen(false);
@@ -193,36 +290,50 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
   const handleLoadedMetadata = () => {
     const video = videoRef.current;
     if (!video) return;
+    video.currentTime = 0;
+    setCurrentTime(0);
     setDuration(video.duration || 0);
     video.volume = volume;
     video.muted = isMuted;
     video.playbackRate = playbackSpeed;
+  };
 
-    if (pendingRestoreRef.current) {
-      const { time, wasPlaying } = pendingRestoreRef.current;
-      pendingRestoreRef.current = null;
-      if (Number.isFinite(time) && time > 0 && time < (video.duration || Infinity)) {
-        video.currentTime = time;
-        setCurrentTime(time);
-      }
-      if (wasPlaying) {
-        video.play().catch(() => {});
-      }
+  const handlePlayerPointerMove = () => {
+    setIsHovered(true);
+    setIsControlsIdle(false);
+    if (isPlaying && !isLangOpen && !isSpeedOpen && !isHoveringControlsRef.current) {
+      scheduleIdleHide(2500);
     }
   };
 
-  const toggleFullscreen = () => {
-    const el = playerWrapperRef.current;
-    if (!el) return;
-    if (!document.fullscreenElement) {
-      el.requestFullscreen?.().catch(() => {});
-    } else {
-      document.exitFullscreen?.().catch(() => {});
+  const handlePlayerMouseLeave = () => {
+    clearHideTimer();
+    isHoveringControlsRef.current = false;
+    setIsHovered(false);
+    setIsControlsIdle(false);
+    setIsFocusWithin(false);
+  };
+
+  const handlePlayerTouchStart = () => {
+    setIsHovered(true);
+    setIsControlsIdle(false);
+    if (isPlaying && !isLangOpen && !isSpeedOpen) {
+      scheduleIdleHide(3500);
     }
   };
 
   const progressPercent = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
   const volumePercent = isMuted ? 0 : Math.round(volume * 100);
+
+  const controlsVisible =
+    videoError ||
+    isLangOpen ||
+    isSpeedOpen ||
+    isFocusWithin ||
+    (isHovered && !isControlsIdle);
+
+  const hideCursor =
+    isPlaying && isHovered && isControlsIdle && !isLangOpen && !isSpeedOpen && !videoError;
 
   return (
     <AnimatePresence>
@@ -232,60 +343,72 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-[1000] flex items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-sm"
+          className="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm"
           onClick={onClose}
           role="dialog"
           aria-modal="true"
           aria-label={t('hero.about_festival', 'Festival haqida')}
         >
+          {/* Mobile Close Button — pinned at the top-right corner of the viewport */}
+          {!isFullscreen && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onClose();
+              }}
+              className="sm:hidden fixed top-4 right-4 z-40 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white backdrop-blur-md flex items-center justify-center shadow-lg transition-all duration-150 hover:scale-105 cursor-pointer focus-ring"
+              aria-label={t('section.close', 'Yopish')}
+              title={t('section.close', 'Yopish')}
+            >
+              <X className="w-5 h-5" aria-hidden="true" />
+            </button>
+          )}
+
           <motion.div
-            ref={playerWrapperRef}
             initial={{ opacity: 0, scale: 0.97, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 12 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className={`relative w-full bg-card border border-border overflow-visible shadow-2xl flex flex-col ${
-              isFullscreen
-                ? 'max-w-none h-screen rounded-none border-0 justify-between'
-                : 'max-w-4xl rounded-2xl'
-            }`}
+            className="relative"
+            style={{ width: 'min(80vw, calc(80vh * 16 / 9))' }}
           >
-            {/* Modal Header */}
-            <div
-              className={`flex items-center justify-between px-4 sm:px-5 py-3 border-b border-border bg-card ${
-                isFullscreen ? '' : 'rounded-t-2xl'
-              }`}
-            >
-              <div className="flex items-center gap-2.5">
-                <span className="w-8 h-8 rounded-lg bg-accent text-accent-foreground flex items-center justify-center shrink-0">
-                  <Play className="w-4 h-4 fill-current" aria-hidden="true" />
-                </span>
-                <div>
-                  <h3 className="text-sm sm:text-base font-bold text-content leading-tight">
-                    {t('hero.about_festival', 'Festival haqida')}
-                  </h3>
-                  <span className="text-[11px] text-muted">
-                    {activeLang.label}
-                  </span>
-                </div>
-              </div>
+            {/* Desktop Close Button — positioned outside on the right side of the video */}
+            {!isFullscreen && (
               <button
                 type="button"
                 onClick={onClose}
-                className="p-2 rounded-xl bg-body border border-border text-muted hover:text-content transition-colors cursor-pointer focus-ring"
+                className="hidden sm:flex absolute top-0 -right-14 z-30 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white backdrop-blur-md items-center justify-center shadow-lg transition-all duration-150 hover:scale-105 cursor-pointer focus-ring"
                 aria-label={t('section.close', 'Yopish')}
                 title={t('section.close', 'Yopish')}
               >
-                <X className="w-4 h-4" aria-hidden="true" />
+                <X className="w-5 h-5" aria-hidden="true" />
               </button>
-            </div>
+            )}
 
-            {/* Video Screen */}
+            {/* Video Player Container */}
             <div
-              className={`relative w-full bg-[#14180F] overflow-hidden ${
-                isFullscreen ? 'flex-1' : 'aspect-video'
-              }`}
+              ref={playerWrapperRef}
+              onMouseEnter={handlePlayerPointerMove}
+              onMouseMove={handlePlayerPointerMove}
+              onMouseLeave={handlePlayerMouseLeave}
+              onTouchStart={handlePlayerTouchStart}
+              onFocus={(e) => {
+                if (e.target.matches(':focus-visible')) {
+                  setIsFocusWithin(true);
+                }
+              }}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget)) {
+                  setIsFocusWithin(false);
+                }
+              }}
+              className={`relative w-full bg-[#0E110A] overflow-hidden shadow-2xl select-none ${
+                isFullscreen
+                  ? 'h-screen w-screen rounded-none'
+                  : 'aspect-video rounded-2xl ring-1 ring-white/15'
+              } ${hideCursor ? 'cursor-none' : ''}`}
             >
               <video
                 ref={videoRef}
@@ -294,7 +417,11 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
                 playsInline
                 preload="metadata"
                 onClick={togglePlay}
+                onDoubleClick={toggleFullscreen}
                 onLoadedMetadata={handleLoadedMetadata}
+                onCanPlay={() => setIsBuffering(false)}
+                onWaiting={() => setIsBuffering(true)}
+                onPlaying={() => setIsBuffering(false)}
                 onTimeUpdate={() => setCurrentTime(videoRef.current?.currentTime || 0)}
                 onPlay={() => setIsPlaying(true)}
                 onPause={() => setIsPlaying(false)}
@@ -302,233 +429,284 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
                 onError={() => {
                   setVideoError(true);
                   setIsPlaying(false);
+                  setIsBuffering(false);
                 }}
-                className="w-full h-full object-contain cursor-pointer"
+                className={`w-full h-full object-contain ${hideCursor ? 'cursor-none' : 'cursor-pointer'}`}
               />
 
+              {/* Buffering Spinner */}
+              {isBuffering && !videoError && (
+                <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none bg-black/20">
+                  <Loader2 className="w-10 h-10 text-accent animate-spin" aria-hidden="true" />
+                </div>
+              )}
+
               {/* Center Play Button Overlay when Paused */}
-              {!isPlaying && !videoError && (
+              {!isPlaying && !isBuffering && !videoError && (
                 <button
                   type="button"
-                  onClick={togglePlay}
+                  onClick={(e) => {
+                    blurOnMouseClick(e);
+                    togglePlay();
+                  }}
                   aria-label="Videoni ijro etish"
-                  className="absolute inset-0 flex items-center justify-center bg-black/25 hover:bg-black/35 transition-colors cursor-pointer"
+                  className="absolute inset-0 z-10 flex items-center justify-center bg-black/25 hover:bg-black/35 transition-colors cursor-pointer group"
                 >
-                  <span className="w-16 h-16 rounded-full bg-accent text-accent-foreground flex items-center justify-center shadow-lg">
-                    <Play className="w-7 h-7 fill-current ml-0.5" aria-hidden="true" />
+                  <span className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full bg-accent text-accent-foreground flex items-center justify-center shadow-2xl transition-transform duration-200 group-hover:scale-110">
+                    <Play className="w-7 h-7 sm:w-8 sm:h-8 fill-current ml-1" aria-hidden="true" />
                   </span>
                 </button>
               )}
 
               {/* Missing Video Fallback Notice */}
               {videoError && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-[#14180F]/95">
+                <div className="absolute inset-0 z-10 flex flex-col items-center justify-center text-center p-6 pb-24 bg-[#14180F]/95">
                   <Film className="w-12 h-12 text-accent mb-3" aria-hidden="true" />
                   <p className="text-sm sm:text-base font-bold text-white">
                     {activeLang.label} tilidagi video hali yuklanmagan
                   </p>
-                  <p className="text-xs text-white/65 mt-1">
-                    {activeLang.src}
-                  </p>
+                  <p className="text-xs text-white/65 mt-1">{activeLang.src}</p>
                 </div>
               )}
-            </div>
 
-            {/* Custom Video Player Control Bar */}
-            <div
-              className={`px-3 sm:px-4 py-2.5 bg-card border-t border-border flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3 ${
-                isFullscreen ? '' : 'rounded-b-2xl'
-              }`}
-            >
-              {/* Language Selector Dropdown (opens upward) */}
-              <div className="relative" ref={langMenuRef}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsLangOpen((prev) => !prev);
-                    setIsSpeedOpen(false);
-                  }}
-                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-body border border-border text-xs font-semibold text-content hover:border-primary/50 transition-colors cursor-pointer focus-ring"
-                  aria-expanded={isLangOpen}
-                  aria-haspopup="listbox"
-                  title="Video tilini tanlash"
-                >
-                  <Languages className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
-                  <span className="whitespace-nowrap">{activeLang.label}</span>
-                  <ChevronDown
-                    className={`w-3.5 h-3.5 text-muted transition-transform ${
-                      isLangOpen ? 'rotate-180' : ''
-                    }`}
-                    aria-hidden="true"
+              {/* Hover-Revealed Overlay Controls Bar */}
+              <div
+                onClick={(e) => e.stopPropagation()}
+                onMouseEnter={() => {
+                  isHoveringControlsRef.current = true;
+                  clearHideTimer();
+                  setIsControlsIdle(false);
+                }}
+                onMouseLeave={() => {
+                  isHoveringControlsRef.current = false;
+                  if (isPlaying && !isLangOpen && !isSpeedOpen) {
+                    scheduleIdleHide(2500);
+                  }
+                }}
+                className={`absolute inset-x-0 bottom-0 z-20 pt-14 pb-3 px-3 sm:px-5 bg-gradient-to-t from-black/90 via-black/55 to-transparent transition-all duration-300 ${
+                  controlsVisible
+                    ? 'opacity-100 translate-y-0 pointer-events-auto'
+                    : 'opacity-0 translate-y-2 pointer-events-none'
+                }`}
+              >
+                {/* Full-width Seek / Progress Slider */}
+                <div className="relative w-full flex items-center mb-2.5">
+                  <input
+                    type="range"
+                    min={0}
+                    max={duration || 0}
+                    step="0.1"
+                    value={Math.min(currentTime, duration || 0)}
+                    onChange={handleSeek}
+                    onMouseUp={(e) => e.currentTarget.blur()}
+                    aria-label="Video vaqtini boshqarish"
+                    style={{
+                      background: `linear-gradient(to right, var(--accent) ${progressPercent}%, rgba(255, 255, 255, 0.28) ${progressPercent}%)`,
+                    }}
+                    className="video-range w-full"
                   />
-                </button>
+                </div>
 
-                {isLangOpen && (
-                  <div
-                    role="listbox"
-                    aria-label="Video tillari"
-                    className="absolute left-0 bottom-full mb-2 w-40 max-h-64 overflow-y-auto p-1 rounded-xl bg-card border border-border shadow-2xl z-30"
-                  >
-                    {VIDEO_LANGUAGES.map((lang) => {
-                      const isActive = lang.code === selectedLangCode;
-                      return (
-                        <button
-                          key={lang.code}
-                          type="button"
-                          role="option"
-                          aria-selected={isActive}
-                          onClick={() => handleSelectLanguage(lang.code)}
-                          className={`w-full text-left px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
-                            isActive
-                              ? 'bg-primary text-primary-foreground font-bold'
-                              : 'text-content hover:bg-body'
-                          }`}
-                        >
-                          {lang.label}
-                        </button>
-                      );
-                    })}
+                {/* Controls Row */}
+                <div className="flex items-center justify-between gap-2">
+                  {/* Left Controls: Play/Pause, Volume, Time */}
+                  <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
+                    {/* Play / Pause */}
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        blurOnMouseClick(e);
+                        togglePlay();
+                      }}
+                      className="p-2 rounded-lg text-white hover:bg-white/15 transition-colors cursor-pointer focus-ring shrink-0"
+                      aria-label={isPlaying ? "To'xtatish" : 'Ijro etish'}
+                      title={isPlaying ? "To'xtatish" : 'Ijro etish'}
+                    >
+                      {isPlaying ? (
+                        <Pause className="w-4 h-4 sm:w-5 sm:h-5 fill-current" aria-hidden="true" />
+                      ) : (
+                        <Play className="w-4 h-4 sm:w-5 sm:h-5 fill-current" aria-hidden="true" />
+                      )}
+                    </button>
+
+                    {/* Volume Mute Button + Slider */}
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          blurOnMouseClick(e);
+                          toggleMute();
+                        }}
+                        className="p-2 rounded-lg text-white hover:bg-white/15 transition-colors cursor-pointer focus-ring"
+                        aria-label={isMuted || volume === 0 ? 'Ovozni yoqish' : "Ovozni o'chirish"}
+                        title={isMuted || volume === 0 ? 'Ovozni yoqish' : "Ovozni o'chirish"}
+                      >
+                        {isMuted || volume === 0 ? (
+                          <VolumeX className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
+                        ) : volume < 0.5 ? (
+                          <Volume1 className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
+                        ) : (
+                          <Volume2 className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
+                        )}
+                      </button>
+
+                      <input
+                        type="range"
+                        min={0}
+                        max={1}
+                        step="0.05"
+                        value={isMuted ? 0 : volume}
+                        onChange={handleVolumeChange}
+                        onMouseUp={(e) => e.currentTarget.blur()}
+                        aria-label="Ovoz balandligi"
+                        style={{
+                          background: `linear-gradient(to right, var(--accent) ${volumePercent}%, rgba(255, 255, 255, 0.28) ${volumePercent}%)`,
+                        }}
+                        className="video-range hidden sm:block w-16 md:w-20"
+                      />
+                    </div>
+
+                    {/* Time Display */}
+                    <div className="text-xs font-timer tabular-nums text-white/90 shrink-0 pl-1">
+                      <span>{formatTime(currentTime)}</span>
+                      <span className="text-white/50 mx-1">/</span>
+                      <span className="text-white/70">{formatTime(duration)}</span>
+                    </div>
                   </div>
-                )}
-              </div>
 
-              {/* Play / Pause */}
-              <button
-                type="button"
-                onClick={togglePlay}
-                className="p-1.5 rounded-lg text-content hover:bg-body hover:text-primary transition-colors cursor-pointer focus-ring shrink-0"
-                aria-label={isPlaying ? "To'xtatish" : 'Ijro etish'}
-                title={isPlaying ? "To'xtatish" : 'Ijro etish'}
-              >
-                {isPlaying ? (
-                  <Pause className="w-4 h-4 fill-current" aria-hidden="true" />
-                ) : (
-                  <Play className="w-4 h-4 fill-current" aria-hidden="true" />
-                )}
-              </button>
-
-              {/* Current Time */}
-              <span className="text-xs font-timer text-content tabular-nums shrink-0">
-                {formatTime(currentTime)}
-              </span>
-
-              {/* Seek / Progress Slider */}
-              <div className="relative flex-1 min-w-[100px] flex items-center">
-                <input
-                  type="range"
-                  min={0}
-                  max={duration || 0}
-                  step="0.1"
-                  value={Math.min(currentTime, duration || 0)}
-                  onChange={handleSeek}
-                  aria-label="Video vaqtini boshqarish"
-                  style={{
-                    background: `linear-gradient(to right, var(--primary) ${progressPercent}%, var(--border) ${progressPercent}%)`,
-                  }}
-                  className="video-range w-full"
-                />
-              </div>
-
-              {/* Total Duration */}
-              <span className="text-xs font-timer text-muted tabular-nums shrink-0">
-                {formatTime(duration)}
-              </span>
-
-              {/* Playback Speed Selector (opens upward) */}
-              <div className="relative shrink-0" ref={speedMenuRef}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsSpeedOpen((prev) => !prev);
-                    setIsLangOpen(false);
-                  }}
-                  className="px-2 py-1 rounded-lg bg-body border border-border text-xs font-bold text-content hover:border-primary/50 transition-colors cursor-pointer focus-ring"
-                  aria-expanded={isSpeedOpen}
-                  aria-haspopup="listbox"
-                  title="Ijro tezligi"
-                >
-                  {playbackSpeed}x
-                </button>
-
-                {isSpeedOpen && (
-                  <div
-                    role="listbox"
-                    aria-label="Ijro tezligi"
-                    className="absolute right-0 bottom-full mb-2 w-24 p-1 rounded-xl bg-card border border-border shadow-2xl z-30"
-                  >
-                    {PLAYBACK_SPEEDS.map((speed) => {
-                      const isActive = speed === playbackSpeed;
-                      return (
-                        <button
-                          key={speed}
-                          type="button"
-                          role="option"
-                          aria-selected={isActive}
-                          onClick={() => {
-                            setPlaybackSpeed(speed);
-                            setIsSpeedOpen(false);
-                          }}
-                          className={`w-full text-center px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
-                            isActive
-                              ? 'bg-primary text-primary-foreground font-bold'
-                              : 'text-content hover:bg-body'
+                  {/* Right Controls: Language, Playback Speed, Fullscreen */}
+                  <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    {/* Language Selector Dropdown (opens upward) */}
+                    <div className="relative" ref={langMenuRef}>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          blurOnMouseClick(e);
+                          setIsLangOpen((prev) => !prev);
+                          setIsSpeedOpen(false);
+                        }}
+                        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/15 text-xs font-semibold text-white backdrop-blur-sm transition-colors cursor-pointer focus-ring"
+                        aria-expanded={isLangOpen}
+                        aria-haspopup="listbox"
+                        title="Video tilini tanlash"
+                      >
+                        <Languages className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-accent shrink-0" aria-hidden="true" />
+                        <span className="whitespace-nowrap hidden sm:inline">
+                          {activeLang.label}
+                        </span>
+                        <span className="whitespace-nowrap sm:hidden uppercase">
+                          {activeLang.code}
+                        </span>
+                        <ChevronDown
+                          className={`w-3.5 h-3.5 text-white/75 transition-transform ${
+                            isLangOpen ? 'rotate-180' : ''
                           }`}
+                          aria-hidden="true"
+                        />
+                      </button>
+
+                      {isLangOpen && (
+                        <div
+                          role="listbox"
+                          aria-label="Video tillari"
+                          className="absolute right-0 bottom-full mb-2 w-40 max-h-48 sm:max-h-56 overflow-y-auto p-1 rounded-xl bg-[#14180F]/95 backdrop-blur-md border border-white/15 shadow-2xl z-30"
                         >
-                          {speed}x
-                        </button>
-                      );
-                    })}
+                          {VIDEO_LANGUAGES.map((lang) => {
+                            const isActive = lang.code === selectedLangCode;
+                            return (
+                              <button
+                                key={lang.code}
+                                type="button"
+                                role="option"
+                                aria-selected={isActive}
+                                onClick={(e) => {
+                                  blurOnMouseClick(e);
+                                  handleSelectLanguage(lang.code);
+                                }}
+                                className={`w-full text-left px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                                  isActive
+                                    ? 'bg-accent text-accent-foreground font-bold'
+                                    : 'text-white/90 hover:bg-white/10'
+                                }`}
+                              >
+                                {lang.label}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Playback Speed Selector (opens upward) */}
+                    <div className="relative" ref={speedMenuRef}>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          blurOnMouseClick(e);
+                          setIsSpeedOpen((prev) => !prev);
+                          setIsLangOpen(false);
+                        }}
+                        className="px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/15 text-xs font-bold text-white backdrop-blur-sm transition-colors cursor-pointer focus-ring"
+                        aria-expanded={isSpeedOpen}
+                        aria-haspopup="listbox"
+                        title="Ijro tezligi"
+                      >
+                        {playbackSpeed}x
+                      </button>
+
+                      {isSpeedOpen && (
+                        <div
+                          role="listbox"
+                          aria-label="Ijro tezligi"
+                          className="absolute right-0 bottom-full mb-2 w-24 p-1 rounded-xl bg-[#14180F]/95 backdrop-blur-md border border-white/15 shadow-2xl z-30"
+                        >
+                          {PLAYBACK_SPEEDS.map((speed) => {
+                            const isActive = speed === playbackSpeed;
+                            return (
+                              <button
+                                key={speed}
+                                type="button"
+                                role="option"
+                                aria-selected={isActive}
+                                onClick={(e) => {
+                                  blurOnMouseClick(e);
+                                  setPlaybackSpeed(speed);
+                                  setIsSpeedOpen(false);
+                                }}
+                                className={`w-full text-center px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                                  isActive
+                                    ? 'bg-accent text-accent-foreground font-bold'
+                                    : 'text-white/90 hover:bg-white/10'
+                                }`}
+                              >
+                                {speed}x
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Fullscreen Toggle */}
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        blurOnMouseClick(e);
+                        toggleFullscreen();
+                      }}
+                      className="p-2 rounded-lg text-white hover:bg-white/15 transition-colors cursor-pointer focus-ring shrink-0"
+                      aria-label={isFullscreen ? "To'liq ekrandan chiqish" : "To'liq ekran"}
+                      title={isFullscreen ? "To'liq ekrandan chiqish" : "To'liq ekran"}
+                    >
+                      {isFullscreen ? (
+                        <Minimize className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
+                      ) : (
+                        <Maximize className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
+                      )}
+                    </button>
                   </div>
-                )}
+                </div>
               </div>
-
-              {/* Volume Mute Button + Slider */}
-              <div className="flex items-center gap-1.5 shrink-0">
-                <button
-                  type="button"
-                  onClick={toggleMute}
-                  className="p-1.5 rounded-lg text-content hover:bg-body hover:text-primary transition-colors cursor-pointer focus-ring"
-                  aria-label={isMuted || volume === 0 ? 'Ovozni yoqish' : "Ovozni o'chirish"}
-                  title={isMuted || volume === 0 ? 'Ovozni yoqish' : "Ovozni o'chirish"}
-                >
-                  {isMuted || volume === 0 ? (
-                    <VolumeX className="w-4 h-4" aria-hidden="true" />
-                  ) : volume < 0.5 ? (
-                    <Volume1 className="w-4 h-4" aria-hidden="true" />
-                  ) : (
-                    <Volume2 className="w-4 h-4" aria-hidden="true" />
-                  )}
-                </button>
-
-                <input
-                  type="range"
-                  min={0}
-                  max={1}
-                  step="0.05"
-                  value={isMuted ? 0 : volume}
-                  onChange={handleVolumeChange}
-                  aria-label="Ovoz balandligi"
-                  style={{
-                    background: `linear-gradient(to right, var(--primary) ${volumePercent}%, var(--border) ${volumePercent}%)`,
-                  }}
-                  className="video-range hidden sm:block w-16 md:w-20"
-                />
-              </div>
-
-              {/* Fullscreen Toggle */}
-              <button
-                type="button"
-                onClick={toggleFullscreen}
-                className="p-1.5 rounded-lg text-content hover:bg-body hover:text-primary transition-colors cursor-pointer focus-ring shrink-0"
-                aria-label={isFullscreen ? "To'liq ekrandan chiqish" : "To'liq ekran"}
-                title={isFullscreen ? "To'liq ekrandan chiqish" : "To'liq ekran"}
-              >
-                {isFullscreen ? (
-                  <Minimize className="w-4 h-4" aria-hidden="true" />
-                ) : (
-                  <Maximize className="w-4 h-4" aria-hidden="true" />
-                )}
-              </button>
             </div>
           </motion.div>
         </motion.div>

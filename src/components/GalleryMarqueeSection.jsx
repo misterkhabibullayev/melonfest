@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import {
@@ -95,7 +95,7 @@ const MarqueeRow = ({ items, direction = 'left', onSelectPhoto }) => {
   );
 };
 
-export const GalleryMarqueeSection = () => {
+export const GalleryMarqueeSection = ({ onInitialLoad }) => {
   const { t, i18n } = useTranslation();
   const [row1, setRow1] = useState([]);
   const [row2, setRow2] = useState([]);
@@ -104,6 +104,8 @@ export const GalleryMarqueeSection = () => {
   const [error, setError] = useState(null);
   const [retryCount, setRetryCount] = useState(0);
   const [activePhotoId, setActivePhotoId] = useState(null);
+  const onInitialLoadRef = useRef(onInitialLoad);
+  onInitialLoadRef.current = onInitialLoad;
 
   const allPhotos = useMemo(() => [...row1, ...row2], [row1, row2]);
   const activeIndex = useMemo(
@@ -116,6 +118,7 @@ export const GalleryMarqueeSection = () => {
     async (signal) => {
       setLoading(true);
       setError(null);
+      let loadedImages = [];
       try {
         // Fetch Page 1 (10 photos) and Page 2 (10 photos) separately in parallel
         const [page1Data, page2Data] = await Promise.all([
@@ -133,12 +136,16 @@ export const GalleryMarqueeSection = () => {
         setRow1(items1);
         setRow2(items2);
         setTotalCount(Number(page1Data?.length) || items1.length + items2.length);
+        loadedImages = [...items1.slice(0, 4), ...items2.slice(0, 4)]
+          .map((item) => item.image)
+          .filter(Boolean);
       } catch (err) {
         if (err?.name === 'AbortError') return;
         setError(err?.message || 'Failed to load gallery');
       } finally {
         if (!signal?.aborted) {
           setLoading(false);
+          onInitialLoadRef.current?.(loadedImages);
         }
       }
     },

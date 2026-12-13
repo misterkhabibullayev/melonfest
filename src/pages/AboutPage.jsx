@@ -1,14 +1,46 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Award, MapPin, Users, Sprout, Eye, ShoppingCart } from 'lucide-react';
-import { motion, useInView, useReducedMotion } from 'framer-motion';
+import {
+  Award,
+  MapPin,
+  Users,
+  Sprout,
+  Eye,
+  ShoppingCart,
+  Music,
+  Palette,
+  Globe2,
+  Sparkles,
+  Calendar,
+  Clock,
+  ChevronDown,
+  ArrowRight,
+  ArrowUpRight,
+  Compass,
+  Images,
+  Trophy,
+  Mail,
+} from 'lucide-react';
+import { motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
 import { siteConfig } from '../config/siteConfig';
+import { GirihPattern, KhivaTilePattern, TitleOrnament } from '../components/DecorativePattern';
+import { KhivaSkylineDrawing } from '../components/KhivaSkylineDrawing';
 
 const statIcons = {
   1: Users,
   2: Sprout,
   3: Eye,
   4: ShoppingCart,
+};
+
+const zoneIcons = {
+  tasting: Sprout,
+  awards: Trophy,
+  concerts: Music,
+  crafts: Palette,
+  tourism: Globe2,
+  family: Sparkles,
 };
 
 const fadeUp = {
@@ -55,156 +87,845 @@ const CountUpNumber = ({ value }) => {
   return <span ref={ref}>{displayValue}</span>;
 };
 
+const SectionHeading = ({ id, badge, title, subtitle }) => (
+  <motion.div
+    variants={fadeUp}
+    initial="hidden"
+    whileInView="visible"
+    viewport={{ once: true, amount: 0.25 }}
+    className="text-center max-w-3xl mx-auto space-y-3"
+  >
+    {badge && (
+      <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-accent/15 border border-accent/30 text-[#B87D14] dark:text-accent text-xs font-bold uppercase tracking-wider">
+        <span>{badge}</span>
+      </div>
+    )}
+    <div className="flex items-center justify-center gap-3 sm:gap-4">
+      <TitleOrnament
+        side="left"
+        className="w-12 sm:w-24 h-5 text-primary/80 dark:text-accent/85 shrink-0"
+      />
+      <h2
+        id={id}
+        className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-content leading-tight"
+      >
+        {title}
+      </h2>
+      <TitleOrnament
+        side="right"
+        className="w-12 sm:w-24 h-5 text-primary/80 dark:text-accent/85 shrink-0"
+      />
+    </div>
+    {subtitle && (
+      <p className="text-sm sm:text-base text-muted leading-relaxed max-w-2xl mx-auto">
+        {subtitle}
+      </p>
+    )}
+  </motion.div>
+);
+
 export const AboutPage = () => {
   const { t } = useTranslation();
+  const [openFaqIndex, setOpenFaqIndex] = useState(0);
+
+  const rawTimeline = t('about_page.story.timeline', { returnObjects: true });
+  const timeline = Array.isArray(rawTimeline) ? rawTimeline : [];
+
+  const rawZones = t('about_page.zones.items', { returnObjects: true });
+  const zones = Array.isArray(rawZones) ? rawZones : [];
+
+  const rawDays = t('about_page.program.days', { returnObjects: true });
+  const programDays = Array.isArray(rawDays) ? rawDays : [];
+
+  const rawFaqs = t('about_page.faq.items', { returnObjects: true });
+  const faqs = Array.isArray(rawFaqs) ? rawFaqs : [];
 
   return (
-    <div className="container max-w-6xl mx-auto px-4 py-12 space-y-12">
-      <div className="text-center space-y-4">
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-content">
-          {t('navlinks.about')}
-        </h1>
-        <p className="text-primary font-semibold text-sm uppercase tracking-widest">
-          {t('main.title')}
-        </p>
+    <div className="relative overflow-hidden">
+      {/* Layered Khiva Ornamental Background (non-interactive, behind all content) */}
+      <div
+        className="pointer-events-none select-none absolute inset-0 overflow-hidden z-0"
+        aria-hidden="true"
+      >
+        {/* Subtle full-page Khiva tile texture */}
+        <KhivaTilePattern
+          id="about-page-tile-full"
+          fullBleed
+          className="absolute inset-0 w-full h-full text-primary dark:text-accent opacity-[0.045] dark:opacity-[0.06]"
+        />
+
+        {/* Top-right Islimi medallion */}
+        <GirihPattern
+          id="about-page-girih-1"
+          className="absolute -top-16 -right-24 w-[420px] h-[420px] opacity-[0.17] dark:opacity-[0.36]"
+        />
+
+        {/* Top-left Majolica star lattice */}
+        <KhivaTilePattern
+          id="about-page-tile-1"
+          className="absolute top-[7%] -left-24 w-[360px] h-[360px] text-primary dark:text-accent opacity-[0.16] dark:opacity-[0.22]"
+        />
+
+        {/* Upper-right medallion between Story & Stats */}
+        <GirihPattern
+          id="about-page-girih-2"
+          className="absolute top-[23%] -right-28 w-[440px] h-[440px] opacity-[0.16] dark:opacity-[0.34]"
+        />
+
+        {/* Mid-left medallion beside Experience Zones */}
+        <GirihPattern
+          id="about-page-girih-3"
+          className="absolute top-[40%] -left-24 w-[420px] h-[420px] opacity-[0.16] dark:opacity-[0.34]"
+        />
+
+        {/* Mid-right Majolica lattice behind Program section */}
+        <KhivaTilePattern
+          id="about-page-tile-2"
+          className="absolute top-[55%] -right-16 w-[380px] h-[380px] text-primary dark:text-accent opacity-[0.16] dark:opacity-[0.22]"
+        />
+
+        {/* Lower-left medallion beside Venue & Partners */}
+        <GirihPattern
+          id="about-page-girih-4"
+          className="absolute top-[71%] -left-20 w-[400px] h-[400px] opacity-[0.16] dark:opacity-[0.34]"
+        />
+
+        {/* Lower-right Majolica lattice beside FAQ */}
+        <KhivaTilePattern
+          id="about-page-tile-3"
+          className="absolute top-[84%] -right-20 w-[380px] h-[380px] text-primary dark:text-accent opacity-[0.16] dark:opacity-[0.22]"
+        />
+
+        {/* Bottom-left medallion near CTA */}
+        <GirihPattern
+          id="about-page-girih-5"
+          className="absolute -bottom-20 left-[5%] w-[360px] h-[360px] opacity-[0.15] dark:opacity-[0.32]"
+        />
+
+        {/* Soft ambient warm glows */}
+        <div className="absolute top-[18%] left-1/2 -translate-x-1/2 w-[520px] h-[520px] bg-accent/10 dark:bg-accent/[0.06] rounded-full blur-[150px]" />
+        <div className="absolute top-[58%] left-0 w-96 h-96 bg-primary/10 dark:bg-primary/[0.08] rounded-full blur-[140px]" />
+        <div className="absolute bottom-[10%] right-0 w-96 h-96 bg-accent/10 dark:bg-accent/[0.06] rounded-full blur-[140px]" />
       </div>
 
-      <div className="card p-8 sm:p-10 space-y-6 leading-relaxed text-content/85 text-base sm:text-lg border border-border">
-        <p>{t('about.info1')}</p>
-        <p>{t('about.info2')}</p>
-        <p>{t('about.info3')}</p>
-      </div>
-
-      {/* Festival Statistics & Visual Gallery (saved from homepage About section) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
-        {/* Melons Photo */}
-        <motion.div
+      <div className="container max-w-7xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-20 relative z-10">
+        {/* Compact Page Title Header */}
+        <motion.header
           variants={fadeUp}
-          custom={0.05}
           initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          className="lg:col-span-4 relative min-h-[240px] rounded-3xl overflow-hidden border border-border/80 bg-card shadow-md group"
+          animate="visible"
+          className="text-center max-w-4xl mx-auto space-y-4 mb-10 sm:mb-12"
         >
-          <img
-            src="/media/about3.jpg"
-            alt={t('about.photo_melons_caption', 'Rare sweet melon varieties')}
-            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-          />
-          <div
-            className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent pointer-events-none"
-            aria-hidden="true"
-          />
-          <div className="absolute bottom-4 left-4 right-4">
-            <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-xs font-semibold text-white">
-              {t('about.photo_melons_caption', 'Rare sweet melon varieties')}
-            </span>
+          <div className="flex items-center justify-center gap-3 sm:gap-4">
+            <TitleOrnament
+              side="left"
+              className="w-12 sm:w-24 lg:w-28 h-5 sm:h-6 text-primary/80 dark:text-accent/85 shrink-0"
+            />
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-content leading-tight">
+              {t('about_page.title', t('navlinks.about'))}
+            </h1>
+            <TitleOrnament
+              side="right"
+              className="w-12 sm:w-24 lg:w-28 h-5 sm:h-6 text-primary/80 dark:text-accent/85 shrink-0"
+            />
           </div>
-        </motion.div>
 
-        {/* Animated 2x2 Statistics Card */}
-        <motion.div
-          variants={fadeUp}
-          custom={0.12}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          className="md:col-span-2 lg:col-span-4 rounded-3xl bg-card/90 backdrop-blur-md border border-border/80 p-4 sm:p-5 flex flex-col justify-center shadow-sm"
-        >
-          <div className="grid grid-cols-2 gap-3 sm:gap-3.5 h-full">
-            {siteConfig.stats.map((stat, idx) => {
-              const Icon = statIcons[stat.id] || Users;
+          <p className="text-base sm:text-lg text-muted leading-relaxed max-w-2xl mx-auto">
+            {t('about_page.subtitle', t('about.subtitle'))}
+          </p>
+        </motion.header>
+
+        <div className="space-y-20 sm:space-y-24">
+
+        {/* SECTION 1: History, Narrative & Heritage Timeline */}
+        <section className="space-y-10 sm:space-y-12" aria-labelledby="story-heading">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+            {/* Editorial Story Copy */}
+            <motion.div
+              variants={fadeUp}
+              custom={0.05}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              className="lg:col-span-7 rounded-3xl bg-card border border-border/90 p-6 sm:p-9 shadow-sm flex flex-col justify-center space-y-5"
+            >
+              <div className="inline-flex items-center gap-3">
+                <span className="w-8 h-[2px] rounded-full bg-accent" aria-hidden="true" />
+                <span className="text-xs font-bold uppercase tracking-wider text-primary dark:text-accent">
+                  {t('about_page.story.badge')}
+                </span>
+              </div>
+
+              <h2
+                id="story-heading"
+                className="text-2xl sm:text-3xl font-extrabold text-content leading-snug"
+              >
+                {t('about_page.story.title')}
+              </h2>
+
+              <div className="space-y-4 text-sm sm:text-base leading-relaxed text-content/85">
+                <p>{t('about.info1')}</p>
+                <p>{t('about.info2')}</p>
+                <p>{t('about.info3')}</p>
+              </div>
+            </motion.div>
+
+            {/* Featured Khiva Festival Image */}
+            <motion.div
+              variants={fadeUp}
+              custom={0.12}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              className="lg:col-span-5 relative min-h-[300px] sm:min-h-[360px] rounded-3xl overflow-hidden border border-border/90 bg-card shadow-lg group"
+            >
+              <img
+                src="/media/about1.jpg"
+                alt={t('about_page.story.photo_caption')}
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent pointer-events-none"
+                aria-hidden="true"
+              />
+              <div className="absolute bottom-5 left-5 right-5 flex flex-col gap-2">
+                <span className="self-start inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent text-accent-foreground text-xs font-bold shadow-md">
+                  <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                  {t('about.photo_main_badge', 'Ichan Qala • Khiva')}
+                </span>
+                <p className="text-sm sm:text-base font-semibold text-white leading-snug">
+                  {t('about_page.story.photo_caption')}
+                </p>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* 4-Stage Heritage Timeline */}
+          {timeline.length > 0 && (
+            <div className="space-y-6">
+              <div className="flex items-center gap-3">
+                <h3 className="text-lg sm:text-xl font-extrabold text-content">
+                  {t('about_page.story.timeline_title')}
+                </h3>
+                <div className="h-px flex-1 bg-gradient-to-r from-border to-transparent" />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                {timeline.map((step, idx) => (
+                  <motion.div
+                    key={idx}
+                    variants={fadeUp}
+                    custom={0.06 * idx}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.2 }}
+                    className="relative rounded-2xl bg-card border border-border/90 hover:border-accent/60 p-5 sm:p-6 shadow-sm transition-all duration-300 hover:-translate-y-0.5 flex flex-col gap-3"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center px-3 py-1 rounded-full bg-accent/15 border border-accent/30 text-[#B87D14] dark:text-accent text-xs font-bold">
+                        {step.era}
+                      </span>
+                      <span className="text-xs font-timer font-bold text-muted/60">
+                        0{idx + 1}
+                      </span>
+                    </div>
+                    <h4 className="text-base font-bold text-content leading-snug">
+                      {step.title}
+                    </h4>
+                    <p className="text-xs sm:text-sm text-muted leading-relaxed">
+                      {step.desc}
+                    </p>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
+
+        {/* SECTION 2: Festival Statistics & Visual Gallery Bento */}
+        <section className="space-y-8 sm:space-y-10" aria-labelledby="stats-heading">
+          <SectionHeading
+            id="stats-heading"
+            title={t('about_page.stats_section.title')}
+            subtitle={t('about_page.stats_section.subtitle')}
+          />
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
+            {/* Melons Photo */}
+            <motion.div
+              variants={fadeUp}
+              custom={0.05}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              className="lg:col-span-4 relative min-h-[250px] rounded-3xl overflow-hidden border border-border/80 bg-card shadow-md group"
+            >
+              <img
+                src="/media/about3.jpg"
+                alt={t('about.photo_melons_caption', 'Rare sweet melon varieties')}
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent pointer-events-none"
+                aria-hidden="true"
+              />
+              <div className="absolute bottom-4 left-4 right-4">
+                <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-xs font-semibold text-white">
+                  {t('about.photo_melons_caption', 'Rare sweet melon varieties')}
+                </span>
+              </div>
+            </motion.div>
+
+            {/* Animated 2x2 Statistics Card */}
+            <motion.div
+              variants={fadeUp}
+              custom={0.12}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              className="md:col-span-2 lg:col-span-4 rounded-3xl bg-card/95 backdrop-blur-md border border-border/80 p-4 sm:p-5 flex flex-col justify-center shadow-sm"
+            >
+              <div className="grid grid-cols-2 gap-3 sm:gap-3.5 h-full">
+                {siteConfig.stats.map((stat, idx) => {
+                  const Icon = statIcons[stat.id] || Users;
+                  const useAccent = idx % 2 === 0;
+                  return (
+                    <div
+                      key={stat.id}
+                      className="rounded-2xl bg-body/70 dark:bg-body/55 border border-border/70 hover:border-accent/50 p-3.5 sm:p-4 flex flex-col justify-between gap-2.5 transition-colors"
+                    >
+                      <div
+                        className={`w-9 h-9 rounded-xl flex items-center justify-center border ${
+                          useAccent
+                            ? 'bg-accent/15 border-accent/25 text-[#B87D14] dark:text-accent'
+                            : 'bg-primary/15 border-primary/25 text-primary'
+                        }`}
+                      >
+                        <Icon className="w-[18px] h-[18px] stroke-[2]" aria-hidden="true" />
+                      </div>
+
+                      <div>
+                        <div className="inline-flex items-start font-extrabold tracking-tight leading-none">
+                          <span className="text-2xl sm:text-[26px] text-content">
+                            <CountUpNumber value={stat.value} />
+                          </span>
+                          <span className="text-sm font-extrabold text-accent ml-0.5 -mt-0.5">
+                            +
+                          </span>
+                        </div>
+                        <div className="text-[11px] sm:text-xs font-medium text-muted mt-1 leading-snug">
+                          {t(stat.titleKey)}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </motion.div>
+
+            {/* Pavilions Photo */}
+            <motion.div
+              variants={fadeUp}
+              custom={0.18}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              className="lg:col-span-4 relative min-h-[250px] rounded-3xl overflow-hidden border border-border/80 bg-card shadow-md group"
+            >
+              <img
+                src="/media/about2.jpg"
+                alt={t('about.photo_pavilions_caption', 'Festival pavilions & craft fair')}
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent pointer-events-none"
+                aria-hidden="true"
+              />
+              <div className="absolute bottom-4 left-4 right-4">
+                <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-xs font-semibold text-white">
+                  {t('about.photo_pavilions_caption', 'Festival pavilions & craft fair')}
+                </span>
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* SECTION 3: 6 Experience Zones ("What Awaits You?") */}
+        <section className="space-y-8 sm:space-y-10" aria-labelledby="zones-heading">
+          <SectionHeading
+            id="zones-heading"
+            badge={t('about_page.zones.badge')}
+            title={t('about_page.zones.title')}
+            subtitle={t('about_page.zones.subtitle')}
+          />
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            {zones.map((zone, idx) => {
+              const Icon = zoneIcons[zone.id] || Sparkles;
               const useAccent = idx % 2 === 0;
               return (
-                <div
-                  key={stat.id}
-                  className="rounded-2xl bg-body/70 dark:bg-body/55 border border-border/70 hover:border-accent/50 p-3.5 sm:p-4 flex flex-col justify-between gap-2.5 transition-colors"
+                <motion.div
+                  key={zone.id || idx}
+                  variants={fadeUp}
+                  custom={0.05 * idx}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.2 }}
+                  className="group rounded-3xl bg-card border border-border/90 hover:border-primary/45 dark:hover:border-accent/50 p-6 sm:p-7 shadow-sm hover:shadow-xl hover:shadow-black/[0.06] dark:hover:shadow-black/40 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between gap-5"
                 >
-                  <div
-                    className={`w-9 h-9 rounded-xl flex items-center justify-center border ${
-                      useAccent
-                        ? 'bg-accent/15 border-accent/25 text-[#B87D14] dark:text-accent'
-                        : 'bg-primary/15 border-primary/25 text-primary'
-                    }`}
-                  >
-                    <Icon className="w-[18px] h-[18px] stroke-[2]" aria-hidden="true" />
+                  <div className="space-y-4">
+                    <div
+                      className={`w-12 h-12 rounded-2xl flex items-center justify-center border transition-transform duration-300 group-hover:scale-105 ${
+                        useAccent
+                          ? 'bg-accent/15 border-accent/30 text-[#B87D14] dark:text-accent'
+                          : 'bg-primary/15 border-primary/30 text-primary'
+                      }`}
+                    >
+                      <Icon className="w-6 h-6 stroke-[1.9]" aria-hidden="true" />
+                    </div>
+
+                    <div className="space-y-2">
+                      <h3 className="text-lg font-bold text-content leading-snug">
+                        {zone.title}
+                      </h3>
+                      <p className="text-sm text-muted leading-relaxed">
+                        {zone.desc}
+                      </p>
+                    </div>
                   </div>
 
-                  <div>
-                    <div className="inline-flex items-start font-extrabold tracking-tight leading-none">
-                      <span className="text-2xl sm:text-[26px] text-content">
-                        <CountUpNumber value={stat.value} />
-                      </span>
-                      <span className="text-sm font-extrabold text-accent ml-0.5 -mt-0.5">
-                        +
-                      </span>
-                    </div>
-                    <div className="text-[11px] sm:text-xs font-medium text-muted mt-1 leading-snug">
-                      {t(stat.titleKey)}
-                    </div>
-                  </div>
-                </div>
+                  {zone.id === 'awards' && (
+                    <Link
+                      to="/nomination"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-primary dark:text-accent hover:underline focus-ring rounded-md w-fit"
+                    >
+                      <span>{t('about_page.zones.nomination_link')}</span>
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </Link>
+                  )}
+                </motion.div>
               );
             })}
           </div>
-        </motion.div>
+        </section>
 
-        {/* Pavilions Photo */}
-        <motion.div
+        {/* SECTION 4: 3-Day Festival Program — All 3 Days Visible in 3 Cards */}
+        {programDays.length > 0 && (
+          <section className="space-y-8 sm:space-y-10" aria-labelledby="program-heading">
+            <SectionHeading
+              id="program-heading"
+              badge={t('about_page.program.badge')}
+              title={t('about_page.program.title')}
+              subtitle={t('about_page.program.subtitle')}
+            />
+
+            {/* Date Notice Banner (July - August, exact dates TBA) */}
+            <motion.div
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.25 }}
+              className="max-w-3xl mx-auto flex items-start sm:items-center gap-3 px-5 py-3.5 rounded-2xl bg-card/90 border border-accent/40 shadow-sm text-xs sm:text-sm text-content/90"
+            >
+              <Calendar
+                className="w-4 h-4 sm:w-5 sm:h-5 text-[#B87D14] dark:text-accent shrink-0 mt-0.5 sm:mt-0"
+                aria-hidden="true"
+              />
+              <p className="leading-relaxed font-medium">
+                {t('about_page.program.date_notice')}
+              </p>
+            </motion.div>
+
+            {/* 3-Column Day Cards Grid */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch">
+              {programDays.map((day, idx) => {
+                const isHighlight = idx === 1;
+                return (
+                  <motion.div
+                    key={idx}
+                    variants={fadeUp}
+                    custom={0.07 * idx}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.2 }}
+                    className={`rounded-3xl bg-card border p-6 sm:p-7 shadow-sm hover:shadow-xl hover:shadow-black/[0.06] dark:hover:shadow-black/40 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between gap-5 ${
+                      isHighlight
+                        ? 'border-accent/60'
+                        : 'border-border/90 hover:border-primary/45 dark:hover:border-accent/50'
+                    }`}
+                  >
+                    <div className="space-y-4">
+                      {/* Day Badge & Number */}
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-accent text-accent-foreground text-xs font-extrabold tracking-wide shadow-sm">
+                          {day.tab}
+                        </span>
+                        <span className="text-xs font-timer font-bold text-muted/60">
+                          0{idx + 1}
+                        </span>
+                      </div>
+
+                      {/* Day Title & Short Summary */}
+                      <div className="space-y-2">
+                        <h3 className="text-lg sm:text-xl font-extrabold text-content leading-snug">
+                          {day.title}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-muted leading-relaxed">
+                          {day.summary}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Concise Morning / Afternoon / Evening Highlights */}
+                    <ul className="space-y-2.5 pt-4 border-t border-border/80">
+                      {(day.slots || []).map((slot, slotIdx) => (
+                        <li
+                          key={slotIdx}
+                          className="rounded-xl bg-body/70 dark:bg-body/50 border border-border/70 px-3.5 py-2.5 space-y-0.5"
+                        >
+                          <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-primary dark:text-accent">
+                            <Clock className="w-3 h-3" aria-hidden="true" />
+                            <span>{slot.time}</span>
+                          </div>
+                          <div className="text-xs sm:text-sm font-semibold text-content leading-snug">
+                            {slot.title}
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        {/* SECTION 5: Venue, Grand Prize, Schedule & Official Partners */}
+        <section className="space-y-8 sm:space-y-10" aria-labelledby="venue-heading">
+          <SectionHeading
+            id="venue-heading"
+            badge={t('about_page.venue_partners.badge')}
+            title={t('about_page.venue_partners.title')}
+            subtitle={t('about_page.venue_partners.subtitle')}
+          />
+
+          {/* Grand Prize + Venue & Date Cards */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            {/* Grand Prize Highlight Card with Chevrolet Tracker Showcase Background */}
+            <motion.div
+              variants={fadeUp}
+              custom={0.05}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              className="group lg:col-span-6 relative min-h-[300px] sm:min-h-[320px] rounded-3xl overflow-hidden border border-accent/40 shadow-lg bg-[#14180F] flex flex-col justify-between p-6 sm:p-8"
+            >
+              {/* Background Chevrolet Tracker Image */}
+              <img
+                src="/media/chevrolet-tracker.webp"
+                alt={t('about_page.venue_partners.prize_value')}
+                loading="lazy"
+                className="absolute inset-0 w-full h-full object-cover object-[72%_center] sm:object-right transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+
+              {/* Directional readability scrims keeping car crisp on right & text legible on left */}
+              <div
+                className="absolute inset-0 bg-gradient-to-r from-[#14180F]/95 via-[#14180F]/75 sm:via-[#14180F]/65 to-[#14180F]/10 pointer-events-none"
+                aria-hidden="true"
+              />
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-[#14180F]/80 via-transparent to-[#14180F]/25 pointer-events-none"
+                aria-hidden="true"
+              />
+
+              <div className="relative z-10 max-w-[80%] sm:max-w-[58%] space-y-4">
+                <div className="w-11 h-11 rounded-2xl bg-accent/20 border border-accent/45 backdrop-blur-md flex items-center justify-center text-accent shadow-sm">
+                  <Award className="w-5 h-5" aria-hidden="true" />
+                </div>
+
+                <div className="space-y-1">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-accent">
+                    {t('about_page.venue_partners.prize_label')}
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight drop-shadow-sm">
+                    {t('about_page.venue_partners.prize_value')}
+                  </h3>
+                </div>
+
+                <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
+                  {t('about_page.venue_partners.prize_desc')}
+                </p>
+              </div>
+
+              <div className="relative z-10 pt-5">
+                <Link
+                  to="/nomination"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accent hover:bg-accent-hover text-accent-foreground text-xs sm:text-sm font-bold shadow-md transition-all hover:-translate-y-0.5 focus-ring w-fit"
+                >
+                  <span>{t('about_page.zones.nomination_link')}</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </motion.div>
+
+            {/* Venue & Flexible July-August Date Card */}
+            <motion.div
+              variants={fadeUp}
+              custom={0.12}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              className="lg:col-span-6 rounded-3xl p-6 sm:p-8 bg-card border border-border/90 shadow-sm flex flex-col justify-between gap-6"
+            >
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                {/* Location */}
+                <div className="space-y-2.5">
+                  <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary dark:text-accent">
+                    <MapPin className="w-4 h-4" aria-hidden="true" />
+                    <span>{t('about_page.venue_partners.location_label')}</span>
+                  </div>
+                  <h3 className="text-lg font-extrabold text-content leading-snug">
+                    {t('about_page.venue_partners.location_value')}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-muted leading-relaxed">
+                    {t('about_page.venue_partners.location_detail')}
+                  </p>
+                </div>
+
+                {/* Season / Date */}
+                <div className="space-y-2.5">
+                  <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#B87D14] dark:text-accent">
+                    <Calendar className="w-4 h-4" aria-hidden="true" />
+                    <span>{t('about_page.venue_partners.date_label')}</span>
+                  </div>
+                  <h3 className="text-lg font-extrabold text-content leading-snug">
+                    {t('about_page.venue_partners.date_value')}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-muted leading-relaxed">
+                    {t('about_page.venue_partners.date_note')}
+                  </p>
+                </div>
+              </div>
+
+              {/* Action Buttons: Maps + Khiva 360 */}
+              <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-border/80">
+                <a
+                  href={siteConfig.arda_khiva_map_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accent hover:bg-accent-hover text-accent-foreground text-xs sm:text-sm font-bold transition-colors focus-ring"
+                >
+                  <MapPin className="w-4 h-4" aria-hidden="true" />
+                  <span>{t('about_page.venue_partners.maps_btn')}</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+
+                <a
+                  href={siteConfig.khiva_360}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-body hover:bg-primary/10 border border-border text-content text-xs sm:text-sm font-bold transition-colors focus-ring"
+                >
+                  <Compass className="w-4 h-4 text-primary dark:text-accent" aria-hidden="true" />
+                  <span>{t('about_page.venue_partners.tour_btn')}</span>
+                  <ArrowUpRight className="w-4 h-4 text-muted" aria-hidden="true" />
+                </a>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Official Partners Row */}
+          <div className="space-y-5">
+            <div className="flex items-center gap-3">
+              <h3 className="text-lg sm:text-xl font-extrabold text-content">
+                {t('about_page.venue_partners.partners_title')}
+              </h3>
+              <div className="h-px flex-1 bg-gradient-to-r from-border to-transparent" />
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {siteConfig.usefulLinks.map((item, idx) => {
+                const title = t(`useful_links.items.${item.id}.title`, item.domain);
+                const tag = t(`useful_links.items.${item.id}.tag`, '');
+                return (
+                  <motion.a
+                    key={item.id}
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    variants={fadeUp}
+                    custom={0.06 * idx}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.2 }}
+                    className="group flex flex-col rounded-3xl bg-card border border-border/90 hover:border-primary/45 dark:hover:border-accent/45 shadow-sm hover:shadow-lg p-4 sm:p-5 transition-all duration-300 hover:-translate-y-1 focus-ring"
+                  >
+                    <div className="h-28 w-full rounded-2xl bg-[#FAF8F0] dark:bg-[#F3F1E7] border border-border/60 dark:border-white/15 flex items-center justify-center px-5 py-4 overflow-hidden">
+                      <img
+                        src={item.logo}
+                        alt={title}
+                        loading="lazy"
+                        className={`w-auto object-contain opacity-90 group-hover:opacity-100 transition-transform duration-300 group-hover:scale-[1.04] ${
+                          item.imgClass || 'max-h-16 max-w-[200px]'
+                        }`}
+                      />
+                    </div>
+                    <div className="mt-4 flex items-center justify-between gap-2 px-1">
+                      <div className="min-w-0">
+                        {tag && (
+                          <div className="text-[11px] font-bold uppercase tracking-wider text-muted">
+                            {tag}
+                          </div>
+                        )}
+                        <div className="text-sm sm:text-base font-bold text-content truncate">
+                          {title}
+                        </div>
+                      </div>
+                      <span className="w-8 h-8 rounded-full bg-body border border-border flex items-center justify-center text-muted group-hover:bg-accent group-hover:border-accent group-hover:text-accent-foreground transition-colors shrink-0">
+                        <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                      </span>
+                    </div>
+                  </motion.a>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 6: Frequently Asked Questions (Accordion) */}
+        {faqs.length > 0 && (
+          <section className="space-y-8 sm:space-y-10" aria-labelledby="faq-heading">
+            <SectionHeading
+              id="faq-heading"
+              badge={t('about_page.faq.badge')}
+              title={t('about_page.faq.title')}
+              subtitle={t('about_page.faq.subtitle')}
+            />
+
+            <div className="max-w-4xl mx-auto space-y-3">
+              {faqs.map((item, idx) => {
+                const isOpen = openFaqIndex === idx;
+                return (
+                  <motion.div
+                    key={idx}
+                    variants={fadeUp}
+                    custom={0.04 * idx}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.15 }}
+                    className={`rounded-2xl border transition-colors ${
+                      isOpen
+                        ? 'bg-card border-accent/60 shadow-sm'
+                        : 'bg-card/80 border-border/90 hover:border-border'
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaqIndex(isOpen ? -1 : idx)}
+                      aria-expanded={isOpen}
+                      className="w-full flex items-center justify-between gap-4 text-left px-5 sm:px-6 py-4 sm:py-5 cursor-pointer focus-ring rounded-2xl"
+                    >
+                      <span className="text-sm sm:text-base font-bold text-content leading-snug">
+                        {item.q}
+                      </span>
+                      <span
+                        className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-all duration-200 ${
+                          isOpen
+                            ? 'bg-accent text-accent-foreground rotate-180'
+                            : 'bg-body border border-border text-muted'
+                        }`}
+                      >
+                        <ChevronDown className="w-4 h-4" aria-hidden="true" />
+                      </span>
+                    </button>
+
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                          className="overflow-hidden"
+                        >
+                          <div className="px-5 sm:px-6 pb-5 text-sm text-muted leading-relaxed border-t border-border/50 mt-1 pt-3.5">
+                            {item.a}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        {/* SECTION 7: Final Call-to-Action Banner — Deep Khiva Evening Architectural Card */}
+        <motion.section
           variants={fadeUp}
-          custom={0.18}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
-          className="lg:col-span-4 relative min-h-[240px] rounded-3xl overflow-hidden border border-border/80 bg-card shadow-md group"
+          className="relative rounded-3xl overflow-hidden bg-[#1A2213] dark:bg-[#1E2716] border border-accent/30 ring-1 ring-inset ring-white/5 px-6 sm:px-12 py-12 sm:py-16 text-center shadow-2xl shadow-black/15 dark:shadow-black/50"
         >
-          <img
-            src="/media/about2.jpg"
-            alt={t('about.photo_pavilions_caption', 'Festival pavilions & craft fair')}
-            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          {/* Delicate Khiva Tile Texture */}
+          <KhivaTilePattern
+            id="about-cta-tile"
+            fullBleed
+            className="pointer-events-none absolute inset-0 w-full h-full text-accent opacity-[0.06]"
           />
+
+          {/* Khiva Ichan Qala Architectural Skyline Drawing along bottom */}
+          <KhivaSkylineDrawing className="absolute inset-x-0 bottom-0 h-44 sm:h-60 text-accent/20 pointer-events-none" />
+
+          {/* Subtle golden top hairline accent */}
           <div
-            className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent pointer-events-none"
+            className="pointer-events-none absolute top-0 inset-x-16 h-px bg-gradient-to-r from-transparent via-accent/60 to-transparent"
             aria-hidden="true"
           />
-          <div className="absolute bottom-4 left-4 right-4">
-            <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-xs font-semibold text-white">
-              {t('about.photo_pavilions_caption', 'Festival pavilions & craft fair')}
+
+          <div className="relative z-10 max-w-2xl mx-auto space-y-5">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent/15 border border-accent/35 text-xs font-bold uppercase tracking-wider text-accent backdrop-blur-sm">
+              <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
+              {t('about_page.cta.eyebrow')}
             </span>
-          </div>
-        </motion.div>
-      </div>
 
-      {/* Highlights & Grand Prize */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="card p-6 bg-gradient-to-br from-primary/10 via-card to-card border border-primary/30">
-          <div className="flex items-center gap-3 mb-4">
-            <Award className="w-8 h-8 text-primary shrink-0" aria-hidden="true" />
-            <h3 className="text-xl font-bold text-content">
-              {t('contents.additional_info.items.prize', 'Asosiy mukofot:')}
-            </h3>
-          </div>
-          <p className="text-2xl font-extrabold text-primary mb-2">
-            {t('contents.additional_info.values.prize', 'Chevrolet Tracker')}
-          </p>
-          <p className="text-xs text-muted">
-            Festivalda "Eng shirin qovun yetishtirgan dehqon" va boshqa bosh nominatsiyalar g'oliblariga topshiriladi.
-          </p>
-        </div>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-tight tracking-tight">
+              {t('about_page.cta.title')}
+            </h2>
 
-        <div className="card p-6 border border-border">
-          <div className="flex items-center gap-3 mb-4">
-            <MapPin className="w-8 h-8 text-secondary shrink-0" aria-hidden="true" />
-            <h3 className="text-xl font-bold text-content">
-              {t('contents.additional_info.items.location', 'Manzil:')}
-            </h3>
+            <p className="text-sm sm:text-base text-white/75 leading-relaxed">
+              {t('about_page.cta.subtitle')}
+            </p>
+
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-3">
+              <Link
+                to="/gallery"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-accent hover:bg-accent-hover text-accent-foreground text-sm font-bold shadow-lg shadow-black/25 transition-all hover:-translate-y-0.5 focus-ring"
+              >
+                <Images className="w-4 h-4" aria-hidden="true" />
+                <span>{t('about_page.cta.gallery_btn')}</span>
+              </Link>
+
+              <Link
+                to="/nomination"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-sm font-bold backdrop-blur-sm transition-all hover:-translate-y-0.5 focus-ring"
+              >
+                <Trophy className="w-4 h-4 text-accent" aria-hidden="true" />
+                <span>{t('about_page.cta.nominations_btn')}</span>
+              </Link>
+
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-sm font-bold backdrop-blur-sm transition-all hover:-translate-y-0.5 focus-ring"
+              >
+                <Mail className="w-4 h-4 text-accent" aria-hidden="true" />
+                <span>{t('about_page.cta.contact_btn')}</span>
+              </Link>
+            </div>
           </div>
-          <p className="text-lg font-bold mb-1 text-content">
-            {t('contents.additional_info.values.location', 'Xiva shahar, Arda Xiva')}
-          </p>
-          <p className="text-xs text-muted">
-            {t('contents.additional_info.values.date', '15-20 Avgust, 2026')} • {t('contents.additional_info.values.time', '10:00 - 22:00')}
-          </p>
+        </motion.section>
         </div>
       </div>
     </div>

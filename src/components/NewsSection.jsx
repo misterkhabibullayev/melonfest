@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import {
@@ -58,17 +58,20 @@ const NewsSkeleton = () => (
   </div>
 );
 
-export const NewsSection = () => {
+export const NewsSection = ({ onInitialLoad }) => {
   const { t, i18n } = useTranslation();
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [retryCount, setRetryCount] = useState(0);
+  const onInitialLoadRef = useRef(onInitialLoad);
+  onInitialLoadRef.current = onInitialLoad;
 
   const loadNews = useCallback(
     async (signal) => {
       setLoading(true);
       setError(null);
+      let loadedImages = [];
       try {
         const data = await fetchNews({
           lang: i18n.language,
@@ -76,13 +79,16 @@ export const NewsSection = () => {
           limit: 4,
           signal,
         });
-        setItems(Array.isArray(data?.items) ? data.items : []);
+        const nextItems = Array.isArray(data?.items) ? data.items : [];
+        setItems(nextItems);
+        loadedImages = nextItems.map((item) => item?.image).filter(Boolean);
       } catch (err) {
         if (err?.name === 'AbortError') return;
         setError(err?.message || 'Failed to load news');
       } finally {
         if (!signal?.aborted) {
           setLoading(false);
+          onInitialLoadRef.current?.(loadedImages);
         }
       }
     },
@@ -207,6 +213,7 @@ export const NewsSection = () => {
                   >
                     <Link
                       to={`/news/${featured.id}`}
+                      state={{ article: featured }}
                       className="group w-full rounded-3xl overflow-hidden bg-card/95 border border-border/80 hover:border-accent/60 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col focus-ring"
                     >
                       {/* 16:9 Featured Cover Image */}
@@ -300,6 +307,7 @@ export const NewsSection = () => {
                     >
                       <Link
                         to={`/news/${item.id}`}
+                        state={{ article: item }}
                         className="group w-full rounded-2xl bg-card/95 border border-border/80 hover:border-accent/60 p-2.5 sm:p-3 flex gap-3.5 sm:gap-4 items-center shadow-sm hover:shadow-md transition-all duration-300 focus-ring"
                       >
                         {/* Exact 1:1 Square Cover Thumbnail */}

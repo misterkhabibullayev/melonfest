@@ -16,6 +16,11 @@ export const siteConfig = {
     start: "Duşanba",
     end: "Juma"
   },
+  // Centralized festival dates — set `exactDate` (or load from backend/admin) when officially announced
+  festivalSchedule: {
+    exactDate: null,
+    hours: "10:00 – 22:00"
+  },
   socials: {
     telegram: "https://t.me/qovunsayli",
     instagram: "https://instagram.com/qovunsayli",
@@ -59,12 +64,6 @@ export const siteConfig = {
     { path: "/contents", titleKey: "navlinks.content" },
     { path: "/nomination", titleKey: "navlinks.nomination" },
     { path: "/contact", titleKey: "navlinks.contact" }
-  ],
-  ticketTiers: [
-    { id: 1, title: "Standard", badgeClass: "bg-body border border-border text-muted", price: 50000 },
-    { id: 2, title: "Premium", badgeClass: "bg-primary/15 text-primary", price: 100000 },
-    { id: 3, title: "VIP", badgeClass: "bg-accent text-accent-foreground", price: 150000 },
-    { id: 4, title: "VVIP", badgeClass: "bg-urgent text-urgent-foreground", price: 200000 }
   ],
   languages: [
     { code: "en", short: "EN", label: "English", flag: "/media/flags/en.svg" },

@@ -3,7 +3,6 @@ import {
   CircleUser,
   LogOut,
   Menu,
-  Ticket,
   User,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -184,14 +183,6 @@ export const Header = () => {
                         >
                           <User className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>{t("ui.profile", "Profil")}</span>
-                        </Link>
-                        <Link
-                          to="/tickets/me"
-                          onClick={() => setIsUserMenuOpen(false)}
-                          className="flex items-center gap-2 px-3 py-2 text-xs font-medium rounded-lg text-muted hover:bg-body hover:text-content transition-colors cursor-pointer"
-                        >
-                          <Ticket className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>{t("ui.my_tickets", "Chiptalarim")}</span>
                         </Link>
                       </div>
                       <div className="pt-1 border-t border-border">

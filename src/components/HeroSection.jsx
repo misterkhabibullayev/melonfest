@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Play, ChevronRight, CalendarDays, Sprout, Ticket } from "lucide-react";
+import { Play, ChevronRight, CalendarDays, Sprout, Sparkles } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
@@ -26,7 +26,7 @@ const heroItem = {
   },
 };
 
-export const HeroSection = () => {
+export const HeroSection = ({ startAnimation = true }) => {
   const { t, i18n } = useTranslation();
   const [isVideoOpen, setIsVideoOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
@@ -46,9 +46,11 @@ export const HeroSection = () => {
     setPhraseIndex(0);
     setDisplayedText("");
     setIsDeleting(false);
-  }, [i18n.language, phrasesKey]);
+  }, [i18n.language, phrasesKey, startAnimation]);
 
   useEffect(() => {
+    if (!startAnimation) return undefined;
+
     const currentPhrase =
       bubblePhrases[phraseIndex % bubblePhrases.length] || "";
 
@@ -84,20 +86,32 @@ export const HeroSection = () => {
     }
 
     return () => clearTimeout(timeoutId);
-  }, [displayedText, isDeleting, phraseIndex, phrasesKey, shouldReduceMotion]);
+  }, [displayedText, isDeleting, phraseIndex, phrasesKey, shouldReduceMotion, startAnimation]);
 
   return (
     <>
       <section className="relative overflow-hidden min-h-[100svh] lg:h-[100svh] lg:min-h-[650px] lg:max-h-[980px] pt-24 pb-28 sm:pb-32 lg:pb-0 flex items-center">
-        {/* Anchored Khiva Ichan Qala architectural line drawing flush on the exact bottom edge of the hero viewport */}
-        <KhivaSkylineDrawing className="absolute inset-x-0 -bottom-4 sm:-bottom-5 lg:-bottom-6 xl:-bottom-7 z-[1] h-[150px] sm:h-[200px] lg:h-[265px] xl:h-[305px] origin-bottom-left scale-[0.88] text-[#5A5430]/42 dark:text-[#F2C14E]/38" />
+        {/* Khiva Ichan Qala architectural line drawing — smoothly faded at bottom into background */}
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+          animate={
+            startAnimation || shouldReduceMotion
+              ? { opacity: 1, y: 0 }
+              : { opacity: 0, y: 18 }
+          }
+          transition={{ duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          className="pointer-events-none absolute -left-14 right-0 sm:left-0 bottom-0 z-[1] h-[210px] sm:h-[250px] lg:h-[285px] xl:h-[320px]"
+          aria-hidden="true"
+        >
+          <KhivaSkylineDrawing className="w-full h-full text-[#5A5430]/45 dark:text-[#F2C14E]/40" />
+        </motion.div>
 
         <div className="container max-w-7xl mx-auto px-4 sm:px-6 relative z-10 h-full flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-12">
           <motion.div
             className="text-left max-w-2xl space-y-5 sm:space-y-6 lg:-mt-28 xl:-mt-32"
             variants={heroContainer}
             initial="hidden"
-            animate="visible"
+            animate={startAnimation || shouldReduceMotion ? "visible" : "hidden"}
           >
             <motion.h1
               variants={heroItem}
@@ -158,7 +172,16 @@ export const HeroSection = () => {
             </motion.div>
           </motion.div>
 
-          <div className="relative shrink-0 w-[300px] sm:w-[370px] lg:w-[min(410px,56vh)] xl:w-[min(465px,61vh)] pb-4 lg:pb-0 lg:self-end lg:mb-2">
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 24, scale: 0.97 }}
+            animate={
+              startAnimation || shouldReduceMotion
+                ? { opacity: 1, y: 0, scale: 1 }
+                : { opacity: 0, y: 24, scale: 0.97 }
+            }
+            transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="relative shrink-0 w-[300px] sm:w-[370px] lg:w-[min(410px,56vh)] xl:w-[min(465px,61vh)] pb-4 lg:pb-0 lg:self-end lg:mb-2"
+          >
             {/* Warm layered sunset/honey shadow-glow centered behind the elder (away from the thought cloud) */}
             <div
               className="pointer-events-none absolute left-[22%] right-[6%] top-[24%] bottom-[8%] rounded-full blur-3xl -z-10 opacity-90 dark:opacity-80"
@@ -204,7 +227,11 @@ export const HeroSection = () => {
             {/* Floating Info Card 1: Festival Date (top-right) */}
             <motion.div
               initial={shouldReduceMotion ? false : { opacity: 0, y: 14, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
+              animate={
+                startAnimation || shouldReduceMotion
+                  ? { opacity: 1, y: 0, scale: 1 }
+                  : { opacity: 0, y: 14, scale: 0.96 }
+              }
               transition={{ duration: 0.55, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
               className="absolute right-0 sm:-right-3 lg:-right-6 top-[10%] sm:top-[12%] z-20"
             >
@@ -226,7 +253,11 @@ export const HeroSection = () => {
             {/* Floating Info Card 2: Melon Varieties (bottom-left) */}
             <motion.div
               initial={shouldReduceMotion ? false : { opacity: 0, y: 14, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
+              animate={
+                startAnimation || shouldReduceMotion
+                  ? { opacity: 1, y: 0, scale: 1 }
+                  : { opacity: 0, y: 14, scale: 0.96 }
+              }
               transition={{ duration: 0.55, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
               className="absolute left-0 sm:-left-6 lg:-left-10 bottom-[22%] sm:bottom-[24%] z-20"
             >
@@ -248,13 +279,17 @@ export const HeroSection = () => {
             {/* Floating Info Card 3: Free Entry (bottom-right) */}
             <motion.div
               initial={shouldReduceMotion ? false : { opacity: 0, y: 14, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
+              animate={
+                startAnimation || shouldReduceMotion
+                  ? { opacity: 1, y: 0, scale: 1 }
+                  : { opacity: 0, y: 14, scale: 0.96 }
+              }
               transition={{ duration: 0.55, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
               className="absolute right-0 sm:-right-3 lg:-right-5 bottom-[7%] sm:bottom-[9%] z-20"
             >
               <div className="hero-float-3 flex items-center gap-2.5 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-2xl bg-card/85 dark:bg-card/80 backdrop-blur-md border border-border/80 shadow-lg shadow-black/5 dark:shadow-black/35">
                 <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-accent/15 border border-accent/30 flex items-center justify-center shrink-0">
-                  <Ticket className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#B87D14] dark:text-accent" aria-hidden="true" />
+                  <Sparkles className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#B87D14] dark:text-accent" aria-hidden="true" />
                 </div>
                 <div className="leading-tight pr-0.5">
                   <div className="text-[11px] sm:text-xs font-extrabold text-content whitespace-nowrap">
@@ -266,7 +301,7 @@ export const HeroSection = () => {
                 </div>
               </div>
             </motion.div>
-          </div>
+          </motion.div>
         </div>
       </section>
 

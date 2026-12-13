@@ -12,7 +12,6 @@ import {
   Mail, 
   MapPin, 
   Compass, 
-  Ticket, 
   User, 
   LogIn, 
   LogOut,

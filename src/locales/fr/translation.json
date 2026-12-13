@@ -332,7 +332,7 @@
       "desc1": "Le « Festival du Melon » est l'un des événements agricoles les plus importants organisés chaque année en Ouzbékistan. Les meilleures variétés de melons cultivées dans tout le pays y sont exposées et récompensées.",
       "festival_info_title": "Informations sur le festival :",
       "location": "Lieu : Ville de Khiva, complexe Arda Khiva",
-      "date": "Date : Juillet – Août",
+      "date": "Période : Juillet – Août (dates exactes annoncées à l’approche du festival)",
       "participants": "Participants : Plus de 200 exploitations agricoles de toutes les régions d'Ouzbékistan",
       "prize": "Fonds de prix : Valeur totale supérieure à 300 millions de soums",
       "desc2": "Le festival propose des dégustations de melons, des ateliers, une foire gastronomique nationale et des programmes culturels.",
@@ -661,5 +661,318 @@
       "title": "Festival du Melon 2023 — Cérémonie d’ouverture",
       "tag": "Ouverture"
     }
+  },
+  "about_page": {
+    "eyebrow": "Khiva antique • Festival international culturel et gastronomique",
+    "title": "À propos du Festival du Melon de Khiva",
+    "subtitle": "Une grande célébration internationale réunissant l'art séculaire de la culture du melon au Khorezm, le patrimoine culturel, l'artisanat et la chaleureuse hospitalité ouzbèke.",
+    "story": {
+      "badge": "Histoire et Patrimoine",
+      "title": "Un doux héritage transmis au fil des siècles",
+      "photo_caption": "Atmosphère festive en plein air au cœur d'Itchan Kala",
+      "timeline_title": "Étapes clés de l'héritage melonier du Khorezm",
+      "timeline": [
+        {
+          "era": "Il y a plus de 3 000 ans",
+          "title": "Origines de la culture au Khorezm",
+          "desc": "Les terres fertiles de l'oasis de l'Amou-Daria et le soleil généreux ont façonné le goût mielleux unique et la longue conservation des melons du Khorezm."
+        },
+        {
+          "era": "Époque de la Route de la Soie",
+          "title": "Un mets prisé dans le monde entier",
+          "desc": "Les chroniques historiques évoquent les melons de Khiva transportés dans des coffres remplis de glace jusqu'aux cours royales lointaines."
+        },
+        {
+          "era": "Tradition vivante",
+          "title": "Renaissance de Qovun Sayli",
+          "desc": "La fête estivale où les cultivateurs partageaient leurs plus belles récoltes s'est transformée en un grand festival national."
+        },
+        {
+          "era": "Aujourd'hui",
+          "title": "Scène culturelle internationale",
+          "desc": "Aujourd'hui, le festival rassemble agriculteurs, artisans, artistes, délégations étrangères et milliers de voyageurs venus du monde entier."
+        }
+      ]
+    },
+    "stats_section": {
+      "title": "Le festival en chiffres",
+      "subtitle": "Un événement en pleine expansion mettant à l'honneur des variétés rares, des maîtres producteurs et des visiteurs internationaux."
+    },
+    "zones": {
+      "badge": "Espaces d'expérience",
+      "title": "Que vous réserve le festival ?",
+      "subtitle": "Des dégustations de melons rares aux concerts en plein air, un programme riche pour tous les publics.",
+      "nomination_link": "Voir les nominations",
+      "items": [
+        {
+          "id": "tasting",
+          "title": "Exposition et dégustation de melons",
+          "desc": "Découvrez plus de 24 variétés rares du Khorezm — Gurvak, Obi Novvot, Kokcha, Shakarpalak — directement dans les pavillons des producteurs."
+        },
+        {
+          "id": "awards",
+          "title": "Concours des producteurs et grands prix",
+          "desc": "Un jury d'experts récompense les récoltes les plus sucrées et remarquables par des distinctions et des prix majeurs."
+        },
+        {
+          "id": "concerts",
+          "title": "Folklore du Khorezm et concerts de gala",
+          "desc": "Danse traditionnelle Lazgi, ensembles folkloriques et grands concerts du soir sous le ciel de Khiva."
+        },
+        {
+          "id": "crafts",
+          "title": "Foire artisanale et gastronomie",
+          "desc": "Céramique de Khiva, sculpture sur bois et broderie accompagnées de spécialités locales comme le Shivit Oshi et le Tukhum Barak."
+        },
+        {
+          "id": "tourism",
+          "title": "Invités internationaux et circuits culturels",
+          "desc": "Visites dédiées d'Itchan Kala et du complexe Arda Khiva pour les délégations, médias et voyageurs internationaux."
+        },
+        {
+          "id": "family",
+          "title": "Loisirs en famille et ateliers",
+          "desc": "Jeux traditionnels, ateliers de sculpture sur melon, espaces photo et animations conviviales pour toute la famille."
+        }
+      ]
+    },
+    "program": {
+      "badge": "Programme du festival",
+      "title": "Programme sur 3 jours de fête",
+      "subtitle": "Chaque journée mêle expositions agricoles, découvertes culinaires, traditions et spectacles vivants.",
+      "date_notice": "Le festival a lieu chaque année en juillet – août. Les dates et horaires exacts seront annoncés à l'approche de l'événement.",
+      "days": [
+        {
+          "tab": "Jour 1",
+          "title": "Ouverture officielle et pavillons régionaux",
+          "summary": "Cérémonie d'inauguration, ouverture des pavillons régionaux, premières dégustations et spectacle d'ouverture.",
+          "slots": [
+            {
+              "time": "Matin",
+              "title": "Ouverture des pavillons et marché aux melons",
+              "desc": "Les agriculteurs du Khorezm et des régions invitées présentent leurs plus belles récoltes dans des pavillons décorés."
+            },
+            {
+              "time": "Après-midi",
+              "title": "Spectacles folkloriques et ateliers d'artisanat",
+              "desc": "Musique traditionnelle, démonstrations de poterie et ateliers ouverts de sculpture sur melon."
+            },
+            {
+              "time": "Soir",
+              "title": "Cérémonie d'ouverture et concert inaugural",
+              "desc": "Grande soirée d'ouverture sur la scène en plein air d'Arda Khiva et d'Itchan Kala."
+            }
+          ]
+        },
+        {
+          "tab": "Jour 2",
+          "title": "Dégustations, concours et gastronomie",
+          "summary": "Évaluations du jury, présentation des variétés rares, cuisine du Khorezm et jeux populaires.",
+          "slots": [
+            {
+              "time": "Matin",
+              "title": "Sélection des nominations et dégustations",
+              "desc": "Spécialistes et visiteurs évaluent la douceur, le parfum et l'authenticité des melons en lice."
+            },
+            {
+              "time": "Après-midi",
+              "title": "Cuisine du Khorezm et jeux populaires",
+              "desc": "Foire culinaire, lutte traditionnelle kurash, funambules et animations familiales."
+            },
+            {
+              "time": "Soir",
+              "title": "Soirée culturelle et concert en direct",
+              "desc": "Performances d'artistes renommés, troupes de danse et spectacle lumineux."
+            }
+          ]
+        },
+        {
+          "tab": "Jour 3",
+          "title": "Remise des prix et gala de clôture",
+          "summary": "Annonce des lauréats, remise du grand prix et soirée de clôture inoubliable.",
+          "slots": [
+            {
+              "time": "Matin",
+              "title": "Marché final et souvenirs artisanaux",
+              "desc": "Dernière occasion d'acheter des melons frais du Khorezm, du melon séché et des objets d'artisanat."
+            },
+            {
+              "time": "Après-midi",
+              "title": "Résultats du jury et rencontres partenaires",
+              "desc": "Clôture des délibérations et rencontres culturelles et touristiques."
+            },
+            {
+              "time": "Soir",
+              "title": "Cérémonie de remise des prix et grand gala",
+              "desc": "Remise des grands prix et diplômes suivie d'un concert final et d'un feu d'artifice."
+            }
+          ]
+        }
+      ]
+    },
+    "venue_partners": {
+      "badge": "Informations clés et partenaires",
+      "title": "Lieu, grand prix et partenaires officiels",
+      "subtitle": "Les informations essentielles pour préparer votre visite et les institutions soutenant le festival.",
+      "prize_label": "Grand Prix",
+      "prize_value": "Chevrolet Tracker",
+      "prize_desc": "Décerné aux grands vainqueurs des catégories phares, dont « Producteur du melon le plus sucré », accompagné de diplômes et récompenses.",
+      "location_label": "Lieu du festival",
+      "location_value": "Khiva — Itchan Kala & Arda Khiva",
+      "location_detail": "Région du Khorezm, Ouzbékistan. Au complexe touristique Arda Khiva et sur les places historiques d'Itchan Kala.",
+      "date_label": "Période",
+      "date_value": "Juillet – Août",
+      "date_note": "Les dates exactes seront annoncées sur notre site officiel et nos réseaux sociaux à l'approche du festival.",
+      "maps_btn": "Ouvrir la carte",
+      "tour_btn": "Visite Khiva 360°",
+      "partners_title": "Organisateurs et partenaires officiels"
+    },
+    "faq": {
+      "badge": "FAQ",
+      "title": "Questions fréquentes",
+      "subtitle": "Réponses utiles sur la visite, la participation et l'organisation de votre séjour.",
+      "items": [
+        {
+          "q": "Quand se déroule le Festival du Melon de Khiva ?",
+          "a": "Le festival a lieu chaque année en pleine saison des récoltes, en juillet – août. Les dates précises sont publiées sur notre site officiel et sur Instagram à l'approche de l'événement."
+        },
+        {
+          "q": "L'accès au festival est-il gratuit ou payant ?",
+          "a": "L’entrée au festival Qovun Sayli est entièrement gratuite pour tous les visiteurs. Aucun billet n’est requis pour les expositions, dégustations, foire artisanale et concerts."
+        },
+        {
+          "q": "Comment se rendre à Khiva et sur les sites du festival ?",
+          "a": "Khiva est facilement accessible via l'aéroport international d'Ourguentch (environ 35 minutes en voiture) ou en train jusqu'à la gare de Khiva."
+        },
+        {
+          "q": "Quelles variétés de melons peut-on déguster ?",
+          "a": "Plus de 24 variétés emblématiques du Khorezm dont Gurvak, Obi Novvot, Kokcha, Shakarpalak, Gulobi, Amiri, Qizilbosh et Xandalak."
+        },
+        {
+          "q": "Comment participer en tant que producteur ou artisan ?",
+          "a": "Les agriculteurs et artisans souhaitant exposer peuvent envoyer leur demande via la page Contact ou joindre directement le comité d'organisation."
+        },
+        {
+          "q": "Est-il possible de devenir sponsor ou partenaire ?",
+          "a": "Oui, des formules Platinum, Gold et Silver sont disponibles pour les marques locales et internationales. Contactez-nous pour en savoir plus."
+        }
+      ]
+    },
+    "cta": {
+      "eyebrow": "Juillet – Août • Khiva vous attend",
+      "title": "Prenez part à la plus douce fête de l'antique Khiva",
+      "subtitle": "Parcourez la galerie photo, découvrez les nominations ou contactez l'équipe d'organisation.",
+      "gallery_btn": "Voir la galerie",
+      "nominations_btn": "Nominations",
+      "contact_btn": "Nous contacter"
+    }
+  },
+  "gallery_page": {
+    "title": "Galerie Photo",
+    "subtitle": "Les plus beaux instants du Festival du Melon de Khiva : expositions de melons rares, pavillons festifs, folklore et moments inoubliables.",
+    "total_photos": "{{count}} photos au total",
+    "showing_count": "{{shown}} sur {{total}} photos affichées",
+    "page_indicator": "Page {{page}} sur {{totalPages}}",
+    "load_more": "Charger plus",
+    "loading_more": "Chargement...",
+    "all_loaded": "Toutes les photos sont chargées",
+    "empty": "Aucune photo disponible dans la galerie pour le moment.",
+    "open_full": "Ouvrir en taille réelle",
+    "download": "Télécharger",
+    "photo_alt": "Photo du Festival du Melon de Khiva #{{id}}"
+  },
+  "news_page": {
+    "title": "Actualités",
+    "subtitle": "Communiqués officiels, temps forts culturels, résultats des concours et récits du Festival du Melon de Khiva.",
+    "all_years": "Toutes les années",
+    "search_placeholder": "Rechercher une actualité...",
+    "clear_search": "Effacer la recherche",
+    "featured_badge": "À la une",
+    "read_time": "{{min}} min de lecture",
+    "views_label": "Vues",
+    "empty_title": "Aucune actualité trouvée",
+    "empty_desc": "Aucun article ne correspond à l'année ou à la recherche sélectionnée.",
+    "reset_filters": "Réinitialiser les filtres",
+    "back_to_news": "Retour aux actualités",
+    "share": "Partager",
+    "copy_link": "Copier le lien",
+    "link_copied": "Lien copié",
+    "photo_gallery_label": "Photos de l'article",
+    "related_title": "Autres actualités récentes",
+    "not_found_title": "Article introuvable",
+    "not_found_desc": "L'actualité recherchée est introuvable ou a été supprimée.",
+    "share_title": "Partager l’article",
+    "share_subtitle": "Envoyez via les réseaux sociaux ou copiez le lien direct",
+    "copy_url_label": "Lien de la page",
+    "native_share": "Partager via d’autres applications",
+    "messages": "Messages",
+    "ig_copied_hint": "Lien copié — collez-le dans Instagram",
+    "edition_label": "Qovun Sayli • Édition Officielle"
+  },
+  "contents_page": {
+    "subtitle": "Guide complet du Festival du Melon de Khiva : sections principales, programme détaillé, participation et informations officielles.",
+    "sections_title": "Sections principales",
+    "details_btn": "Détails",
+    "details_heading": "Points clés",
+    "official_contacts_title": "Contacts du comité d’organisation",
+    "official_contacts_desc": "Contactez nos numéros officiels pour toute question sur le programme ou la participation.",
+    "contact_page_btn": "Page de contact",
+    "date_tba_note": "Les dates exactes seront annoncées à l’approche du festival"
+  },
+  "nominations_page": {
+    "grand_prize_badge": "Grand Prix Suprême",
+    "podium_title": "Prix Automobiles des 1re, 2e et 3e Places",
+    "podium_subtitle": "Véhicules décernés aux producteurs et participants les mieux notés par le jury du festival.",
+    "tiers_title": "Nominations Or, Argent et Bronze",
+    "tiers_subtitle": "Nominations et certificats officiels saluant l’excellence, l’innovation et le savoir-faire traditionnel.",
+    "info_section_title": "Concept Officiel et Fonds de Prix",
+    "participate_cta_title": "Souhaitez-vous participer au concours ?",
+    "participate_cta_desc": "Contactez le comité d’organisation pour soumettre votre candidature ou obtenir les modalités.",
+    "participate_btn": "Contacter et participer",
+    "prize_label": "Récompense"
+  },
+  "contact_page": {
+    "form_title": "Envoyer un message",
+    "form_subtitle": "Une question, une proposition de partenariat ou une demande de participation ? Écrivez-nous.",
+    "topics_label": "Sujet rapide (facultatif)",
+    "topics": [
+      {
+        "label": "Participation",
+        "starter": "Bonjour ! Je souhaite obtenir des informations sur la participation au festival. "
+      },
+      {
+        "label": "Partenariat",
+        "starter": "Bonjour ! J’ai une proposition de partenariat ou de sponsoring. "
+      },
+      {
+        "label": "Programme du festival",
+        "starter": "Bonjour ! J’ai une question concernant le programme et les horaires du festival. "
+      },
+      {
+        "label": "Question générale",
+        "starter": "Bonjour ! "
+      }
+    ],
+    "full_name_placeholder": "Ex. : Aziz Rahimov",
+    "phone_placeholder": "+998 90 123 45 67",
+    "message_placeholder": "Rédigez votre message ici...",
+    "sending": "Envoi en cours...",
+    "success_title": "Message envoyé avec succès !",
+    "success_desc": "Merci ! Notre équipe vous contactera très prochainement au numéro indiqué.",
+    "send_another": "Envoyer un autre message",
+    "error_name": "Veuillez saisir votre nom complet.",
+    "error_phone": "Veuillez saisir un numéro de téléphone valide.",
+    "error_message": "Veuillez écrire un message d’au moins 5 caractères.",
+    "error_network": "Impossible d’envoyer le message. Veuillez réessayer.",
+    "info_title": "Coordonnées officielles",
+    "phones_label": "Téléphones",
+    "map_title": "Lieu du festival sur la carte",
+    "map_subtitle": "Khiva — Complexe touristique Arda Khiva et Itchan Kala",
+    "more_phones": "Autres numéros",
+    "phone_label": "Téléphone",
+    "hours_label": "Horaires",
+    "country_search": "Rechercher un pays ou un indicatif...",
+    "country_picker_title": "Choisir l’indicatif pays",
+    "country_not_found": "Aucun pays trouvé"
   }
 }

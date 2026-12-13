@@ -332,7 +332,7 @@
       "desc1": "\"Melon Festival\" is one of the most important agricultural events held annually in Uzbekistan. During the festival, the finest melon varieties grown across the country are showcased and awarded.",
       "festival_info_title": "Festival Information:",
       "location": "Location: Central City Park, Tashkent",
-      "date": "Date: August 15-18, 2025",
+      "date": "Dates: July – August (exact dates announced closer to the festival)",
       "participants": "Participants: 200+ farming households from all regions of Uzbekistan",
       "prize": "Prize Fund: Total value of 300+ million soums",
       "desc2": "The festival features melon tastings, masterclasses, a national food fair, and cultural programs. Guests will have the opportunity to explore Uzbekistan's rich melon-growing traditions.",
@@ -510,7 +510,7 @@
         "prize": "Main prize:"
       },
       "values": {
-        "date": "August 15-20, 2025",
+        "date": "July – August",
         "time": "10:00 - 22:00",
         "location": "Khiva city, Arda Khiva",
         "visitors": "Expected 5000+ guests",
@@ -661,5 +661,318 @@
       "title": "Qovun Sayli 2023 — Opening Ceremony",
       "tag": "Opening Ceremony"
     }
+  },
+  "about_page": {
+    "eyebrow": "Ancient Khiva • International Cultural & Gastronomic Festival",
+    "title": "About the Khiva Melon Festival",
+    "subtitle": "A flagship international celebration uniting Khorezm's centuries-old melon-growing artistry, living heritage, traditional crafts, and warm Uzbek hospitality.",
+    "story": {
+      "badge": "History & Heritage",
+      "title": "A Sweet Legacy Preserved Across Centuries",
+      "photo_caption": "Festive open-air atmosphere in the heart of Ichan Qala",
+      "timeline_title": "Key Milestones of Khorezm Melon Heritage",
+      "timeline": [
+        {
+          "era": "3,000+ Years Ago",
+          "title": "Origins of Khorezm Melon Cultivation",
+          "desc": "Fertile Amu Darya oasis soils and abundant sunshine shaped the unmistakable honeyed flavor and remarkable shelf life of Khorezm melons."
+        },
+        {
+          "era": "Silk Road Era",
+          "title": "World-Renowned Delicacy",
+          "desc": "Historical chronicles record Khiva melons being packed in ice-lined chests and sent along the Silk Road as prized royal gifts to distant courts."
+        },
+        {
+          "era": "Living Tradition",
+          "title": "Revival of Qovun Sayli",
+          "desc": "The annual summer harvest gathering—where master growers showcase their finest fruit and share traditions—grew into a signature national celebration."
+        },
+        {
+          "era": "Today",
+          "title": "International Cultural Stage",
+          "desc": "Today, the Khiva Melon Festival brings together farmers, artisans, performers, international delegations, and thousands of travelers from around the globe."
+        }
+      ]
+    },
+    "stats_section": {
+      "title": "Festival in Numbers",
+      "subtitle": "An ever-growing celebration of rare melon varieties, master growers, and international guests."
+    },
+    "zones": {
+      "badge": "Experience Zones",
+      "title": "What Awaits You at the Festival?",
+      "subtitle": "From rare melon tastings to open-air concerts, the festival offers unforgettable cultural and culinary experiences for every visitor.",
+      "nomination_link": "Explore Nominations",
+      "items": [
+        {
+          "id": "tasting",
+          "title": "Melon Exhibition & Tastings",
+          "desc": "Taste over 24 rare Khorezm varieties—including Gurvak, Obi Novvot, Kokcha, and Shakarpalak—directly at decorated regional growers' pavilions."
+        },
+        {
+          "id": "awards",
+          "title": "Growers' Competition & Grand Awards",
+          "desc": "An expert jury evaluates the sweetest, rarest, and most impressive harvests, presenting prestigious prizes and grand awards to top farmers."
+        },
+        {
+          "id": "concerts",
+          "title": "Khorezm Folklore & Gala Concerts",
+          "desc": "Live Lazgi dance performances, traditional bakhshi ensembles, and star-studded evening gala concerts beneath Khiva's open sky."
+        },
+        {
+          "id": "crafts",
+          "title": "Artisan Crafts & National Cuisine Fair",
+          "desc": "Handcrafted Khiva ceramics, woodcarving, embroidery, alongside authentic Khorezm delicacies such as Shivit Oshi, Tukhum Barak, and tandoor bread."
+        },
+        {
+          "id": "tourism",
+          "title": "International Guests & Cultural Tours",
+          "desc": "Curated experiences across UNESCO-listed Ichan Qala and the Arda Khiva resort complex for international delegations, media, and travelers."
+        },
+        {
+          "id": "family",
+          "title": "Family Fun & Interactive Workshops",
+          "desc": "Traditional folk games, live melon-carving masterclasses, creative photo zones, and welcoming activities for families and children."
+        }
+      ]
+    },
+    "program": {
+      "badge": "Festival Program",
+      "title": "Three-Day Celebration Schedule",
+      "subtitle": "Each day blends vibrant harvest exhibitions, cultural showcases, culinary discoveries, and live evening performances.",
+      "date_notice": "The festival takes place annually in July – August. Exact dates and hourly schedules will be announced closer to the festival.",
+      "days": [
+        {
+          "tab": "Day 1",
+          "title": "Grand Opening & Regional Pavilions",
+          "summary": "Official ribbon-cutting, unveiling of regional melon pavilions, first tastings, and the opening gala.",
+          "slots": [
+            {
+              "time": "Morning",
+              "title": "Pavilion Unveiling & Melon Fair",
+              "desc": "Growers from across Khorezm and guest regions present their finest harvests in richly decorated pavilions."
+            },
+            {
+              "time": "Afternoon",
+              "title": "Folklore Ensembles & Craft Workshops",
+              "desc": "Open-air folk music, ceramics demonstrations, and live melon-carving masterclasses."
+            },
+            {
+              "time": "Evening",
+              "title": "Official Opening Ceremony & Concert",
+              "desc": "A theatrical opening celebration and live concert at the Arda Khiva and Ichan Qala stage."
+            }
+          ]
+        },
+        {
+          "tab": "Day 2",
+          "title": "Tastings, Competitions & Gastronomy",
+          "summary": "Jury evaluations, rare variety showcases, Khorezm culinary fair, and traditional folk games.",
+          "slots": [
+            {
+              "time": "Morning",
+              "title": "Grand Nomination Judging & Tastings",
+              "desc": "Specialists and visitors evaluate sweetness, aroma, and heritage authenticity across top entries."
+            },
+            {
+              "time": "Afternoon",
+              "title": "Khorezm Culinary Fair & Folk Games",
+              "desc": "Regional gastronomy tastings, traditional wrestling, tightrope performances, and family competitions."
+            },
+            {
+              "time": "Evening",
+              "title": "Cultural Night & Live Stage Show",
+              "desc": "Evening performances by celebrated artists, dance troupes, and festive light displays."
+            }
+          ]
+        },
+        {
+          "tab": "Day 3",
+          "title": "Awards Ceremony & Closing Gala",
+          "summary": "Announcement of festival champions, grand prize presentation, and a memorable closing night.",
+          "slots": [
+            {
+              "time": "Morning",
+              "title": "Final Harvest Market & Souvenirs",
+              "desc": "Last opportunity to purchase fresh Khorezm melons, dried melon delicacies, and artisan souvenirs."
+            },
+            {
+              "time": "Afternoon",
+              "title": "Final Jury Results & Partner Meetings",
+              "desc": "Summarizing nomination outcomes alongside cultural and tourism networking sessions."
+            },
+            {
+              "time": "Evening",
+              "title": "Awards Ceremony & Grand Closing Gala",
+              "desc": "Presentation of grand awards and certificates followed by a festive finale concert and fireworks."
+            }
+          ]
+        }
+      ]
+    },
+    "venue_partners": {
+      "badge": "Key Details & Partners",
+      "title": "Venue, Grand Prize & Official Partners",
+      "subtitle": "Essential details to plan your visit and the official institutions supporting the Khiva Melon Festival.",
+      "prize_label": "Grand Prize",
+      "prize_value": "Chevrolet Tracker",
+      "prize_desc": "Awarded to top winners in premier categories including \"Sweetest Melon Grower\" alongside special diplomas and valuable prizes.",
+      "location_label": "Festival Venue",
+      "location_value": "Khiva — Ichan Qala & Arda Khiva",
+      "location_detail": "Khorezm Region, Uzbekistan. Held across the modern Arda Khiva tourist complex and historic Ichan Qala squares.",
+      "date_label": "Festival Season",
+      "date_value": "July – August",
+      "date_note": "Exact dates will be announced on our official website and social channels as the festival approaches.",
+      "maps_btn": "Open in Maps",
+      "tour_btn": "Khiva 360° Tour",
+      "partners_title": "Official Organizers & Partners"
+    },
+    "faq": {
+      "badge": "FAQ",
+      "title": "Frequently Asked Questions",
+      "subtitle": "Quick answers about visiting, participating, and planning your trip to the festival.",
+      "items": [
+        {
+          "q": "When does the Khiva Melon Festival take place?",
+          "a": "The festival is held every year during peak melon harvest season in July – August. Exact dates and timings are announced closer to the event on our official website and Instagram page."
+        },
+        {
+          "q": "Is admission to the festival free or ticketed?",
+          "a": "Entry to the Qovun Sayli festival is completely free for all visitors. No tickets are required to enjoy the melon exhibitions, tasting pavilions, handicraft fair, and evening gala concerts."
+        },
+        {
+          "q": "How can I reach Khiva and the festival venues?",
+          "a": "Khiva is easily accessible via Urgench International Airport (approx. 35 minutes by car) and the Khiva Railway Station, with direct connections from Tashkent, Samarkand, and Bukhara."
+        },
+        {
+          "q": "Which melon varieties can I taste at the festival?",
+          "a": "Visitors can sample more than 24 iconic Khorezm varieties including Gurvak, Obi Novvot, Kokcha, Shakarpalak, Gulobi, Amiri, Qizilbosh, Xandalak, and Kirmon."
+        },
+        {
+          "q": "How can farmers or artisans participate with a pavilion?",
+          "a": "Growers, agricultural enterprises, and craftspeople wishing to exhibit can submit an inquiry via the Contact page or reach out directly to the organizing committee."
+        },
+        {
+          "q": "Are sponsorship and partnership opportunities available?",
+          "a": "Yes. Local and international organizations can partner with the festival under Platinum, Gold, and Silver sponsorship packages. Contact our team for tailored options."
+        }
+      ]
+    },
+    "cta": {
+      "eyebrow": "July – August • Khiva Awaits You",
+      "title": "Be Part of Ancient Khiva's Sweetest Celebration",
+      "subtitle": "Browse moments from past festivals, explore premier nominations, or reach out to the organizing team.",
+      "gallery_btn": "View Gallery",
+      "nominations_btn": "Nominations",
+      "contact_btn": "Contact Us"
+    }
+  },
+  "gallery_page": {
+    "title": "Photo Gallery",
+    "subtitle": "Vibrant photo highlights from the Khiva Melon Festival—rare melon showcases, lively pavilions, folk performances, and unforgettable moments.",
+    "total_photos": "{{count}} photos in total",
+    "showing_count": "Showing {{shown}} of {{total}} photos",
+    "page_indicator": "Page {{page}} of {{totalPages}}",
+    "load_more": "Load More",
+    "loading_more": "Loading...",
+    "all_loaded": "All photos loaded",
+    "empty": "No photos available in the gallery yet.",
+    "open_full": "Open full size",
+    "download": "Download",
+    "photo_alt": "Khiva Melon Festival photo #{{id}}"
+  },
+  "news_page": {
+    "title": "News & Updates",
+    "subtitle": "Official press releases, cultural highlights, award announcements, and stories from the Khiva Melon Festival.",
+    "all_years": "All years",
+    "search_placeholder": "Search news...",
+    "clear_search": "Clear search",
+    "featured_badge": "Featured Story",
+    "read_time": "{{min}} min read",
+    "views_label": "Views",
+    "empty_title": "No news found",
+    "empty_desc": "There are no articles matching the selected year or search query.",
+    "reset_filters": "Reset filters",
+    "back_to_news": "Back to all news",
+    "share": "Share",
+    "copy_link": "Copy link",
+    "link_copied": "Link copied",
+    "photo_gallery_label": "Article photos",
+    "related_title": "More Latest News",
+    "not_found_title": "Article not found",
+    "not_found_desc": "The news article you are looking for could not be found.",
+    "share_title": "Share Article",
+    "share_subtitle": "Send via social networks or copy the direct link",
+    "copy_url_label": "Page link",
+    "native_share": "Share via other apps",
+    "messages": "Messages",
+    "ig_copied_hint": "Link copied — paste it in Instagram",
+    "edition_label": "Qovun Sayli • Official Dispatch"
+  },
+  "contents_page": {
+    "subtitle": "Complete guide to the Khiva Melon Festival: main sections, program highlights, participation details, and official information.",
+    "sections_title": "Main Sections",
+    "details_btn": "Details",
+    "details_heading": "Key Details",
+    "official_contacts_title": "Organizing Committee Contacts",
+    "official_contacts_desc": "Reach out via official numbers for festival schedule, pavilion participation, or partnership inquiries.",
+    "contact_page_btn": "Contact Page",
+    "date_tba_note": "Exact dates will be announced closer to the festival"
+  },
+  "nominations_page": {
+    "grand_prize_badge": "Premier Grand Prize",
+    "podium_title": "1st, 2nd & 3rd Place Vehicle Awards",
+    "podium_subtitle": "Special automobile prizes awarded to top-scoring farmers and participants selected by the festival jury.",
+    "tiers_title": "Gold, Silver & Bronze Nominations",
+    "tiers_subtitle": "Official nominations and certificates honoring excellence, innovation, and traditional melon-growing mastery.",
+    "info_section_title": "Official Concept & Prize Fund",
+    "participate_cta_title": "Want to Compete in the Festival?",
+    "participate_cta_desc": "Contact the organizing committee to apply for nominations or learn full participation guidelines.",
+    "participate_btn": "Contact & Participate",
+    "prize_label": "Award"
+  },
+  "contact_page": {
+    "form_title": "Send a Message",
+    "form_subtitle": "Have a question, partnership proposal, or want to participate? Leave us a message.",
+    "topics_label": "Quick topic (optional)",
+    "topics": [
+      {
+        "label": "Participation",
+        "starter": "Hello! I would like to learn more about participating in the festival. "
+      },
+      {
+        "label": "Partnership",
+        "starter": "Hello! I have a partnership / sponsorship proposal for the festival. "
+      },
+      {
+        "label": "Festival program",
+        "starter": "Hello! I have a question regarding the festival program and schedule. "
+      },
+      {
+        "label": "General",
+        "starter": "Hello! "
+      }
+    ],
+    "full_name_placeholder": "e.g. Aziz Rahimov",
+    "phone_placeholder": "+998 90 123 45 67",
+    "message_placeholder": "Write your message here...",
+    "sending": "Sending...",
+    "success_title": "Message sent successfully!",
+    "success_desc": "Thank you! Our organizing team will contact you shortly on the phone number provided.",
+    "send_another": "Send another message",
+    "error_name": "Please enter your full name.",
+    "error_phone": "Please enter a valid phone number.",
+    "error_message": "Please write a message of at least 5 characters.",
+    "error_network": "Unable to send your message right now. Please try again.",
+    "info_title": "Official Contact Information",
+    "phones_label": "Phone Numbers",
+    "map_title": "Festival Venue on the Map",
+    "map_subtitle": "Khiva — Arda Khiva Tourist Complex & Ichan Qala",
+    "more_phones": "More numbers",
+    "phone_label": "Phone",
+    "hours_label": "Working hours",
+    "country_search": "Search country or dial code...",
+    "country_picker_title": "Select country code",
+    "country_not_found": "No country found"
   }
 }

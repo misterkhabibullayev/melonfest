@@ -11,7 +11,7 @@ const statIcons = {
   4: ShoppingCart,
 };
 
-const CountUpNumber = ({ value }) => {
+const CountUpNumber = ({ value, startAnimation = true }) => {
   const target = parseInt(String(value).replace(/\D/g, ''), 10) || 0;
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.35 });
@@ -21,7 +21,7 @@ const CountUpNumber = ({ value }) => {
   );
 
   useEffect(() => {
-    if (!isInView) return;
+    if (!startAnimation || !isInView) return;
     if (shouldReduceMotion) {
       setDisplayValue(target);
       return;
@@ -43,13 +43,15 @@ const CountUpNumber = ({ value }) => {
 
     frameId = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(frameId);
-  }, [isInView, target, shouldReduceMotion]);
+  }, [isInView, startAnimation, target, shouldReduceMotion]);
 
   return <span ref={ref}>{displayValue}</span>;
 };
 
-export const HeroStats = () => {
+export const HeroStats = ({ startAnimation = true }) => {
   const { t } = useTranslation();
+  const cardRef = useRef(null);
+  const isCardInView = useInView(cardRef, { once: true, amount: 0.3 });
 
   return (
     <div className="relative z-20 py-4 sm:py-6">
@@ -76,9 +78,13 @@ export const HeroStats = () => {
       {/* Floating 4-Column Statistics Bridge Card */}
       <div className="container max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
         <motion.div
+          ref={cardRef}
           initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
+          animate={
+            startAnimation && isCardInView
+              ? { opacity: 1, y: 0 }
+              : { opacity: 0, y: 20 }
+          }
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           className="rounded-3xl bg-card/95 backdrop-blur-xl border border-border/90 shadow-xl shadow-black/[0.06] dark:shadow-black/40 p-4 sm:p-5 lg:py-6 lg:px-3"
         >
@@ -107,7 +113,10 @@ export const HeroStats = () => {
                   <div className="min-w-0">
                     <div className="inline-flex items-start font-extrabold tracking-tight leading-none">
                       <span className="text-xl sm:text-2xl lg:text-[28px] text-content tabular-nums">
-                        <CountUpNumber value={stat.value} />
+                        <CountUpNumber
+                          value={stat.value}
+                          startAnimation={startAnimation}
+                        />
                       </span>
                       <span className="text-sm sm:text-base font-extrabold text-accent ml-0.5 -mt-0.5">
                         +

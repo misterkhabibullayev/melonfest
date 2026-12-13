@@ -10,12 +10,18 @@ export const KhivaSkylineDrawing = ({ className = '' }) => {
   return (
     <div
       className={`pointer-events-none select-none ${className}`}
+      style={{
+        maskImage:
+          'linear-gradient(to bottom, black 0%, black 50%, rgba(0, 0, 0, 0.55) 76%, transparent 100%)',
+        WebkitMaskImage:
+          'linear-gradient(to bottom, black 0%, black 50%, rgba(0, 0, 0, 0.55) 76%, transparent 100%)',
+      }}
       aria-hidden="true"
     >
       <svg
         viewBox="0 0 1440 310"
         fill="none"
-        preserveAspectRatio="xMinYMax meet"
+        preserveAspectRatio="xMinYMax slice"
         xmlns="http://www.w3.org/2000/svg"
         className="w-full h-full block"
       >
@@ -373,7 +379,7 @@ export const KhivaSkylineDrawing = ({ className = '' }) => {
             strokeWidth="1.1"
           />
 
-          {/* ================= 8. SUBTLE CELESTIAL ACCENTS & HORIZON BASELINE ================= */}
+          {/* ================= 8. SUBTLE CELESTIAL ACCENTS ================= */}
           <g strokeWidth="0.95" opacity="0.58">
             <path d="M278 82 V96 M271 89 H285" />
             <path d="M482 72 V84 M476 78 H488" />
@@ -381,10 +387,6 @@ export const KhivaSkylineDrawing = ({ className = '' }) => {
             <circle cx="412" cy="58" r="1.5" fill="currentColor" stroke="none" />
             <circle cx="556" cy="44" r="1.4" fill="currentColor" stroke="none" />
           </g>
-
-          {/* Ground architectural drafting horizon lines — flush at very bottom */}
-          <line x1="0" y1="308" x2="1440" y2="308" strokeWidth="1.45" />
-          <line x1="0" y1="303" x2="1440" y2="303" strokeWidth="0.6" opacity="0.45" />
         </g>
       </svg>
     </div>

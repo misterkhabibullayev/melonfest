@@ -197,16 +197,6 @@ export const ProfilePage = () => {
           </div>
         </div>
 
-        <div className="space-y-3">
-          <Link
-            to="/tickets/me"
-            className="card p-4 flex flex-row items-center justify-between hover:border-primary/40 text-sm font-semibold focus-ring"
-          >
-            <span>{t('ui.my_tickets', 'Mening chiptalarim')}</span>
-            <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-
         <button
           onClick={() => {
             logoutUser();

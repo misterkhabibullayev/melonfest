@@ -109,25 +109,34 @@ export const formatNewsDate = (isoString, i18nLang = 'en') => {
 };
 
 /**
- * Fetches paginated news list from the Qovun Sayli backend.
+ * Fetches news list from the Qovun Sayli backend.
+ * Only appends query parameters that are explicitly provided.
  */
 export const fetchNews = async ({
   lang = 'en',
-  page = 1,
-  limit = 4,
+  page,
+  limit,
   year,
   signal,
 } = {}) => {
   const apiLang = toApiLang(lang);
-  const params = new URLSearchParams({
-    page: String(page),
-    limit: String(limit),
-  });
+  const params = new URLSearchParams();
+  if (page !== undefined && page !== null) {
+    params.set('page', String(page));
+  }
+  if (limit !== undefined && limit !== null) {
+    params.set('limit', String(limit));
+  }
   if (year) {
     params.set('year', String(year));
   }
 
-  const res = await fetch(`${API_BASE_URL}/${apiLang}/news?${params.toString()}`, {
+  const qs = params.toString();
+  const url = qs
+    ? `${API_BASE_URL}/${apiLang}/news?${qs}`
+    : `${API_BASE_URL}/${apiLang}/news`;
+
+  const res = await fetch(url, {
     method: 'GET',
     headers: { Accept: 'application/json' },
     signal,
@@ -138,6 +147,147 @@ export const fetchNews = async ({
   }
 
   return res.json();
+};
+
+/**
+ * Safely sanitizes rich backend HTML descriptions and removes inline color/font styles
+ * so articles look clean in both Light and Dark themes.
+ */
+export const sanitizeNewsHtml = (html = '') => {
+  if (!html) return '';
+  if (typeof window === 'undefined' || typeof DOMParser === 'undefined') {
+    return String(html).replace(/<script[\s\S]*?<\/script>/gi, '');
+  }
+
+  const doc = new DOMParser().parseFromString(String(html), 'text/html');
+  const blockedTags = [
+    'script',
+    'style',
+    'iframe',
+    'object',
+    'embed',
+    'form',
+    'input',
+    'button',
+    'textarea',
+    'select',
+    'meta',
+    'link',
+  ];
+
+  blockedTags.forEach((tag) => {
+    doc.body.querySelectorAll(tag).forEach((el) => el.remove());
+  });
+
+  doc.body.querySelectorAll('*').forEach((el) => {
+    Array.from(el.attributes).forEach((attr) => {
+      const name = attr.name.toLowerCase();
+      const value = attr.value || '';
+      if (
+        name.startsWith('on') ||
+        name === 'style' ||
+        name === 'class' ||
+        name === 'bgcolor' ||
+        name === 'color' ||
+        name === 'face'
+      ) {
+        el.removeAttribute(attr.name);
+        return;
+      }
+      if (
+        (name === 'href' || name === 'src') &&
+        /^\s*(javascript|vbscript|data):/i.test(value)
+      ) {
+        el.removeAttribute(attr.name);
+      }
+    });
+
+    if (el.tagName === 'A' && el.getAttribute('href')) {
+      el.setAttribute('target', '_blank');
+      el.setAttribute('rel', 'noopener noreferrer');
+    }
+  });
+
+  return doc.body.innerHTML;
+};
+
+/**
+ * Estimates reading time in minutes from plain text.
+ */
+export const estimateReadingMinutes = (text = '') => {
+  const words = String(text || '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+  return Math.max(1, Math.round(words / 180));
+};
+
+/**
+ * Fetches a single news article by ID, with automatic fallback to full news list lookup.
+ */
+export const fetchNewsById = async ({ lang = 'en', id, signal } = {}) => {
+  const apiLang = toApiLang(lang);
+
+  try {
+    const res = await fetch(`${API_BASE_URL}/${apiLang}/news/${encodeURIComponent(id)}`, {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+      signal,
+    });
+    if (res.ok) {
+      const payload = await res.json();
+      const candidate = payload?.item || payload?.data || payload;
+      if (candidate && (candidate.id !== undefined || candidate[apiLang] || candidate.uz || candidate.en)) {
+        return candidate;
+      }
+    }
+  } catch (err) {
+    if (err?.name === 'AbortError') throw err;
+  }
+
+  // Fallback: lookup from clean GET /api/{lang}/news list
+  const allData = await fetchNews({ lang, signal });
+  const items = Array.isArray(allData?.items) ? allData.items : Array.isArray(allData) ? allData : [];
+  const found = items.find((item) => String(item.id) === String(id));
+  if (found) return found;
+
+  throw new Error('News article not found');
+};
+
+/**
+ * Sends a Contact Us message to the Qovun Sayli backend (saved to DB + forwarded to Telegram).
+ * POST /api/:lang/contacts — { full_name, phone, message }
+ */
+export const sendContactMessage = async ({
+  lang = 'uz',
+  full_name,
+  phone,
+  message,
+  signal,
+} = {}) => {
+  const apiLang = toApiLang(lang);
+  const res = await fetch(`${API_BASE_URL}/${apiLang}/contacts`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify({
+      full_name: String(full_name || '').trim(),
+      phone: String(phone || '').trim(),
+      message: String(message || '').trim(),
+    }),
+    signal,
+  });
+
+  const payload = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(
+      payload?.error || payload?.message || `Contact request failed (${res.status})`
+    );
+  }
+
+  return payload;
 };
 
 /**

@@ -237,9 +237,9 @@ export const Footer = () => {
               {t('footer.festival_links', 'Festival')}
             </h3>
             <ul className="space-y-3">
-              <FooterLink to="/tickets">{t('ui.tickets', 'Tickets')}</FooterLink>
               <FooterLink to="/nomination">{t('navlinks.nomination')}</FooterLink>
               <FooterLink to="/news">{t('navlinks.news')}</FooterLink>
+              <FooterLink to="/contact">{t('navlinks.contact')}</FooterLink>
               <li>
                 <a
                   href={siteConfig.khiva_360}
