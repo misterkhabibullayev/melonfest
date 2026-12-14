@@ -920,6 +920,9 @@
     "date_tba_note": "Les dates exactes seront annoncées à l’approche du festival"
   },
   "nominations_page": {
+    "announcement_badge": "5 août",
+    "announcement_title": "Les nominations seront annoncées le 5 août par les membres de la commission",
+    "announcement_subtitle": "La liste officielle des grands prix et nominations sera publiée sur cette page dès sa validation.",
     "grand_prize_badge": "Grand Prix Suprême",
     "podium_title": "Prix Automobiles des 1re, 2e et 3e Places",
     "podium_subtitle": "Véhicules décernés aux producteurs et participants les mieux notés par le jury du festival.",

@@ -84,7 +84,7 @@ export const UsefulLinksSection = () => {
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.2 }}
-                className="group relative flex flex-col rounded-[24px] bg-card border border-border/90 hover:border-primary/45 dark:hover:border-accent/45 shadow-sm hover:shadow-xl hover:shadow-black/[0.07] dark:hover:shadow-black/45 p-4 sm:p-5 transition-all duration-300 hover:-translate-y-1 focus-ring overflow-hidden"
+                className="group relative flex flex-col rounded-[24px] bg-card shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)] dark:shadow-[0_6px_28px_-6px_rgba(0,0,0,0.45)] hover:shadow-xl hover:shadow-black/[0.07] dark:hover:shadow-black/55 p-4 sm:p-5 transition-all duration-300 hover:-translate-y-1 focus-ring overflow-hidden"
               >
                 {/* Warm Ivory Logo Stage — guarantees crisp contrast in both Light & Dark mode */}
                 <div className="relative h-32 sm:h-36 w-full rounded-[16px] bg-[#FAF8F0] dark:bg-[#F3F1E7] border border-border/60 dark:border-white/15 flex items-center justify-center px-6 py-5 overflow-hidden">

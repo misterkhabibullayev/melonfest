@@ -920,6 +920,9 @@
     "date_tba_note": "Exact dates will be announced closer to the festival"
   },
   "nominations_page": {
+    "announcement_badge": "August 5",
+    "announcement_title": "Nominations will be announced on August 5 by the committee members",
+    "announcement_subtitle": "The official list of main prizes and nominations will be published on this page once finalized.",
     "grand_prize_badge": "Premier Grand Prize",
     "podium_title": "1st, 2nd & 3rd Place Vehicle Awards",
     "podium_subtitle": "Special automobile prizes awarded to top-scoring farmers and participants selected by the festival jury.",

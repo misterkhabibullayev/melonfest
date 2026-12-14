@@ -205,7 +205,7 @@ export const ContactSection = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.15 }}
-          className="relative rounded-[28px] sm:rounded-[32px] overflow-hidden border border-border/90 dark:border-white/10 bg-card shadow-2xl shadow-black/[0.08] dark:shadow-black/55 lg:min-h-[600px] lg:flex lg:items-center"
+          className="relative rounded-[28px] sm:rounded-[32px] overflow-hidden bg-card shadow-2xl shadow-black/[0.08] dark:shadow-black/55 lg:min-h-[600px] lg:flex lg:items-center"
         >
           {/* Interactive Map Canvas */}
           <div className="relative w-full h-[340px] sm:h-[400px] lg:absolute lg:inset-0 lg:h-full bg-[#1a2216] overflow-hidden">
@@ -268,7 +268,7 @@ export const ContactSection = () => {
             viewport={{ once: true, amount: 0.2 }}
             className="relative z-20 -mt-7 mx-3 mb-3 sm:-mt-8 sm:mx-5 sm:mb-5 lg:mt-6 lg:mb-6 lg:ml-6 xl:ml-8 lg:mr-0 lg:w-[440px] xl:w-[468px] shrink-0"
           >
-            <div className="relative rounded-[24px] bg-card/95 dark:bg-[#182011]/92 backdrop-blur-xl border border-border/90 dark:border-white/12 shadow-[0_24px_56px_-16px_rgba(20,24,15,0.28)] dark:shadow-[0_24px_56px_-12px_rgba(0,0,0,0.72)] overflow-hidden">
+            <div className="relative rounded-[24px] bg-card/95 dark:bg-[#182011]/92 backdrop-blur-xl shadow-[0_24px_56px_-16px_rgba(20,24,15,0.28)] dark:shadow-[0_24px_56px_-12px_rgba(0,0,0,0.72)] overflow-hidden">
               {/* Subtle Corner Girih Watermark */}
               <GirihPattern
                 id="contact-card-girih"

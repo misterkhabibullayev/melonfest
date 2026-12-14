@@ -28,7 +28,7 @@ const FALLBACK_IMG = '/media/about1.jpg';
 
 const NewsSkeleton = () => (
   <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6 items-stretch animate-pulse">
-    <div className="rounded-3xl bg-card border border-border/80 overflow-hidden flex flex-col">
+    <div className="rounded-3xl bg-card shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)] dark:shadow-[0_6px_28px_-6px_rgba(0,0,0,0.45)] overflow-hidden flex flex-col">
       <div className="aspect-video w-full bg-border/40" />
       <div className="p-5 sm:p-6 space-y-3 flex-1">
         <div className="h-5 w-4/5 rounded-lg bg-border/50" />
@@ -44,7 +44,7 @@ const NewsSkeleton = () => (
       {[0, 1, 2].map((idx) => (
         <div
           key={idx}
-          className="flex-1 rounded-2xl bg-card border border-border/80 p-2.5 sm:p-3 flex gap-3.5 sm:gap-4 items-center"
+          className="flex-1 rounded-2xl bg-card shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)] dark:shadow-[0_6px_28px_-6px_rgba(0,0,0,0.45)] p-2.5 sm:p-3 flex gap-3.5 sm:gap-4 items-center"
         >
           <div className="w-24 h-24 sm:w-28 sm:h-28 lg:w-32 lg:h-32 xl:w-[136px] xl:h-[136px] aspect-square rounded-xl bg-border/40 shrink-0" />
           <div className="flex-1 pr-2 space-y-2">
@@ -171,7 +171,7 @@ export const NewsSection = ({ onInitialLoad }) => {
 
         {/* Error State */}
         {!loading && error && (
-          <div className="max-w-lg mx-auto rounded-3xl bg-card border border-border p-8 text-center space-y-4 shadow-sm">
+          <div className="max-w-lg mx-auto rounded-3xl bg-card p-8 text-center space-y-4 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)] dark:shadow-[0_6px_28px_-6px_rgba(0,0,0,0.45)]">
             <p className="text-sm sm:text-base text-muted">
               {t('ui.news_error', 'Unable to load latest news right now.')}
             </p>
@@ -214,7 +214,7 @@ export const NewsSection = ({ onInitialLoad }) => {
                     <Link
                       to={`/news/${featured.id}`}
                       state={{ article: featured }}
-                      className="group w-full rounded-3xl overflow-hidden bg-card/95 border border-border/80 hover:border-accent/60 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col focus-ring"
+                      className="group w-full rounded-3xl overflow-hidden bg-card/95 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col focus-ring"
                     >
                       {/* 16:9 Featured Cover Image */}
                       <div className="relative aspect-video w-full overflow-hidden bg-body shrink-0">
@@ -308,7 +308,7 @@ export const NewsSection = ({ onInitialLoad }) => {
                       <Link
                         to={`/news/${item.id}`}
                         state={{ article: item }}
-                        className="group w-full rounded-2xl bg-card/95 border border-border/80 hover:border-accent/60 p-2.5 sm:p-3 flex gap-3.5 sm:gap-4 items-center shadow-sm hover:shadow-md transition-all duration-300 focus-ring"
+                        className="group w-full rounded-2xl bg-card/95 p-2.5 sm:p-3 flex gap-3.5 sm:gap-4 items-center shadow-sm hover:shadow-md transition-all duration-300 focus-ring"
                       >
                         {/* Exact 1:1 Square Cover Thumbnail */}
                         <div className="w-24 h-24 sm:w-28 sm:h-28 lg:w-32 lg:h-32 xl:w-[136px] xl:h-[136px] aspect-square rounded-xl overflow-hidden bg-body shrink-0 relative">

@@ -270,7 +270,7 @@ export const Footer = () => {
             viewport={{ once: true, amount: 0.15 }}
             className="sm:col-span-2 lg:col-span-4"
           >
-            <div className="rounded-[22px] bg-card/80 dark:bg-white/[0.035] backdrop-blur-md border border-[#E2D2A3]/90 dark:border-white/[0.09] shadow-sm dark:shadow-none p-5 sm:p-6 space-y-4">
+            <div className="rounded-[22px] bg-card/80 dark:bg-white/[0.035] backdrop-blur-md shadow-sm dark:shadow-none p-5 sm:p-6 space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-primary dark:text-[#F2C14E]">
                   {t('contact.title', 'Contact Us')}
@@ -362,13 +362,13 @@ export const Footer = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Limon.uz"
-              className="inline-flex items-center px-3 py-1.5 rounded-lg bg-[#161C11] hover:bg-[#1E2617] dark:bg-white/[0.07] dark:hover:bg-white/[0.12] border border-[#2B3320]/15 dark:border-white/12 shadow-xs transition-all duration-200 hover:-translate-y-0.5 focus-ring"
+              className="inline-flex items-center rounded-md focus-ring"
             >
               <img
                 src="/media/logo/limon.webp"
                 alt="Limon.uz"
                 loading="lazy"
-                className="h-5 sm:h-[22px] w-auto object-contain block"
+                className="h-7 sm:h-8 w-auto object-contain block drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]"
               />
             </a>
             {devSuffix && <span className="font-medium">{devSuffix}</span>}

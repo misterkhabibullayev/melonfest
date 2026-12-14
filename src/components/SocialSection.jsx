@@ -43,7 +43,7 @@ export const SocialSection = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
-          className="relative rounded-[32px] bg-gradient-to-br from-[#FFFDF6] via-[#FDF3D7] to-[#F7E3B5] dark:from-[#1E1C14] dark:via-[#252014] dark:to-[#17150F] border border-[#E7D4A3]/80 dark:border-accent/25 shadow-xl shadow-black/[0.06] dark:shadow-black/50 px-6 py-10 sm:px-10 sm:py-12 lg:px-14 lg:py-14 overflow-hidden"
+          className="relative rounded-[32px] bg-gradient-to-br from-[#FFFDF6] via-[#FDF3D7] to-[#F7E3B5] dark:from-[#1E1C14] dark:via-[#252014] dark:to-[#17150F] shadow-xl shadow-black/[0.06] dark:shadow-black/50 px-6 py-10 sm:px-10 sm:py-12 lg:px-14 lg:py-14 overflow-hidden"
         >
           {/* Subtle Khiva Tile Watermark across Card */}
           <KhivaTilePattern

@@ -920,6 +920,9 @@
     "date_tba_note": "Las fechas exactas se anunciarán al acercarse el festival"
   },
   "nominations_page": {
+    "announcement_badge": "5 de agosto",
+    "announcement_title": "Las nominaciones serán anunciadas el 5 de agosto por los miembros de la comisión",
+    "announcement_subtitle": "La lista oficial de premios principales y nominaciones se publicará en esta página una vez aprobada.",
     "grand_prize_badge": "Gran Premio Principal",
     "podium_title": "Premios Automovilísticos de 1.º, 2.º y 3.º Lugar",
     "podium_subtitle": "Vehículos especiales otorgados a los agricultores y participantes mejor evaluados por el jurado.",

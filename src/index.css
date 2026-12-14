@@ -117,9 +117,8 @@ html.grayscale-mode :fullscreen {
     flex-direction: column;
     border-radius: var(--primitive-radius-lg);
     background-color: var(--card);
-    border: 1px solid var(--border);
     box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
-    transition: transform var(--primitive-duration-normal) ease, border-color var(--primitive-duration-normal) ease, box-shadow var(--primitive-duration-normal) ease;
+    transition: transform var(--primitive-duration-normal) ease, box-shadow var(--primitive-duration-normal) ease;
   }
 
   .button-primary {
@@ -227,19 +226,35 @@ html.grayscale-mode :fullscreen {
   outline-offset: 2px;
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
+/* Slim transparent scrollbar for inner scrollable menus/modals */
+*::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+  background: transparent;
 }
-::-webkit-scrollbar-track {
-  background: rgb(var(--border-rgb) / 0.35);
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-corner {
+  background: transparent;
 }
-::-webkit-scrollbar-thumb {
-  background: rgb(var(--primary-rgb) / 0.4);
-  border-radius: 4px;
+*::-webkit-scrollbar-thumb {
+  background: rgb(var(--primary-rgb) / 0.28);
+  border-radius: 9999px;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: rgb(var(--primary-rgb) / 0.75);
+*::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--primary-rgb) / 0.6);
+}
+
+/* Hide native root scrollbar (0px layout space; replaced by floating OverlayScrollbar) */
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 /* Custom Video Player Range Sliders */

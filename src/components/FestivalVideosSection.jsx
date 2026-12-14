@@ -172,7 +172,7 @@ export const FestivalVideosSection = () => {
                     type="button"
                     onClick={() => setActiveVideo(video)}
                     aria-label={title}
-                    className="group relative w-full text-left rounded-3xl overflow-hidden border border-border/80 hover:border-accent/65 bg-card shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer focus-ring block"
+                    className="group relative w-full text-left rounded-3xl overflow-hidden bg-card shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer focus-ring block"
                   >
                     <div className="relative aspect-video w-full overflow-hidden bg-black">
                       <VideoPosterImage

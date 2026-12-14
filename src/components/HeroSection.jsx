@@ -91,20 +91,13 @@ export const HeroSection = ({ startAnimation = true }) => {
   return (
     <>
       <section className="relative overflow-hidden min-h-[100svh] lg:h-[100svh] lg:min-h-[650px] lg:max-h-[980px] pt-24 pb-28 sm:pb-32 lg:pb-0 flex items-center">
-        {/* Khiva Ichan Qala architectural line drawing — smoothly faded at bottom into background */}
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
-          animate={
-            startAnimation || shouldReduceMotion
-              ? { opacity: 1, y: 0 }
-              : { opacity: 0, y: 18 }
-          }
-          transition={{ duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+        {/* Khiva Ichan Qala architectural line drawing — pixel-locked with HomePreloader for a seamless reveal */}
+        <div
           className="pointer-events-none absolute -left-14 right-0 sm:left-0 bottom-0 z-[1] lg:flex lg:justify-center"
           aria-hidden="true"
         >
           <KhivaSkylineDrawing className="w-full lg:max-w-[1440px] text-[#5A5430]/45 dark:text-[#F2C14E]/40" />
-        </motion.div>
+        </div>
 
         <div className="container max-w-7xl mx-auto px-4 sm:px-6 relative z-10 h-full flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-12">
           <motion.div
@@ -235,7 +228,7 @@ export const HeroSection = ({ startAnimation = true }) => {
               transition={{ duration: 0.55, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
               className="absolute right-0 sm:-right-3 lg:-right-6 top-[10%] sm:top-[12%] z-20"
             >
-              <div className="hero-float-1 flex items-center gap-2.5 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-2xl bg-card/85 dark:bg-card/80 backdrop-blur-md border border-border/80 shadow-lg shadow-black/5 dark:shadow-black/35">
+              <div className="hero-float-1 flex items-center gap-2.5 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-2xl bg-card/85 dark:bg-card/80 backdrop-blur-md shadow-lg shadow-black/5 dark:shadow-black/35">
                 <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-accent/15 border border-accent/30 flex items-center justify-center shrink-0">
                   <CalendarDays className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#B87D14] dark:text-accent" aria-hidden="true" />
                 </div>
@@ -261,7 +254,7 @@ export const HeroSection = ({ startAnimation = true }) => {
               transition={{ duration: 0.55, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
               className="absolute left-0 sm:-left-6 lg:-left-10 bottom-[22%] sm:bottom-[24%] z-20"
             >
-              <div className="hero-float-2 flex items-center gap-2.5 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-2xl bg-card/85 dark:bg-card/80 backdrop-blur-md border border-border/80 shadow-lg shadow-black/5 dark:shadow-black/35">
+              <div className="hero-float-2 flex items-center gap-2.5 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-2xl bg-card/85 dark:bg-card/80 backdrop-blur-md shadow-lg shadow-black/5 dark:shadow-black/35">
                 <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center shrink-0">
                   <Sprout className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-primary" aria-hidden="true" />
                 </div>
@@ -287,7 +280,7 @@ export const HeroSection = ({ startAnimation = true }) => {
               transition={{ duration: 0.55, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
               className="absolute right-0 sm:-right-3 lg:-right-5 bottom-[7%] sm:bottom-[9%] z-20"
             >
-              <div className="hero-float-3 flex items-center gap-2.5 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-2xl bg-card/85 dark:bg-card/80 backdrop-blur-md border border-border/80 shadow-lg shadow-black/5 dark:shadow-black/35">
+              <div className="hero-float-3 flex items-center gap-2.5 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-2xl bg-card/85 dark:bg-card/80 backdrop-blur-md shadow-lg shadow-black/5 dark:shadow-black/35">
                 <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-accent/15 border border-accent/30 flex items-center justify-center shrink-0">
                   <Sparkles className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#B87D14] dark:text-accent" aria-hidden="true" />
                 </div>

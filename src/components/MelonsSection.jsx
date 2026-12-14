@@ -243,7 +243,7 @@ export const MelonsSection = () => {
                   aria-expanded={isExpanded}
                   onClick={() => handleCardClick(melon.id)}
                   onKeyDown={(e) => handleCardKeyDown(e, melon.id)}
-                  className="group relative shrink-0 snap-center sm:snap-start w-[80%] sm:w-[46%] lg:w-[31.8%] xl:w-[23.75%] h-[350px] sm:h-[375px] rounded-3xl overflow-hidden border border-border/80 bg-card shadow-md hover:shadow-xl hover:border-accent/50 transition-all duration-300 select-none cursor-pointer lg:cursor-default focus-ring"
+                  className="group relative shrink-0 snap-center sm:snap-start w-[80%] sm:w-[46%] lg:w-[31.8%] xl:w-[23.75%] h-[350px] sm:h-[375px] rounded-3xl overflow-hidden bg-card shadow-md hover:shadow-xl transition-all duration-300 select-none cursor-pointer lg:cursor-default focus-ring"
                 >
                   {/* Full-bleed Melon Background Photo */}
                   <picture>

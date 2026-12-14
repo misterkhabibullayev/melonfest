@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
+import { OverlayScrollbar } from '../components/OverlayScrollbar';
 
 export const RootLayout = () => {
   const { pathname } = useLocation();
@@ -17,6 +18,7 @@ export const RootLayout = () => {
         <Outlet />
       </main>
       <Footer />
+      <OverlayScrollbar />
     </div>
   );
 };

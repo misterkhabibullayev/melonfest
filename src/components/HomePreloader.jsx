@@ -1,39 +1,43 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, useReducedMotion } from 'framer-motion';
-import { GirihPattern, KhivaTilePattern } from './DecorativePattern';
+import { KhivaTilePattern } from './DecorativePattern';
+import { KhivaSkylineDrawing } from './KhivaSkylineDrawing';
 
 /**
- * Full-screen HomePage preloader:
- * - Covers the entire viewport while homepage backend APIs & key images load
- * - Displays the exact Header brand lockup (Logo + "Qovun Sayli / festivali") centered
- * - Shows a sleek progress bar + live 0%–100% percentage counter
- * - At 100%: Stage 1 fades out the logo & progress bar, Stage 2 lifts the entire
- *   background curtain smoothly from bottom to top to reveal the HomePage underneath.
+ * Full-screen HomePage preloader — "Khiva Skyline Reveal" (Variant 3):
+ * - Displays the Qovun Sayli brand centerpiece cleanly above the horizon
+ * - Reveals the Khiva Ichan Qala architectural skyline left-to-right synced to real load progress
+ * - Features a large minimalist tabular counter (00 → 100%) in the bottom-right corner
+ * - At 100%: melts smoothly (fade + subtle scale) directly into the HomePage HeroSection.
  */
 export const HomePreloader = ({
   targetProgress = 0,
   isReady = false,
+  onRevealStart,
   onFinished,
 }) => {
   const shouldReduceMotion = useReducedMotion();
   const [displayProgress, setDisplayProgress] = useState(0);
-  // Phases: 'loading' -> 'fadeContent' -> 'liftCurtain' -> 'done'
+  // Phases: 'loading' -> 'holdComplete' -> 'exiting' -> 'done'
   const [phase, setPhase] = useState('loading');
 
   const targetRef = useRef(targetProgress);
   const readyRef = useRef(isReady);
   const displayRef = useRef(0);
   const mountedAtRef = useRef(Date.now());
+  const onRevealStartRef = useRef(onRevealStart);
   const onFinishedRef = useRef(onFinished);
+  const finishedCalledRef = useRef(false);
 
   targetRef.current = Math.max(0, Math.min(100, targetProgress));
   readyRef.current = isReady;
+  onRevealStartRef.current = onRevealStart;
   onFinishedRef.current = onFinished;
 
   // Lock page scroll while preloader is covering viewport
   useEffect(() => {
-    if (phase === 'loading' || phase === 'fadeContent') {
+    if (phase === 'loading' || phase === 'holdComplete') {
       const prevOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
       return () => {
@@ -55,9 +59,8 @@ export const HomePreloader = ({
       lastTime = now;
 
       const elapsed = Date.now() - mountedAtRef.current;
-      // Allow reaching 100% only when data/images are ready AND at least 480ms has elapsed
-      // so the loading transition always feels intentional rather than a jarring flash.
-      const minElapsedMet = shouldReduceMotion || elapsed >= 480;
+      // Ensure at least 600ms so the skyline left-to-right sweep feels intentional & smooth
+      const minElapsedMet = shouldReduceMotion || elapsed >= 600;
       const desiredTarget =
         readyRef.current && minElapsedMet
           ? 100
@@ -84,7 +87,7 @@ export const HomePreloader = ({
       setDisplayProgress(rounded);
 
       if (rounded >= 100 && readyRef.current && minElapsedMet) {
-        setPhase('fadeContent');
+        setPhase('holdComplete');
         return;
       }
 
@@ -95,14 +98,15 @@ export const HomePreloader = ({
     return () => cancelAnimationFrame(rafId);
   }, [phase, shouldReduceMotion]);
 
-  // Stage 1 -> Stage 2: wait for logo & progress bar to fade out, then lift curtain up
+  // Brief hold at 100% so the completed skyline registers, then smoothly fade + scale into Hero
   useEffect(() => {
-    if (phase !== 'fadeContent') return undefined;
+    if (phase !== 'holdComplete') return undefined;
     const timer = setTimeout(
       () => {
-        setPhase('liftCurtain');
+        setPhase('exiting');
+        onRevealStartRef.current?.();
       },
-      shouldReduceMotion ? 80 : 340
+      shouldReduceMotion ? 60 : 220
     );
     return () => clearTimeout(timer);
   }, [phase, shouldReduceMotion]);
@@ -111,30 +115,35 @@ export const HomePreloader = ({
     return null;
   }
 
-  const isContentHidden = phase === 'fadeContent' || phase === 'liftCurtain';
-  const isLifting = phase === 'liftCurtain';
+  const isExiting = phase === 'exiting';
+  const formattedNumber = String(displayProgress).padStart(2, '0');
+
+  const handleExitComplete = () => {
+    if (isExiting && !finishedCalledRef.current) {
+      finishedCalledRef.current = true;
+      setPhase('done');
+      onFinishedRef.current?.();
+    }
+  };
 
   return createPortal(
     <motion.div
       role="status"
       aria-live="polite"
       aria-label={`Qovun Sayli yuklanmoqda: ${displayProgress}%`}
-      initial={{ y: '0%' }}
-      animate={{ y: isLifting ? '-100%' : '0%' }}
+      initial={{ opacity: 1 }}
+      animate={{ opacity: isExiting ? 0 : 1 }}
       transition={
         shouldReduceMotion
           ? { duration: 0.15 }
-          : { duration: 0.78, ease: [0.76, 0, 0.24, 1] }
+          : { duration: 0.58, ease: [0.22, 1, 0.36, 1] }
       }
-      onAnimationComplete={() => {
-        if (isLifting) {
-          setPhase('done');
-          onFinishedRef.current?.();
-        }
-      }}
-      className="fixed inset-0 z-[9999] bg-body text-content flex items-center justify-center overflow-hidden select-none"
+      onAnimationComplete={handleExitComplete}
+      className={`fixed inset-0 z-[9999] bg-body text-content flex items-center justify-center overflow-hidden select-none ${
+        isExiting ? 'pointer-events-none' : ''
+      }`}
     >
-      {/* Subtle Khiva Architectural Background Ornaments */}
+      {/* Subtle Khiva Tile Background Texture */}
       <div
         className="pointer-events-none absolute inset-0 overflow-hidden"
         aria-hidden="true"
@@ -142,73 +151,99 @@ export const HomePreloader = ({
         <KhivaTilePattern
           id="preloader-tile-bg"
           fullBleed
-          className="absolute inset-0 w-full h-full text-primary dark:text-accent opacity-[0.045] dark:opacity-[0.06]"
+          className="absolute inset-0 w-full h-full text-primary dark:text-accent opacity-[0.04] dark:opacity-[0.055]"
         />
-        <motion.div
-          animate={shouldReduceMotion ? undefined : { rotate: 360 }}
-          transition={
-            shouldReduceMotion
-              ? undefined
-              : { duration: 60, repeat: Infinity, ease: 'linear' }
-          }
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[440px] h-[440px] sm:w-[540px] sm:h-[540px] flex items-center justify-center"
-        >
-          <GirihPattern
-            id="preloader-girih-center"
-            className="w-full h-full opacity-[0.11] dark:opacity-[0.24]"
-          />
-        </motion.div>
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] h-[380px] rounded-full bg-accent/15 dark:bg-accent/[0.07] blur-[120px]" />
       </div>
 
-      {/* Center Content: Exact Header Brand Lockup + Progress Bar + Percentage */}
+      {/* Center Brand Lockup */}
       <motion.div
-        initial={{ opacity: 0, y: 12, scale: 0.98 }}
+        initial={{ opacity: 0, y: 14 }}
         animate={
-          isContentHidden
-            ? { opacity: 0, y: -18, scale: 0.96 }
-            : { opacity: 1, y: 0, scale: 1 }
+          isExiting
+            ? { opacity: 0, y: -12 }
+            : { opacity: 1, y: 0 }
         }
         transition={
           shouldReduceMotion
             ? { duration: 0.1 }
-            : { duration: 0.34, ease: [0.22, 1, 0.36, 1] }
+            : { duration: 0.45, ease: [0.22, 1, 0.36, 1] }
         }
-        className="relative z-10 flex flex-col items-center gap-7 sm:gap-8 px-6 w-full max-w-sm"
+        className="relative z-10 -mt-12 sm:-mt-16 flex flex-col items-center text-center px-6 space-y-4"
       >
-        {/* Exact Header Brand Lockup: Logo + Qovun Sayli / festivali */}
-        <div className="flex items-center gap-3 sm:gap-4">
-          <img
-            src="/media/logo.png"
-            alt="Qovun sayli logotipi"
-            className="h-14 sm:h-16 md:h-[72px] w-auto object-contain shrink-0"
-          />
-          <div className="flex flex-col leading-tight text-left">
-            <span className="text-2xl sm:text-3xl font-black tracking-wide text-content">
-              Qovun Sayli
-            </span>
-            <span className="text-xs sm:text-sm tracking-wider font-medium text-primary">
+        <img
+          src="/media/logo.png"
+          alt="Qovun sayli logotipi"
+          className="h-16 sm:h-20 md:h-[88px] w-auto object-contain"
+        />
+
+        <div className="space-y-1.5">
+          <div className="text-3xl sm:text-4xl font-black tracking-wide text-content leading-none">
+            Qovun Sayli
+          </div>
+          <div className="flex items-center justify-center gap-2.5 pt-0.5">
+            <span className="h-px w-8 bg-gradient-to-r from-transparent to-accent/70" aria-hidden="true" />
+            <span className="text-[11px] sm:text-xs tracking-[0.26em] uppercase font-bold text-primary dark:text-accent">
               festivali
             </span>
-          </div>
-        </div>
-
-        {/* Sleek Progress Bar + Live Percentage */}
-        <div className="w-full max-w-[260px] sm:max-w-[300px] space-y-2.5">
-          <div className="w-full h-1.5 rounded-full bg-[#E6E9DC] dark:bg-white/10 overflow-hidden">
-            <div
-              className="h-full rounded-full bg-gradient-to-r from-primary via-[#6EA029] to-accent transition-[width] duration-75 ease-out"
-              style={{ width: `${displayProgress}%` }}
-            />
-          </div>
-
-          <div className="flex items-center justify-center">
-            <span className="text-xs sm:text-sm font-bold font-timer tabular-nums tracking-wider text-muted">
-              {displayProgress}%
-            </span>
+            <span className="h-px w-8 bg-gradient-to-l from-transparent to-accent/70" aria-hidden="true" />
           </div>
         </div>
       </motion.div>
+
+      {/* Bottom Khiva Architectural Skyline — Pixel-matched to HeroSection's exact coordinates */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 min-h-[100svh] lg:h-[100svh] lg:min-h-[650px] lg:max-h-[980px] overflow-hidden z-[5]"
+        aria-hidden="true"
+      >
+        <div className="absolute -left-14 right-0 sm:left-0 bottom-0 lg:flex lg:justify-center">
+          <div className="relative w-full lg:max-w-[1440px]">
+            {/* Faint Blueprint Base Layer */}
+            <KhivaSkylineDrawing className="w-full text-[#5A5430]/12 dark:text-[#F2C14E]/10" />
+
+            {/* Active Progress-Revealed Skyline Layer (exact same color as HeroSection) */}
+            <div
+              className="absolute inset-0"
+              style={{
+                clipPath: `inset(0 ${100 - displayProgress}% 0 0)`,
+                WebkitClipPath: `inset(0 ${100 - displayProgress}% 0 0)`,
+                transition: 'clip-path 75ms ease-out',
+              }}
+            >
+              <KhivaSkylineDrawing className="w-full text-[#5A5430]/45 dark:text-[#F2C14E]/40" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom-Left Subtle Location Tag */}
+      <div
+        className="hidden sm:flex fixed bottom-8 left-8 lg:bottom-11 lg:left-12 z-20 items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.24em] text-muted/80"
+        aria-hidden="true"
+      >
+        <span className="w-1.5 h-1.5 rotate-45 bg-accent" />
+        <span>Ichan Qal&apos;a • Khiva</span>
+      </div>
+
+      {/* Bottom-Right Large Minimalist Tabular Counter (00 -> 100%) */}
+      <div className="fixed bottom-6 right-6 sm:bottom-8 sm:right-8 lg:bottom-10 lg:right-12 z-20 flex items-baseline">
+        <span className="font-timer tabular-nums text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tighter text-content/90 leading-none">
+          {formattedNumber}
+        </span>
+        <span className="font-timer text-lg sm:text-xl lg:text-2xl font-bold text-accent ml-1">
+          %
+        </span>
+      </div>
+
+      {/* Razor-Thin Golden Progress Line along Exact Bottom Edge */}
+      <div
+        className="pointer-events-none fixed inset-x-0 bottom-0 h-[2.5px] bg-border/40 dark:bg-white/5 z-30"
+        aria-hidden="true"
+      >
+        <div
+          className="h-full bg-gradient-to-r from-primary via-[#D9A832] to-accent transition-[width] duration-75 ease-out"
+          style={{ width: `${displayProgress}%` }}
+        />
+      </div>
     </motion.div>,
     document.body
   );

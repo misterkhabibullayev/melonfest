@@ -93,7 +93,7 @@ const NewsPageBackground = ({ prefix }) => (
 const NewsListSkeleton = () => (
   <div className="space-y-7 animate-pulse" aria-hidden="true">
     {/* Compact Featured Skeleton */}
-    <div className="rounded-2xl bg-card border border-border/80 overflow-hidden grid grid-cols-1 lg:grid-cols-12 lg:h-[290px]">
+    <div className="rounded-2xl bg-card shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)] dark:shadow-[0_6px_28px_-6px_rgba(0,0,0,0.45)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 lg:h-[290px]">
       <div className="lg:col-span-6 h-52 sm:h-64 lg:h-full bg-border/40" />
       <div className="lg:col-span-6 p-6 sm:p-7 flex flex-col justify-between gap-4">
         <div className="space-y-3">
@@ -114,7 +114,7 @@ const NewsListSkeleton = () => (
       {[0, 1, 2, 3, 4, 5].map((idx) => (
         <div
           key={idx}
-          className="rounded-2xl bg-card border border-border/80 overflow-hidden flex flex-col"
+          className="rounded-2xl bg-card shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)] dark:shadow-[0_6px_28px_-6px_rgba(0,0,0,0.45)] overflow-hidden flex flex-col"
         >
           <div className="aspect-[16/10] w-full bg-border/40" />
           <div className="p-5 space-y-3">
@@ -483,7 +483,7 @@ export const NewsPage = () => {
         {loading ? (
           <NewsListSkeleton />
         ) : error && items.length === 0 ? (
-          <div className="max-w-lg mx-auto rounded-3xl bg-card border border-border p-8 sm:p-10 text-center space-y-4 shadow-sm">
+          <div className="max-w-lg mx-auto rounded-3xl bg-card p-8 sm:p-10 text-center space-y-4 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)] dark:shadow-[0_6px_28px_-6px_rgba(0,0,0,0.45)]">
             <div className="w-12 h-12 rounded-2xl bg-urgent/10 text-urgent mx-auto flex items-center justify-center">
               <Newspaper className="w-6 h-6" aria-hidden="true" />
             </div>

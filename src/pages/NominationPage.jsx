@@ -5,7 +5,6 @@ import {
   ArrowRight,
   Award,
   CalendarDays,
-  Crown,
   Landmark,
   MapPin,
   Medal,
@@ -29,36 +28,6 @@ const fadeUp = {
     transition: { duration: 0.48, delay, ease: [0.22, 1, 0.36, 1] },
   }),
 };
-
-const PODIUM_PRIZES = [
-  {
-    key: 'first',
-    prizeKey: 'onix',
-    rankNum: '01',
-    image: '/media/chevrolet-onix.webp',
-    badgeClass:
-      'bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30',
-    accentDot: 'bg-amber-500',
-  },
-  {
-    key: 'second',
-    prizeKey: 'gentra',
-    rankNum: '02',
-    image: '/media/chevrolet-gentra.webp',
-    badgeClass:
-      'bg-slate-400/20 text-slate-700 dark:text-slate-200 border border-slate-400/35',
-    accentDot: 'bg-slate-400',
-  },
-  {
-    key: 'third',
-    prizeKey: 'damas',
-    rankNum: '03',
-    image: '/media/chevrolet-damas.webp',
-    badgeClass:
-      'bg-orange-600/15 text-orange-800 dark:text-orange-300 border border-orange-600/30',
-    accentDot: 'bg-orange-500',
-  },
-];
 
 const TIER_CARDS = [
   {
@@ -183,150 +152,56 @@ export const NominationPage = () => {
         </motion.header>
 
         <div className="space-y-16 sm:space-y-20">
-          {/* SECTION 1: Grand Prize Showcase Hero Card (Gran-pri — Chevrolet Tracker) */}
+          {/* Nominations Official Announcement Notice */}
           <motion.section
             variants={fadeUp}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
-            aria-labelledby="grand-prize-heading"
+            aria-labelledby="nominations-announcement-heading"
+            className="py-6 sm:py-10 text-center"
           >
-            <div className="group relative min-h-[340px] sm:min-h-[400px] rounded-3xl overflow-hidden bg-[#14180F] shadow-2xl shadow-black/15 dark:shadow-black/55 flex flex-col justify-between p-6 sm:p-10 lg:p-12">
-              {/* Full-bleed Khiva Chevrolet Tracker Photography */}
-              <img
-                src="/media/chevrolet-tracker.webp"
-                alt={`Chevrolet ${t('nominations.prizes.tracker', 'Tracker')}`}
-                className="absolute inset-0 w-full h-full object-cover object-[72%_center] sm:object-right transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-              />
-
-              {/* Directional readability scrims */}
+            <div className="max-w-2xl mx-auto flex flex-col items-center space-y-5">
+              {/* Top ornamental hairline */}
               <div
-                className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#14180F]/95 via-[#14180F]/75 sm:via-[#14180F]/60 to-[#14180F]/10"
+                className="w-full max-w-xs flex items-center gap-3"
                 aria-hidden="true"
-              />
-              <div
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#14180F]/80 via-transparent to-[#14180F]/20"
-                aria-hidden="true"
-              />
-
-              {/* Top Badge */}
-              <div className="relative z-10 flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent text-accent-foreground text-xs font-extrabold uppercase tracking-wider shadow-md">
-                  <Crown className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{t('nominations_page.grand_prize_badge')}</span>
-                </span>
-
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-semibold text-white/90">
-                  <MapPin className="w-3.5 h-3.5 text-accent" aria-hidden="true" />
-                  <span>{t('nominations.nominations_location.gran_pri', 'Arda Xiva')}</span>
-                </span>
+              >
+                <span className="h-px flex-1 bg-gradient-to-r from-transparent via-accent/60 to-accent/80" />
+                <span className="w-2 h-2 rotate-45 bg-accent/85 shrink-0" />
+                <span className="h-px flex-1 bg-gradient-to-l from-transparent via-accent/60 to-accent/80" />
               </div>
 
-              {/* Headline & Description */}
-              <div className="relative z-10 max-w-xl space-y-3 pt-10 sm:pt-14">
-                <div className="text-sm sm:text-base font-extrabold uppercase tracking-widest text-accent">
-                  {t('nominations.titles.gran_pri', 'Gran-pri')}
-                </div>
-                <h2
-                  id="grand-prize-heading"
-                  className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight drop-shadow-sm"
-                >
-                  Chevrolet {t('nominations.prizes.tracker', 'Tracker')}
-                </h2>
-                <p className="text-sm sm:text-base text-white/80 leading-relaxed max-w-md">
-                  {t('nominations.nominations_desc.gran_pri')}
-                </p>
+              {/* Date Pill with Calendar Icon */}
+              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-accent/15 text-[#9C660D] dark:text-accent text-xs sm:text-sm font-extrabold uppercase tracking-wider">
+                <CalendarDays className="w-4 h-4 stroke-[2.2]" aria-hidden="true" />
+                <span>{t('nominations_page.announcement_badge', '5-avgust')}</span>
               </div>
+
+              <h2
+                id="nominations-announcement-heading"
+                className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-content tracking-tight leading-snug"
+              >
+                {t(
+                  'nominations_page.announcement_title',
+                  "Nominatsiyalar 5-avgust kuni komissiya a'zolari tomonidan e'lon qilinadi"
+                )}
+              </h2>
+
+              <p className="text-sm sm:text-base text-muted leading-relaxed max-w-xl">
+                {t(
+                  'nominations_page.announcement_subtitle',
+                  "Asosiy mukofotlar va nominatsiyalar ro'yxati rasmiy tasdiqlangandan so'ng shu sahifada joylashtiriladi."
+                )}
+              </p>
+
+              {/* Bottom subtle divider */}
+              <div
+                className="w-28 h-px bg-gradient-to-r from-transparent via-border to-transparent pt-1"
+                aria-hidden="true"
+              />
             </div>
           </motion.section>
-
-          {/* SECTION 2: 1st, 2nd & 3rd Place Vehicle Podium Cards (Onix, Gentra, Damas) */}
-          <section className="space-y-8" aria-labelledby="podium-heading">
-            <div className="space-y-2">
-              <div className="flex items-center gap-3">
-                <h2
-                  id="podium-heading"
-                  className="text-xl sm:text-2xl font-extrabold text-content"
-                >
-                  {t('nominations_page.podium_title')}
-                </h2>
-                <div className="h-px flex-1 bg-gradient-to-r from-border to-transparent" />
-              </div>
-              <p className="text-sm text-muted max-w-2xl">
-                {t('nominations_page.podium_subtitle')}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {PODIUM_PRIZES.map((item, idx) => {
-                const placeTitle = t(`nominations.titles.${item.key}`);
-                const carName = `Chevrolet ${t(`nominations.prizes.${item.prizeKey}`)}`;
-                const desc = t(`nominations.nominations_desc.${item.key}`);
-                const location = t(`nominations.nominations_location.${item.key}`);
-
-                return (
-                  <motion.article
-                    key={item.key}
-                    variants={fadeUp}
-                    custom={0.07 * idx}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, amount: 0.2 }}
-                    className="group rounded-2xl overflow-hidden bg-card shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)] dark:shadow-[0_6px_28px_-6px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_34px_-10px_rgba(0,0,0,0.12)] dark:hover:shadow-[0_16px_38px_-8px_rgba(0,0,0,0.65)] transition-shadow duration-300 flex flex-col"
-                  >
-                    {/* Clean 16:9 Khiva Car Photograph */}
-                    <div className="relative aspect-video w-full overflow-hidden bg-[#14180F]">
-                      <img
-                        src={item.image}
-                        alt={carName}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                      />
-                    </div>
-
-                    {/* Card Details */}
-                    <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
-                      <div className="space-y-3">
-                        <div className="flex items-center justify-between gap-2">
-                          <span
-                            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold ${item.badgeClass}`}
-                          >
-                            <span
-                              className={`w-1.5 h-1.5 rounded-full ${item.accentDot}`}
-                              aria-hidden="true"
-                            />
-                            <span>{placeTitle}</span>
-                          </span>
-
-                          <span className="inline-flex items-center gap-1 text-xs font-medium text-muted">
-                            <MapPin className="w-3.5 h-3.5 text-primary dark:text-accent" aria-hidden="true" />
-                            <span>{location}</span>
-                          </span>
-                        </div>
-
-                        <div className="space-y-1.5">
-                          <h3 className="text-xl font-extrabold text-content tracking-tight">
-                            {carName}
-                          </h3>
-                          <p className="text-xs sm:text-sm text-muted leading-relaxed">
-                            {desc}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="pt-2 flex items-center justify-between text-xs text-muted/80 font-semibold">
-                        <span>{t('nominations_page.prize_label')}</span>
-                        <span className="font-timer font-bold text-primary dark:text-accent">
-                          #{item.rankNum}
-                        </span>
-                      </div>
-                    </div>
-                  </motion.article>
-                );
-              })}
-            </div>
-          </section>
 
           {/* SECTION 3: Gold, Silver & Bronze Nominations / Certificates */}
           <section className="space-y-8" aria-labelledby="tiers-heading">
@@ -490,7 +365,7 @@ export const NominationPage = () => {
 
                   <Link
                     to="/contact"
-                    className="group inline-flex items-center gap-2.5 pr-4 pl-1.5 py-1.5 rounded-full bg-body border border-border hover:bg-accent hover:border-accent text-xs sm:text-sm font-bold text-content hover:text-accent-foreground transition-all w-fit focus-ring"
+                    className="group inline-flex items-center gap-2.5 pr-4 pl-1.5 py-1.5 rounded-full bg-body hover:bg-accent text-xs sm:text-sm font-bold text-content hover:text-accent-foreground transition-all w-fit focus-ring"
                   >
                     <span className="w-7 h-7 rounded-full flex items-center justify-center bg-accent/20 text-[#B87D14] dark:text-accent group-hover:bg-black/10 group-hover:text-accent-foreground transition-colors">
                       <ArrowRight

@@ -70,11 +70,19 @@ const preloadBatch = (urls, onProgress, isCancelled) => {
   );
 };
 
+// Persists across in-app route changes, resets automatically on full browser refresh
+let hasShownInitialPreloader = false;
+
 export const HomePage = () => {
   const location = useLocation();
   const runKey = location.key || 'initial';
 
-  const [showPreloader, setShowPreloader] = useState(true);
+  const [showPreloader, setShowPreloader] = useState(
+    () => !hasShownInitialPreloader
+  );
+  const [heroRevealed, setHeroRevealed] = useState(
+    () => hasShownInitialPreloader
+  );
   const [staticProgress, setStaticProgress] = useState(0);
   const [newsApiDone, setNewsApiDone] = useState(false);
   const [newsImgProgress, setNewsImgProgress] = useState(0);
@@ -85,14 +93,21 @@ export const HomePage = () => {
   const activeRunRef = useRef(runKey);
   activeRunRef.current = runKey;
 
-  // Reset & start preloading on initial mount (refresh), route arrival, or clicking Home again
+  // Show preloader only on first load / full page refresh (skip when returning from inner routes)
   useEffect(() => {
     let cancelled = false;
     const isCancelled = () => cancelled || activeRunRef.current !== runKey;
 
     window.scrollTo({ top: 0, behavior: 'instant' });
 
+    if (hasShownInitialPreloader) {
+      setShowPreloader(false);
+      setHeroRevealed(true);
+      return undefined;
+    }
+
     setShowPreloader(true);
+    setHeroRevealed(false);
     setStaticProgress(0);
     setNewsApiDone(false);
     setNewsImgProgress(0);
@@ -169,12 +184,17 @@ export const HomePage = () => {
           key={runKey}
           targetProgress={targetProgress}
           isReady={isReady}
-          onFinished={() => setShowPreloader(false)}
+          onRevealStart={() => setHeroRevealed(true)}
+          onFinished={() => {
+            hasShownInitialPreloader = true;
+            setHeroRevealed(true);
+            setShowPreloader(false);
+          }}
         />
       )}
 
-      <HeroSection key={`hero-${runKey}`} startAnimation={!showPreloader} />
-      <HeroStats key={`stats-${runKey}`} startAnimation={!showPreloader} />
+      <HeroSection key={`hero-${runKey}`} startAnimation={heroRevealed} />
+      <HeroStats key={`stats-${runKey}`} startAnimation={heroRevealed} />
       <AboutSection />
       <MelonsSection />
       <NewsSection key={`news-${runKey}`} onInitialLoad={handleNewsLoaded} />

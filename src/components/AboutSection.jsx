@@ -240,7 +240,7 @@ export const AboutSection = () => {
                               }
                       }
                       style={{ zIndex: targetPose.zIndex }}
-                      className="absolute inset-0 rounded-3xl overflow-hidden border border-border/90 bg-card shadow-xl shadow-black/15 dark:shadow-black/50 will-change-transform"
+                      className="absolute inset-0 rounded-3xl overflow-hidden bg-card shadow-xl shadow-black/15 dark:shadow-black/50 will-change-transform"
                     >
                       <img
                         src={photo.src}

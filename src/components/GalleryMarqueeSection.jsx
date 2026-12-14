@@ -27,7 +27,7 @@ const GallerySkeletonRow = () => (
     {[0, 1, 2, 3, 4].map((idx) => (
       <div
         key={idx}
-        className="w-[260px] sm:w-[320px] lg:w-[370px] aspect-[16/10] rounded-2xl sm:rounded-[22px] bg-card border border-border/80 shrink-0"
+        className="w-[260px] sm:w-[320px] lg:w-[370px] aspect-[16/10] rounded-2xl sm:rounded-[22px] bg-card shadow-sm shrink-0"
       />
     ))}
   </div>
@@ -64,7 +64,7 @@ const MarqueeRow = ({ items, direction = 'left', onSelectPhoto }) => {
                 type="button"
                 tabIndex={dupIdx === 1 ? -1 : 0}
                 onClick={() => onSelectPhoto(item)}
-                className="group/card relative w-[250px] sm:w-[315px] lg:w-[365px] aspect-[16/10] rounded-2xl sm:rounded-[22px] overflow-hidden bg-card border border-border/80 dark:border-white/10 shadow-md shadow-black/[0.06] dark:shadow-black/35 shrink-0 cursor-pointer focus-ring transition-all duration-300 hover:border-primary/50 dark:hover:border-accent/50 hover:shadow-xl"
+                className="group/card relative w-[250px] sm:w-[315px] lg:w-[365px] aspect-[16/10] rounded-2xl sm:rounded-[22px] overflow-hidden bg-card shadow-md shadow-black/[0.06] dark:shadow-black/35 shrink-0 cursor-pointer focus-ring transition-all duration-300 hover:shadow-xl"
                 aria-label={`Qovun Sayli gallery photo #${item.id}`}
               >
                 <img
@@ -254,7 +254,7 @@ export const GalleryMarqueeSection = ({ onInitialLoad }) => {
             </>
           ) : error && allPhotos.length === 0 ? (
             <div className="container max-w-xl mx-auto px-4">
-              <div className="rounded-2xl bg-card border border-border p-8 text-center space-y-4">
+              <div className="rounded-2xl bg-card p-8 text-center space-y-4 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)] dark:shadow-[0_6px_28px_-6px_rgba(0,0,0,0.45)]">
                 <p className="text-sm text-muted">
                   {t('section.gallery_error', 'Unable to load gallery photos right now.')}
                 </p>

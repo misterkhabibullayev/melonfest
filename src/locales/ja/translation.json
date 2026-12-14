@@ -920,6 +920,9 @@
     "date_tba_note": "正確な日程は開催が近づき次第発表されます"
   },
   "nominations_page": {
+    "announcement_badge": "8月5日",
+    "announcement_title": "ノミネーションは8月5日に委員会メンバーによって発表されます",
+    "announcement_subtitle": "主要賞およびノミネーションの公式リストは確定次第、このページに掲載されます。",
     "grand_prize_badge": "最高グランプリ賞",
     "podium_title": "1位・2位・3位 自動車賞品",
     "podium_subtitle": "審査員により最高評価を獲得した優秀な農家・参加者に贈られる特別自動車賞品です。",

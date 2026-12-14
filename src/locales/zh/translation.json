@@ -920,6 +920,9 @@
     "date_tba_note": "具体日期将在临近节日时正式公布"
   },
   "nominations_page": {
+    "announcement_badge": "8月5日",
+    "announcement_title": "奖项提名将于8月5日由委员会成员正式公布",
+    "announcement_subtitle": "主要奖项及提名正式名单将在最终确定后发布于本页面。",
     "grand_prize_badge": "最高特等奖",
     "podium_title": "一、二、三等奖汽车大奖",
     "podium_subtitle": "由评委会综合评定，授予表现最突出的瓜农及参赛代表的专属汽车奖励。",

@@ -111,19 +111,19 @@ const computeJustifiedRows = (photos, ratioMap, containerWidth) => {
 const JustifiedSkeleton = () => (
   <div className="space-y-4 animate-pulse" aria-hidden="true">
     <div className="grid grid-cols-12 gap-4 h-52 sm:h-60">
-      <div className="col-span-5 rounded-2xl bg-card border border-border/80" />
-      <div className="col-span-3 rounded-2xl bg-card border border-border/80" />
-      <div className="col-span-4 rounded-2xl bg-card border border-border/80" />
+      <div className="col-span-5 rounded-2xl bg-card shadow-sm" />
+      <div className="col-span-3 rounded-2xl bg-card shadow-sm" />
+      <div className="col-span-4 rounded-2xl bg-card shadow-sm" />
     </div>
     <div className="grid grid-cols-12 gap-4 h-52 sm:h-60">
-      <div className="col-span-4 rounded-2xl bg-card border border-border/80" />
-      <div className="col-span-4 rounded-2xl bg-card border border-border/80" />
-      <div className="col-span-4 rounded-2xl bg-card border border-border/80" />
+      <div className="col-span-4 rounded-2xl bg-card shadow-sm" />
+      <div className="col-span-4 rounded-2xl bg-card shadow-sm" />
+      <div className="col-span-4 rounded-2xl bg-card shadow-sm" />
     </div>
     <div className="grid grid-cols-12 gap-4 h-52 sm:h-60">
-      <div className="col-span-3 rounded-2xl bg-card border border-border/80" />
-      <div className="col-span-5 rounded-2xl bg-card border border-border/80" />
-      <div className="col-span-4 rounded-2xl bg-card border border-border/80" />
+      <div className="col-span-3 rounded-2xl bg-card shadow-sm" />
+      <div className="col-span-5 rounded-2xl bg-card shadow-sm" />
+      <div className="col-span-4 rounded-2xl bg-card shadow-sm" />
     </div>
   </div>
 );
@@ -156,7 +156,7 @@ const JustifiedPhotoTile = ({
       type="button"
       onClick={() => onSelect(photo)}
       style={tileStyle}
-      className="group relative shrink-0 rounded-2xl overflow-hidden bg-card border border-border/80 dark:border-white/10 shadow-sm hover:shadow-xl hover:shadow-black/[0.08] dark:hover:shadow-black/50 hover:border-primary/45 dark:hover:border-accent/50 transition-shadow duration-300 cursor-pointer focus-ring text-left block"
+      className="group relative shrink-0 rounded-2xl overflow-hidden bg-card shadow-sm hover:shadow-xl hover:shadow-black/[0.08] dark:hover:shadow-black/50 transition-shadow duration-300 cursor-pointer focus-ring text-left block"
       aria-label={altText}
     >
       {!loaded && (
@@ -461,7 +461,7 @@ export const GalleryPage = () => {
               {loading ? (
                 <JustifiedSkeleton />
               ) : error && photos.length === 0 ? (
-                <div className="max-w-lg mx-auto rounded-3xl bg-card border border-border p-8 sm:p-10 text-center space-y-4 shadow-sm">
+                <div className="max-w-lg mx-auto rounded-3xl bg-card p-8 sm:p-10 text-center space-y-4 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)] dark:shadow-[0_6px_28px_-6px_rgba(0,0,0,0.45)]">
                   <div className="w-12 h-12 rounded-2xl bg-urgent/10 text-urgent mx-auto flex items-center justify-center">
                     <ImageIcon className="w-6 h-6" aria-hidden="true" />
                   </div>
@@ -478,7 +478,7 @@ export const GalleryPage = () => {
                   </button>
                 </div>
               ) : photos.length === 0 ? (
-                <div className="max-w-lg mx-auto rounded-3xl bg-card border border-border p-10 text-center space-y-3 shadow-sm">
+                <div className="max-w-lg mx-auto rounded-3xl bg-card p-10 text-center space-y-3 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)] dark:shadow-[0_6px_28px_-6px_rgba(0,0,0,0.45)]">
                   <ImageIcon className="w-10 h-10 text-muted/60 mx-auto" aria-hidden="true" />
                   <p className="text-sm sm:text-base text-muted">
                     {t('gallery_page.empty')}

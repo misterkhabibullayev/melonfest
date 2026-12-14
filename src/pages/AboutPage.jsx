@@ -247,7 +247,7 @@ export const AboutPage = () => {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.2 }}
-              className="lg:col-span-7 rounded-3xl bg-card border border-border/90 p-6 sm:p-9 shadow-sm flex flex-col justify-center space-y-5"
+              className="lg:col-span-7 rounded-3xl bg-card p-6 sm:p-9 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)] dark:shadow-[0_6px_28px_-6px_rgba(0,0,0,0.45)] flex flex-col justify-center space-y-5"
             >
               <div className="inline-flex items-center gap-3">
                 <span className="w-8 h-[2px] rounded-full bg-accent" aria-hidden="true" />
@@ -277,7 +277,7 @@ export const AboutPage = () => {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.2 }}
-              className="lg:col-span-5 relative min-h-[300px] sm:min-h-[360px] rounded-3xl overflow-hidden border border-border/90 bg-card shadow-lg group"
+              className="lg:col-span-5 relative min-h-[300px] sm:min-h-[360px] rounded-3xl overflow-hidden bg-card shadow-lg group"
             >
               <img
                 src="/media/about1.jpg"
@@ -319,7 +319,7 @@ export const AboutPage = () => {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.2 }}
-                    className="relative rounded-2xl bg-card border border-border/90 hover:border-accent/60 p-5 sm:p-6 shadow-sm transition-all duration-300 hover:-translate-y-0.5 flex flex-col gap-3"
+                    className="relative rounded-2xl bg-card p-5 sm:p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)] dark:shadow-[0_6px_28px_-6px_rgba(0,0,0,0.45)] transition-all duration-300 hover:-translate-y-0.5 flex flex-col gap-3"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex items-center px-3 py-1 rounded-full bg-accent/15 border border-accent/30 text-[#B87D14] dark:text-accent text-xs font-bold">
@@ -358,7 +358,7 @@ export const AboutPage = () => {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.2 }}
-              className="lg:col-span-4 relative min-h-[250px] rounded-3xl overflow-hidden border border-border/80 bg-card shadow-md group"
+              className="lg:col-span-4 relative min-h-[250px] rounded-3xl overflow-hidden bg-card shadow-md group"
             >
               <img
                 src="/media/about3.jpg"
@@ -383,7 +383,7 @@ export const AboutPage = () => {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.2 }}
-              className="md:col-span-2 lg:col-span-4 rounded-3xl bg-card/95 backdrop-blur-md border border-border/80 p-4 sm:p-5 flex flex-col justify-center shadow-sm"
+              className="md:col-span-2 lg:col-span-4 rounded-3xl bg-card/95 backdrop-blur-md p-4 sm:p-5 flex flex-col justify-center shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)] dark:shadow-[0_6px_28px_-6px_rgba(0,0,0,0.45)]"
             >
               <div className="grid grid-cols-2 gap-3 sm:gap-3.5 h-full">
                 {siteConfig.stats.map((stat, idx) => {
@@ -392,7 +392,7 @@ export const AboutPage = () => {
                   return (
                     <div
                       key={stat.id}
-                      className="rounded-2xl bg-body/70 dark:bg-body/55 border border-border/70 hover:border-accent/50 p-3.5 sm:p-4 flex flex-col justify-between gap-2.5 transition-colors"
+                      className="rounded-2xl bg-body/70 dark:bg-body/55 p-3.5 sm:p-4 flex flex-col justify-between gap-2.5 transition-colors"
                     >
                       <div
                         className={`w-9 h-9 rounded-xl flex items-center justify-center border ${
@@ -430,7 +430,7 @@ export const AboutPage = () => {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.2 }}
-              className="lg:col-span-4 relative min-h-[250px] rounded-3xl overflow-hidden border border-border/80 bg-card shadow-md group"
+              className="lg:col-span-4 relative min-h-[250px] rounded-3xl overflow-hidden bg-card shadow-md group"
             >
               <img
                 src="/media/about2.jpg"
@@ -471,7 +471,7 @@ export const AboutPage = () => {
                   initial="hidden"
                   whileInView="visible"
                   viewport={{ once: true, amount: 0.2 }}
-                  className="group rounded-3xl bg-card border border-border/90 hover:border-primary/45 dark:hover:border-accent/50 p-6 sm:p-7 shadow-sm hover:shadow-xl hover:shadow-black/[0.06] dark:hover:shadow-black/40 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between gap-5"
+                  className="group rounded-3xl bg-card p-6 sm:p-7 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)] dark:shadow-[0_6px_28px_-6px_rgba(0,0,0,0.45)] hover:shadow-xl hover:shadow-black/[0.06] dark:hover:shadow-black/40 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between gap-5"
                 >
                   <div className="space-y-4">
                     <div
@@ -525,7 +525,7 @@ export const AboutPage = () => {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.25 }}
-              className="max-w-3xl mx-auto flex items-start sm:items-center gap-3 px-5 py-3.5 rounded-2xl bg-card/90 border border-accent/40 shadow-sm text-xs sm:text-sm text-content/90"
+              className="max-w-3xl mx-auto flex items-start sm:items-center gap-3 px-5 py-3.5 rounded-2xl bg-card/90 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)] dark:shadow-[0_6px_28px_-6px_rgba(0,0,0,0.45)] text-xs sm:text-sm text-content/90"
             >
               <Calendar
                 className="w-4 h-4 sm:w-5 sm:h-5 text-[#B87D14] dark:text-accent shrink-0 mt-0.5 sm:mt-0"
@@ -548,11 +548,7 @@ export const AboutPage = () => {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.2 }}
-                    className={`rounded-3xl bg-card border p-6 sm:p-7 shadow-sm hover:shadow-xl hover:shadow-black/[0.06] dark:hover:shadow-black/40 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between gap-5 ${
-                      isHighlight
-                        ? 'border-accent/60'
-                        : 'border-border/90 hover:border-primary/45 dark:hover:border-accent/50'
-                    }`}
+                    className="rounded-3xl bg-card p-6 sm:p-7 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)] dark:shadow-[0_6px_28px_-6px_rgba(0,0,0,0.45)] hover:shadow-xl hover:shadow-black/[0.06] dark:hover:shadow-black/40 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between gap-5"
                   >
                     <div className="space-y-4">
                       {/* Day Badge & Number */}
@@ -581,7 +577,7 @@ export const AboutPage = () => {
                       {(day.slots || []).map((slot, slotIdx) => (
                         <li
                           key={slotIdx}
-                          className="rounded-xl bg-body/70 dark:bg-body/50 border border-border/70 px-3.5 py-2.5 space-y-0.5"
+                          className="rounded-xl bg-body/70 dark:bg-body/50 px-3.5 py-2.5 space-y-0.5"
                         >
                           <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-primary dark:text-accent">
                             <Clock className="w-3 h-3" aria-hidden="true" />
@@ -618,7 +614,7 @@ export const AboutPage = () => {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.2 }}
-              className="group lg:col-span-6 relative min-h-[300px] sm:min-h-[320px] rounded-3xl overflow-hidden border border-accent/40 shadow-lg bg-[#14180F] flex flex-col justify-between p-6 sm:p-8"
+              className="group lg:col-span-6 relative min-h-[300px] sm:min-h-[320px] rounded-3xl overflow-hidden shadow-lg bg-[#14180F] flex flex-col justify-between p-6 sm:p-8"
             >
               {/* Background Chevrolet Tracker Image */}
               <img
@@ -675,7 +671,7 @@ export const AboutPage = () => {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.2 }}
-              className="lg:col-span-6 rounded-3xl p-6 sm:p-8 bg-card border border-border/90 shadow-sm flex flex-col justify-between gap-6"
+              className="lg:col-span-6 rounded-3xl p-6 sm:p-8 bg-card shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)] dark:shadow-[0_6px_28px_-6px_rgba(0,0,0,0.45)] flex flex-col justify-between gap-6"
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {/* Location */}
@@ -758,7 +754,7 @@ export const AboutPage = () => {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.2 }}
-                    className="group flex flex-col rounded-3xl bg-card border border-border/90 hover:border-primary/45 dark:hover:border-accent/45 shadow-sm hover:shadow-lg p-4 sm:p-5 transition-all duration-300 hover:-translate-y-1 focus-ring"
+                    className="group flex flex-col rounded-3xl bg-card shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)] dark:shadow-[0_6px_28px_-6px_rgba(0,0,0,0.45)] hover:shadow-lg p-4 sm:p-5 transition-all duration-300 hover:-translate-y-1 focus-ring"
                   >
                     <div className="h-28 w-full rounded-2xl bg-[#FAF8F0] dark:bg-[#F3F1E7] border border-border/60 dark:border-white/15 flex items-center justify-center px-5 py-4 overflow-hidden">
                       <img
@@ -813,10 +809,10 @@ export const AboutPage = () => {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.15 }}
-                    className={`rounded-2xl border transition-colors ${
+                    className={`rounded-2xl transition-all ${
                       isOpen
-                        ? 'bg-card border-accent/60 shadow-sm'
-                        : 'bg-card/80 border-border/90 hover:border-border'
+                        ? 'bg-card shadow-[0_4px_24px_-6px_rgba(0,0,0,0.08)] dark:shadow-[0_6px_28px_-6px_rgba(0,0,0,0.5)]'
+                        : 'bg-card/85 shadow-[0_2px_16px_-6px_rgba(0,0,0,0.05)] dark:shadow-[0_4px_20px_-6px_rgba(0,0,0,0.35)] hover:bg-card'
                     }`}
                   >
                     <button
@@ -867,7 +863,7 @@ export const AboutPage = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
-          className="relative rounded-3xl overflow-hidden bg-[#1A2213] dark:bg-[#1E2716] border border-accent/30 ring-1 ring-inset ring-white/5 px-6 sm:px-12 py-12 sm:py-16 text-center shadow-2xl shadow-black/15 dark:shadow-black/50"
+          className="relative rounded-3xl overflow-hidden bg-[#1A2213] dark:bg-[#1E2716] px-6 sm:px-12 py-12 sm:py-16 text-center shadow-2xl shadow-black/15 dark:shadow-black/50"
         >
           {/* Delicate Khiva Tile Texture */}
           <KhivaTilePattern
