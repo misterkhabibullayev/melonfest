@@ -347,7 +347,7 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
           onClick={onClose}
           role="dialog"
           aria-modal="true"
-          aria-label={t('hero.about_festival', 'Festival haqida')}
+          aria-label={t('hero.about_festival', 'Video lavha')}
         >
           {/* Mobile Close Button — pinned at the top-right corner of the viewport */}
           {!isFullscreen && (

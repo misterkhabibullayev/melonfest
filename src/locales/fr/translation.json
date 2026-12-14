@@ -1,7 +1,7 @@
 {
   "navlinks": {
     "home": "Accueil",
-    "about": "À propos",
+    "about": "Sur le festival",
     "news": "Actualités",
     "gallery": "Galerie",
     "contact": "Contact",
@@ -561,9 +561,9 @@
     "bg_alt": "Festival du Melon et panorama d'Ichan Kala à Khiva",
     "buy_tickets_title": "Accéder à l'achat des billets du festival",
     "about_us_title": "En savoir plus sur le festival et ses organisateurs",
-    "about_festival": "Sur le festival",
-    "about_festival_title": "Découvrir le programme et les détails du festival",
-    "about_us": "À propos",
+    "about_festival": "Vidéo",
+    "about_festival_title": "Regarder la vidéo du festival",
+    "about_us": "Sur le festival",
     "elder_alt": "Sage de Khiva tenant un melon",
     "bubble_text": "Venez goûter le melon !",
     "bubble_texts": [

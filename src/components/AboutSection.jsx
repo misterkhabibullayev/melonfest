@@ -157,7 +157,7 @@ export const AboutSection = () => {
               className="w-16 sm:w-28 lg:w-32 h-5 sm:h-6 lg:h-7 text-primary/80 dark:text-accent/85"
             />
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-content leading-tight">
-              {t('navlinks.about', 'About Us')}
+              {t('navlinks.about', 'About Festival')}
             </h2>
             <TitleOrnament
               side="right"

@@ -1,7 +1,7 @@
 {
   "navlinks": {
     "home": "Boş sahifa",
-    "about": "Biz haqimizda",
+    "about": "Festival haqida",
     "news": "Yangiliklar",
     "gallery": "Galereya",
     "contact": "Boğlaniş",
@@ -549,9 +549,9 @@
     "bg_alt": "Qovun sayli festivali va Xiva Içan Qal'a manzarasi",
     "buy_tickets_title": "Festival çiptalarini xarid qiliş sahifasiga ötiş",
     "about_us_title": "Festival haqida batafsil ma'lumot oliş",
-    "about_festival": "Festival haqida",
-    "about_festival_title": "Festival dasturi va ma'lumotlari bilan tanişiş",
-    "about_us": "Biz haqimizda",
+    "about_festival": "Video lavha",
+    "about_festival_title": "Festival video lavhasini köriş",
+    "about_us": "Festival haqida",
     "elder_alt": "Qovun uşlagan Xiva oqsoqoli",
     "bubble_text": "Keling, qovundan oling!",
     "bubble_texts": [

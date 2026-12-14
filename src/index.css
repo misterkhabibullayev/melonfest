@@ -93,6 +93,18 @@ html.text-size-normal {
 html.text-size-large {
   font-size: var(--primitive-fontSize-lg);
 }
+html.grayscale-mode::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  backdrop-filter: grayscale(1);
+  -webkit-backdrop-filter: grayscale(1);
+}
+html.grayscale-mode :fullscreen {
+  filter: grayscale(1);
+}
 
 @layer components {
   /* Standard Components with Design Tokens */

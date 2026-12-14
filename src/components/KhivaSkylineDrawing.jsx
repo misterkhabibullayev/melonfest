@@ -21,18 +21,21 @@ export const KhivaSkylineDrawing = ({ className = '' }) => {
       <svg
         viewBox="0 0 1440 310"
         fill="none"
-        preserveAspectRatio="xMinYMax slice"
+        preserveAspectRatio="xMidYMax meet"
         xmlns="http://www.w3.org/2000/svg"
-        className="w-full h-full block"
+        className="w-full h-auto block"
       >
         <defs>
           {/* Left & center-left prominent, smoothly softening behind the elder on the right */}
           <linearGradient id="khiva-skyline-fade" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="white" stopOpacity="0.95" />
+            <stop offset="0%" stopColor="white" stopOpacity="0" />
+            <stop offset="4%" stopColor="white" stopOpacity="0.88" />
+            <stop offset="8%" stopColor="white" stopOpacity="0.95" />
             <stop offset="52%" stopColor="white" stopOpacity="0.92" />
             <stop offset="70%" stopColor="white" stopOpacity="0.52" />
             <stop offset="86%" stopColor="white" stopOpacity="0.2" />
-            <stop offset="100%" stopColor="white" stopOpacity="0.06" />
+            <stop offset="96%" stopColor="white" stopOpacity="0.04" />
+            <stop offset="100%" stopColor="white" stopOpacity="0" />
           </linearGradient>
 
           {/* Subtle translucent architectural wash inside monuments */}

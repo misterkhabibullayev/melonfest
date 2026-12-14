@@ -877,7 +877,7 @@ export const AboutPage = () => {
           />
 
           {/* Khiva Ichan Qala Architectural Skyline Drawing along bottom */}
-          <KhivaSkylineDrawing className="absolute inset-x-0 bottom-0 h-44 sm:h-60 text-accent/20 pointer-events-none" />
+          <KhivaSkylineDrawing className="absolute inset-x-0 bottom-0 w-full text-accent/20 pointer-events-none" />
 
           {/* Subtle golden top hairline accent */}
           <div

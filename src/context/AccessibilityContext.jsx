@@ -18,12 +18,15 @@ export const AccessibilityProvider = ({ children }) => {
   }, [theme]);
 
   useEffect(() => {
-    // Grayscale application
+    // Toggle grayscale-mode class on <html> (rendered via a pointer-events-none fixed
+    // backdrop-filter overlay in CSS) instead of setting filter on <body>, which would
+    // create a containing block and break position: fixed modals, header, and video players.
+    document.body.style.filter = '';
     if (grayscale) {
-      document.body.style.filter = 'grayscale(1)';
+      document.documentElement.classList.add('grayscale-mode');
       localStorage.setItem('gray', 'true');
     } else {
-      document.body.style.filter = 'none';
+      document.documentElement.classList.remove('grayscale-mode');
       localStorage.removeItem('gray');
     }
   }, [grayscale]);

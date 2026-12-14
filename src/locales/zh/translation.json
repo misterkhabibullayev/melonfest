@@ -1,7 +1,7 @@
 {
   "navlinks": {
     "home": "首页",
-    "about": "关于我们",
+    "about": "关于节日",
     "news": "新闻",
     "gallery": "图库",
     "contact": "联系我们",
@@ -561,9 +561,9 @@
     "bg_alt": "希瓦甜瓜节与伊钦卡拉全景",
     "buy_tickets_title": "前往甜瓜节购票页面",
     "about_us_title": "了解更多关于节日与主办方的信息",
-    "about_festival": "关于节日",
-    "about_festival_title": "浏览节日日程与详情",
-    "about_us": "关于我们",
+    "about_festival": "节日视频",
+    "about_festival_title": "观看节日宣传视频",
+    "about_us": "关于节日",
     "elder_alt": "手捧甜瓜的希瓦长者",
     "bubble_text": "快来尝尝甜瓜吧！",
     "bubble_texts": [

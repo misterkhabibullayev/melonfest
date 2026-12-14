@@ -100,10 +100,10 @@ export const HeroSection = ({ startAnimation = true }) => {
               : { opacity: 0, y: 18 }
           }
           transition={{ duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="pointer-events-none absolute -left-14 right-0 sm:left-0 bottom-0 z-[1] h-[210px] sm:h-[250px] lg:h-[285px] xl:h-[320px]"
+          className="pointer-events-none absolute -left-14 right-0 sm:left-0 bottom-0 z-[1] lg:flex lg:justify-center"
           aria-hidden="true"
         >
-          <KhivaSkylineDrawing className="w-full h-full text-[#5A5430]/45 dark:text-[#F2C14E]/40" />
+          <KhivaSkylineDrawing className="w-full lg:max-w-[1440px] text-[#5A5430]/45 dark:text-[#F2C14E]/40" />
         </motion.div>
 
         <div className="container max-w-7xl mx-auto px-4 sm:px-6 relative z-10 h-full flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-12">
@@ -130,7 +130,7 @@ export const HeroSection = ({ startAnimation = true }) => {
               )}
             </motion.p>
 
-            {/* Action Buttons: Festival haqida (Video Modal trigger) & Biz haqimizda */}
+            {/* Action Buttons: Video lavha (Video Modal trigger) & Festival haqida */}
             <motion.div
               variants={heroItem}
               className="flex flex-wrap items-center justify-start gap-4 sm:gap-5 pt-2"
@@ -141,15 +141,15 @@ export const HeroSection = ({ startAnimation = true }) => {
                 className="button-primary relative gap-2.5 px-7 py-3 text-sm sm:text-base rounded-xl shadow-sm focus-ring"
                 title={t(
                   "hero.about_festival_title",
-                  "Festival haqida videoni ko'rish",
+                  "Festival video lavhasini ko'rish",
                 )}
                 aria-label={t(
                   "hero.about_festival_title",
-                  "Festival haqida videoni ko'rish",
+                  "Festival video lavhasini ko'rish",
                 )}
               >
                 <Play className="w-4 h-4 shrink-0 fill-current" aria-hidden="true" />
-                <span>{t("hero.about_festival", "Festival haqida")}</span>
+                <span>{t("hero.about_festival", "Video lavha")}</span>
               </button>
 
               <Link
@@ -165,7 +165,7 @@ export const HeroSection = ({ startAnimation = true }) => {
                 )}
               >
                 <span>
-                  {t("hero.about_us", t("navlinks.about", "Biz haqimizda"))}
+                  {t("hero.about_us", t("navlinks.about", "Festival haqida"))}
                 </span>
                 <ChevronRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </Link>

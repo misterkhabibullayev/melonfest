@@ -1,7 +1,7 @@
 {
   "navlinks": {
     "home": "Home",
-    "about": "About Us",
+    "about": "About Festival",
     "news": "News",
     "gallery": "Gallery",
     "contact": "Contact",
@@ -561,9 +561,9 @@
     "bg_alt": "Melon Festival and Khiva Ichan Qala panorama",
     "buy_tickets_title": "Go to festival ticket purchase page",
     "about_us_title": "Learn more about the festival and organizers",
-    "about_festival": "About Festival",
-    "about_festival_title": "Explore festival schedule and details",
-    "about_us": "About Us",
+    "about_festival": "Watch Video",
+    "about_festival_title": "Watch the festival video",
+    "about_us": "About Festival",
     "elder_alt": "Khiva elder holding a melon",
     "bubble_text": "Come and taste the melon!",
     "bubble_texts": [

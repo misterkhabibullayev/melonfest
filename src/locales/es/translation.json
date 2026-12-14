@@ -1,7 +1,7 @@
 {
   "navlinks": {
     "home": "Inicio",
-    "about": "Sobre nosotros",
+    "about": "Sobre el festival",
     "news": "Noticias",
     "gallery": "Galería",
     "contact": "Contacto",
@@ -561,9 +561,9 @@
     "bg_alt": "Festival del Melón y panorama de Ichan Kala en Jiva",
     "buy_tickets_title": "Ir a la página de compra de entradas",
     "about_us_title": "Conoce más sobre el festival y los organizadores",
-    "about_festival": "Sobre el festival",
-    "about_festival_title": "Explorar el programa y detalles del festival",
-    "about_us": "Sobre nosotros",
+    "about_festival": "Ver video",
+    "about_festival_title": "Ver el video del festival",
+    "about_us": "Sobre el festival",
     "elder_alt": "Anciano de Jiva sosteniendo un melón",
     "bubble_text": "¡Ven y prueba el melón!",
     "bubble_texts": [
