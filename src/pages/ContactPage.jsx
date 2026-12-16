@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   AlertCircle,
@@ -27,7 +27,7 @@ import {
 } from '../components/DecorativePattern';
 import { PhoneCountryInput } from '../components/PhoneCountryInput';
 
-const MAX_MESSAGE_LENGTH = 1000;
+const MAX_MESSAGE_LENGTH = 500;
 
 const fadeUp = {
   hidden: { opacity: 0, y: 18 },
@@ -110,6 +110,27 @@ export const ContactPage = () => {
   const [errorMsg, setErrorMsg] = useState('');
   const [copiedKey, setCopiedKey] = useState(null);
   const [showExtraPhones, setShowExtraPhones] = useState(false);
+  const phoneDropdownRef = useRef(null);
+
+  useEffect(() => {
+    if (!showExtraPhones) return;
+    const handlePointerDown = (event) => {
+      if (phoneDropdownRef.current && !phoneDropdownRef.current.contains(event.target)) {
+        setShowExtraPhones(false);
+      }
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setShowExtraPhones(false);
+      }
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [showExtraPhones]);
 
   const isOpen = useMemo(() => isOfficeOpenNow(), []);
 
@@ -561,64 +582,123 @@ export const ContactPage = () => {
                 </div>
               </div>
 
-              {/* Clean 2-Column Primary Contact Grid (1 Primary Phone + Email) */}
+              {/* Clean 2-Column Primary Contact Grid (1 Primary Phone + Stacked Dropdown & Email) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {/* Primary Phone */}
-                <div className="rounded-2xl bg-[#F6F7F3] dark:bg-white/[0.04] px-3.5 py-3 flex items-center justify-between gap-2">
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-muted mb-1">
-                      <Phone className="w-3 h-3 text-primary dark:text-accent shrink-0" aria-hidden="true" />
-                      <span>{t('contact_page.phone_label')}</span>
+                {/* Primary Phone + Floating Stacked Dropdown */}
+                <div ref={phoneDropdownRef} className="relative">
+                  <div className="rounded-2xl bg-[#F6F7F3] dark:bg-white/[0.04] px-3.5 py-3 flex items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-muted mb-1">
+                        <Phone className="w-3 h-3 text-primary dark:text-accent shrink-0" aria-hidden="true" />
+                        <span>{t('contact_page.phone_label')}</span>
+                      </div>
+                      <a
+                        href={`tel:${primaryPhone}`}
+                        className="text-xs sm:text-sm font-bold text-content hover:text-primary dark:hover:text-accent font-timer tabular-nums transition-colors block truncate focus-ring rounded"
+                      >
+                        {formatPhoneDisplay(primaryPhone)}
+                      </a>
                     </div>
-                    <a
-                      href={`tel:${primaryPhone}`}
-                      className="text-xs sm:text-sm font-bold text-content hover:text-primary dark:hover:text-accent font-timer tabular-nums transition-colors block truncate focus-ring rounded"
-                    >
-                      {formatPhoneDisplay(primaryPhone)}
-                    </a>
-                  </div>
 
-                  <div className="flex items-center gap-1 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => handleCopy(primaryPhone, formatPhoneDisplay(primaryPhone))}
-                      aria-label={t('contact.copy', 'Copy')}
-                      title={copiedKey === primaryPhone ? t('contact.copied') : t('contact.copy')}
-                      className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors cursor-pointer focus-ring ${
-                        copiedKey === primaryPhone
-                          ? 'bg-primary text-primary-foreground'
-                          : 'text-muted hover:text-content hover:bg-white dark:hover:bg-white/10'
-                      }`}
-                    >
-                      {copiedKey === primaryPhone ? (
-                        <Check className="w-3.5 h-3.5" aria-hidden="true" />
-                      ) : (
-                        <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                      )}
-                    </button>
-
-                    {extraPhones.length > 0 && (
+                    <div className="flex items-center gap-1 shrink-0">
                       <button
                         type="button"
-                        onClick={() => setShowExtraPhones((v) => !v)}
-                        aria-expanded={showExtraPhones}
-                        title={t('contact_page.more_phones')}
-                        className={`h-7 px-1.5 rounded-lg inline-flex items-center gap-0.5 text-[11px] font-bold transition-colors cursor-pointer focus-ring ${
-                          showExtraPhones
-                            ? 'bg-primary/15 text-primary'
+                        onClick={() => handleCopy(primaryPhone, formatPhoneDisplay(primaryPhone))}
+                        aria-label={t('contact.copy', 'Copy')}
+                        title={copiedKey === primaryPhone ? t('contact.copied') : t('contact.copy')}
+                        className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors cursor-pointer focus-ring ${
+                          copiedKey === primaryPhone
+                            ? 'bg-primary text-primary-foreground'
                             : 'text-muted hover:text-content hover:bg-white dark:hover:bg-white/10'
                         }`}
                       >
-                        <span>+{extraPhones.length}</span>
-                        <ChevronDown
-                          className={`w-3 h-3 transition-transform duration-200 ${
-                            showExtraPhones ? 'rotate-180' : ''
-                          }`}
-                          aria-hidden="true"
-                        />
+                        {copiedKey === primaryPhone ? (
+                          <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                        ) : (
+                          <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                        )}
                       </button>
-                    )}
+
+                      {extraPhones.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => setShowExtraPhones((v) => !v)}
+                          aria-expanded={showExtraPhones}
+                          aria-haspopup="menu"
+                          title={t('contact_page.more_phones')}
+                          className={`h-7 px-1.5 rounded-lg inline-flex items-center gap-0.5 text-[11px] font-bold transition-colors cursor-pointer focus-ring ${
+                            showExtraPhones
+                              ? 'bg-primary/15 text-primary'
+                              : 'text-muted hover:text-content hover:bg-white dark:hover:bg-white/10'
+                          }`}
+                        >
+                          <span>+{extraPhones.length}</span>
+                          <ChevronDown
+                            className={`w-3 h-3 transition-transform duration-200 ${
+                              showExtraPhones ? 'rotate-180' : ''
+                            }`}
+                            aria-hidden="true"
+                          />
+                        </button>
+                      )}
+                    </div>
                   </div>
+
+                  {/* Stacked Extra Phone Numbers Dropdown (stays strictly under Phone) */}
+                  <AnimatePresence initial={false}>
+                    {showExtraPhones && extraPhones.length > 0 && (
+                      <motion.div
+                        role="menu"
+                        initial={{ opacity: 0, y: -6, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: -6, scale: 0.98 }}
+                        transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                        className="absolute left-0 right-0 top-[calc(100%+8px)] z-30 rounded-2xl bg-card p-1.5 shadow-[0_14px_34px_-8px_rgba(0,0,0,0.16)] dark:shadow-[0_16px_38px_-8px_rgba(0,0,0,0.65)] ring-1 ring-black/[0.05] dark:ring-white/[0.08]"
+                      >
+                        <div className="flex flex-col gap-1">
+                          {extraPhones.map((rawPhone) => {
+                            const formatted = formatPhoneDisplay(rawPhone);
+                            const isCopied = copiedKey === rawPhone;
+                            return (
+                              <div
+                                key={rawPhone}
+                                role="menuitem"
+                                className="flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 hover:bg-[#F6F7F3] dark:hover:bg-white/[0.06] transition-colors"
+                              >
+                                <a
+                                  href={`tel:${rawPhone}`}
+                                  className="inline-flex items-center gap-2 min-w-0 text-xs sm:text-[13px] font-bold text-content hover:text-primary dark:hover:text-accent font-timer tabular-nums transition-colors focus-ring rounded truncate"
+                                >
+                                  <Phone
+                                    className="w-3.5 h-3.5 text-primary/80 dark:text-accent/80 shrink-0"
+                                    aria-hidden="true"
+                                  />
+                                  <span className="truncate">{formatted}</span>
+                                </a>
+                                <button
+                                  type="button"
+                                  onClick={() => handleCopy(rawPhone, formatted)}
+                                  aria-label={t('contact.copy', 'Copy')}
+                                  title={isCopied ? t('contact.copied') : t('contact.copy')}
+                                  className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors cursor-pointer focus-ring shrink-0 ${
+                                    isCopied
+                                      ? 'bg-primary text-primary-foreground'
+                                      : 'text-muted hover:text-content hover:bg-white dark:hover:bg-white/10'
+                                  }`}
+                                >
+                                  {isCopied ? (
+                                    <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                                  ) : (
+                                    <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                                  )}
+                                </button>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
 
                 {/* Email */}
@@ -655,56 +735,6 @@ export const ContactPage = () => {
                   </button>
                 </div>
               </div>
-
-              {/* Optional Collapsible Additional Phone Lines */}
-              <AnimatePresence initial={false}>
-                {showExtraPhones && extraPhones.length > 0 && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.22 }}
-                    className="overflow-hidden"
-                  >
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                      {extraPhones.map((rawPhone) => {
-                        const formatted = formatPhoneDisplay(rawPhone);
-                        const isCopied = copiedKey === rawPhone;
-                        return (
-                          <div
-                            key={rawPhone}
-                            className="flex items-center justify-between gap-2 rounded-xl bg-[#F6F7F3] dark:bg-white/[0.04] px-3.5 py-2"
-                          >
-                            <a
-                              href={`tel:${rawPhone}`}
-                              className="text-xs font-bold text-content hover:text-primary dark:hover:text-accent font-timer tabular-nums transition-colors focus-ring rounded"
-                            >
-                              {formatted}
-                            </a>
-                            <button
-                              type="button"
-                              onClick={() => handleCopy(rawPhone, formatted)}
-                              aria-label={t('contact.copy', 'Copy')}
-                              title={isCopied ? t('contact.copied') : t('contact.copy')}
-                              className={`w-6 h-6 rounded-md flex items-center justify-center transition-colors cursor-pointer focus-ring shrink-0 ${
-                                isCopied
-                                  ? 'bg-primary text-primary-foreground'
-                                  : 'text-muted hover:text-content hover:bg-white dark:hover:bg-white/10'
-                              }`}
-                            >
-                              {isCopied ? (
-                                <Check className="w-3 h-3" aria-hidden="true" />
-                              ) : (
-                                <Copy className="w-3 h-3" aria-hidden="true" />
-                              )}
-                            </button>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
 
               {/* Bottom Bar: Work Days + Socials + Khiva 360 */}
               <div className="pt-4 border-t border-border/70 flex flex-wrap items-center justify-between gap-3">

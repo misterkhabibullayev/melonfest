@@ -108,6 +108,100 @@ export const formatNewsDate = (isoString, i18nLang = 'en') => {
   }
 };
 
+export const NETWORK_ISSUE_EVENT = 'qovunsayli:network-issue';
+
+export const notifyNetworkIssue = (err) => {
+  if (typeof window === 'undefined') return;
+  if (err?.name === 'AbortError' || err?.code === 'NOT_FOUND') return;
+  const kind = classifyRequestError(err);
+  window.dispatchEvent(
+    new CustomEvent(NETWORK_ISSUE_EVENT, {
+      detail: { kind },
+    })
+  );
+};
+
+/**
+ * Fetch wrapper with timeout support that preserves caller AbortSignal.
+ * Throws an Error with `code = 'TIMEOUT'` when the request exceeds `timeoutMs`.
+ */
+const fetchWithTimeout = async (url, options = {}, timeoutMs = 12000) => {
+  const { signal: externalSignal, silent = false, ...rest } = options;
+  const controller = new AbortController();
+  let timedOut = false;
+
+  const onExternalAbort = () => controller.abort();
+  if (externalSignal) {
+    if (externalSignal.aborted) {
+      controller.abort();
+    } else {
+      externalSignal.addEventListener('abort', onExternalAbort, { once: true });
+    }
+  }
+
+  const timer = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, timeoutMs);
+
+  try {
+    const res = await fetch(url, { ...rest, signal: controller.signal });
+    if (res.status >= 500 && !silent) {
+      const serverErr = new Error(`Server error (${res.status})`);
+      serverErr.status = res.status;
+      notifyNetworkIssue(serverErr);
+    }
+    return res;
+  } catch (err) {
+    if (timedOut) {
+      const timeoutErr = new Error('Request timed out');
+      timeoutErr.code = 'TIMEOUT';
+      if (!silent) notifyNetworkIssue(timeoutErr);
+      throw timeoutErr;
+    }
+    if (err?.name !== 'AbortError' && !silent) {
+      notifyNetworkIssue(err);
+    }
+    throw err;
+  } finally {
+    clearTimeout(timer);
+    externalSignal?.removeEventListener('abort', onExternalAbort);
+  }
+};
+
+/**
+ * Classifies an API/network error into a user-friendly category:
+ * 'offline' | 'slow_network' | 'network' | 'server'
+ */
+export const classifyRequestError = (err) => {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    return 'offline';
+  }
+  if (err?.code === 'TIMEOUT') {
+    return 'slow_network';
+  }
+  const status = Number(err?.status);
+  if (Number.isFinite(status) && status >= 400) {
+    return 'server';
+  }
+  const effectiveType =
+    typeof navigator !== 'undefined'
+      ? navigator.connection?.effectiveType
+      : null;
+  if (effectiveType === 'slow-2g' || effectiveType === '2g' || effectiveType === '3g') {
+    return 'slow_network';
+  }
+  if (
+    err?.name === 'TypeError' ||
+    /failed to fetch|networkerror|load failed|network request failed/i.test(
+      String(err?.message || '')
+    )
+  ) {
+    return 'network';
+  }
+  return 'server';
+};
+
 /**
  * Fetches news list from the Qovun Sayli backend.
  * Only appends query parameters that are explicitly provided.
@@ -118,6 +212,7 @@ export const fetchNews = async ({
   limit,
   year,
   signal,
+  silent = false,
 } = {}) => {
   const apiLang = toApiLang(lang);
   const params = new URLSearchParams();
@@ -136,14 +231,17 @@ export const fetchNews = async ({
     ? `${API_BASE_URL}/${apiLang}/news?${qs}`
     : `${API_BASE_URL}/${apiLang}/news`;
 
-  const res = await fetch(url, {
+  const res = await fetchWithTimeout(url, {
     method: 'GET',
     headers: { Accept: 'application/json' },
     signal,
+    silent,
   });
 
   if (!res.ok) {
-    throw new Error(`News request failed (${res.status})`);
+    const err = new Error(`News request failed (${res.status})`);
+    err.status = res.status;
+    throw err;
   }
 
   return res.json();
@@ -229,11 +327,14 @@ export const fetchNewsById = async ({ lang = 'en', id, signal } = {}) => {
   const apiLang = toApiLang(lang);
 
   try {
-    const res = await fetch(`${API_BASE_URL}/${apiLang}/news/${encodeURIComponent(id)}`, {
-      method: 'GET',
-      headers: { Accept: 'application/json' },
-      signal,
-    });
+    const res = await fetchWithTimeout(
+      `${API_BASE_URL}/${apiLang}/news/${encodeURIComponent(id)}`,
+      {
+        method: 'GET',
+        headers: { Accept: 'application/json' },
+        signal,
+      }
+    );
     if (res.ok) {
       const payload = await res.json();
       const candidate = payload?.item || payload?.data || payload;
@@ -251,7 +352,9 @@ export const fetchNewsById = async ({ lang = 'en', id, signal } = {}) => {
   const found = items.find((item) => String(item.id) === String(id));
   if (found) return found;
 
-  throw new Error('News article not found');
+  const notFoundErr = new Error('News article not found');
+  notFoundErr.code = 'NOT_FOUND';
+  throw notFoundErr;
 };
 
 /**
@@ -266,7 +369,7 @@ export const sendContactMessage = async ({
   signal,
 } = {}) => {
   const apiLang = toApiLang(lang);
-  const res = await fetch(`${API_BASE_URL}/${apiLang}/contacts`, {
+  const res = await fetchWithTimeout(`${API_BASE_URL}/${apiLang}/contacts`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -305,14 +408,19 @@ export const fetchGallery = async ({
     limit: String(limit),
   });
 
-  const res = await fetch(`${API_BASE_URL}/${apiLang}/gallery?${params.toString()}`, {
-    method: 'GET',
-    headers: { Accept: 'application/json' },
-    signal,
-  });
+  const res = await fetchWithTimeout(
+    `${API_BASE_URL}/${apiLang}/gallery?${params.toString()}`,
+    {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+      signal,
+    }
+  );
 
   if (!res.ok) {
-    throw new Error(`Gallery request failed (${res.status})`);
+    const err = new Error(`Gallery request failed (${res.status})`);
+    err.status = res.status;
+    throw err;
   }
 
   return res.json();

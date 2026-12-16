@@ -5,7 +5,6 @@ import {
   ArrowRight,
   CalendarDays,
   Eye,
-  RefreshCw,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import {
@@ -14,6 +13,7 @@ import {
   getLocalizedNewsContent,
 } from '../services/api';
 import { GirihPattern, TitleOrnament } from './DecorativePattern';
+import { ErrorRetryState } from './ErrorRetryState';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -84,7 +84,7 @@ export const NewsSection = ({ onInitialLoad }) => {
         loadedImages = nextItems.map((item) => item?.image).filter(Boolean);
       } catch (err) {
         if (err?.name === 'AbortError') return;
-        setError(err?.message || 'Failed to load news');
+        setError(err || new Error('Failed to load news'));
       } finally {
         if (!signal?.aborted) {
           setLoading(false);
@@ -171,19 +171,10 @@ export const NewsSection = ({ onInitialLoad }) => {
 
         {/* Error State */}
         {!loading && error && (
-          <div className="max-w-lg mx-auto rounded-3xl bg-card p-8 text-center space-y-4 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)] dark:shadow-[0_6px_28px_-6px_rgba(0,0,0,0.45)]">
-            <p className="text-sm sm:text-base text-muted">
-              {t('ui.news_error', 'Unable to load latest news right now.')}
-            </p>
-            <button
-              type="button"
-              onClick={() => setRetryCount((c) => c + 1)}
-              className="button-primary gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm focus-ring"
-            >
-              <RefreshCw className="w-4 h-4" aria-hidden="true" />
-              <span>{t('ui.retry', 'Try again')}</span>
-            </button>
-          </div>
+          <ErrorRetryState
+            error={error}
+            onRetry={() => setRetryCount((c) => c + 1)}
+          />
         )}
 
         {/* Live News Editorial Grid */}

@@ -13,6 +13,7 @@ import { useAuth } from "../context/AuthContext";
 import { AccessibilityModal } from "./AccessibilityModal";
 import { LanguageDropdown } from "./LanguageDropdown";
 import { MobileDrawer } from "./MobileDrawer";
+import { SiteSearchModal } from "./SiteSearchModal";
 
 export const Header = () => {
   const { t } = useTranslation();
@@ -130,6 +131,7 @@ export const Header = () => {
             {/* Right Utilities & User Auth Action */}
             <div className="flex items-center gap-1.5 sm:gap-2">
               <div className="flex items-center gap-1 sm:gap-1.5">
+                <SiteSearchModal isOverHero={isOverHero} />
                 <AccessibilityModal isOverHero={isOverHero} />
                 <LanguageDropdown isOverHero={isOverHero} />
               </div>

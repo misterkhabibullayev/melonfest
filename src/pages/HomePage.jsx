@@ -98,7 +98,9 @@ export const HomePage = () => {
     let cancelled = false;
     const isCancelled = () => cancelled || activeRunRef.current !== runKey;
 
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (!location.hash) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
 
     if (hasShownInitialPreloader) {
       setShowPreloader(false);

@@ -3,13 +3,33 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { OverlayScrollbar } from '../components/OverlayScrollbar';
+import { NetworkToast } from '../components/NetworkToast';
 
 export const RootLayout = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
+    if (hash) {
+      const targetId = hash.replace(/^#/, '');
+      const scrollToTarget = () => {
+        const el = document.getElementById(targetId);
+        if (!el) return false;
+        const headerOffset = 96;
+        const top = el.getBoundingClientRect().top + window.scrollY - headerOffset;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        return true;
+      };
+
+      if (!scrollToTarget()) {
+        const timer = setTimeout(scrollToTarget, 120);
+        return () => clearTimeout(timer);
+      }
+      return undefined;
+    }
+
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-  }, [pathname]);
+    return undefined;
+  }, [pathname, hash]);
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -19,6 +39,7 @@ export const RootLayout = () => {
       </main>
       <Footer />
       <OverlayScrollbar />
+      <NetworkToast />
     </div>
   );
 };

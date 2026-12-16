@@ -9,7 +9,7 @@ import {
 import { motion } from 'framer-motion';
 import { siteConfig } from '../config/siteConfig';
 import { KhivaTilePattern } from './DecorativePattern';
-import { MacBook3DMockup } from './MacBook3DMockup';
+import { Tablet3DMockup } from './Tablet3DMockup';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -136,7 +136,7 @@ export const SocialSection = () => {
               </div>
             </motion.div>
 
-            {/* Right: 3D Open MacBook Pro Mockup with @qovunsayli Instagram Screenshot */}
+            {/* Right: 3D Leaning-Back Tablet Mockup with @qovunsayli Instagram Screenshot */}
             <motion.div
               variants={fadeUp}
               custom={0.14}
@@ -150,9 +150,9 @@ export const SocialSection = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="@qovunsayli Instagram"
-                className="group relative block w-full max-w-[590px] focus-ring rounded-2xl transition-transform duration-500 ease-out hover:-translate-y-1.5"
+                className="group relative block w-full max-w-[590px] focus-ring rounded-2xl"
               >
-                <MacBook3DMockup
+                <Tablet3DMockup
                   screenSrc="/media/instagram-screen.jpg"
                   screenAlt="Qovun Sayli Instagram page"
                   urlLabel="instagram.com/qovunsayli"

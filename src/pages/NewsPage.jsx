@@ -29,6 +29,7 @@ import {
   TitleOrnament,
 } from '../components/DecorativePattern';
 import { ShareModal } from '../components/ShareModal';
+import { ErrorRetryState } from '../components/ErrorRetryState';
 
 const PAGE_SIZE = 10;
 const FALLBACK_IMG = '/media/about1.jpg';
@@ -302,7 +303,7 @@ export const NewsPage = () => {
         }
       } catch (err) {
         if (err?.name === 'AbortError') return;
-        setError(err?.message || 'Failed to load news');
+        setError(err || new Error('Failed to load news'));
       } finally {
         if (!signal?.aborted) {
           setLoading(false);
@@ -483,22 +484,10 @@ export const NewsPage = () => {
         {loading ? (
           <NewsListSkeleton />
         ) : error && items.length === 0 ? (
-          <div className="max-w-lg mx-auto rounded-3xl bg-card p-8 sm:p-10 text-center space-y-4 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)] dark:shadow-[0_6px_28px_-6px_rgba(0,0,0,0.45)]">
-            <div className="w-12 h-12 rounded-2xl bg-urgent/10 text-urgent mx-auto flex items-center justify-center">
-              <Newspaper className="w-6 h-6" aria-hidden="true" />
-            </div>
-            <p className="text-sm sm:text-base text-muted">
-              {t('ui.news_error')}
-            </p>
-            <button
-              type="button"
-              onClick={() => setRetryToken((c) => c + 1)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent hover:bg-accent-hover text-accent-foreground text-sm font-bold transition-colors cursor-pointer focus-ring"
-            >
-              <RefreshCw className="w-4 h-4" aria-hidden="true" />
-              <span>{t('ui.retry')}</span>
-            </button>
-          </div>
+          <ErrorRetryState
+            error={error}
+            onRetry={() => setRetryToken((c) => c + 1)}
+          />
         ) : filteredItems.length === 0 ? (
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -720,6 +709,7 @@ export const NewsDetailPage = () => {
   const [article, setArticle] = useState(initialArticle);
   const [loading, setLoading] = useState(!initialArticle);
   const [error, setError] = useState(null);
+  const [retryToken, setRetryToken] = useState(0);
   const [relatedNews, setRelatedNews] = useState([]);
   const [relatedLoading, setRelatedLoading] = useState(true);
   const [isShareOpen, setIsShareOpen] = useState(false);
@@ -752,7 +742,7 @@ export const NewsDetailPage = () => {
       } catch (err) {
         if (err?.name === 'AbortError') return;
         if (!stateItem) {
-          setError(err?.message || 'Article not found');
+          setError(err || new Error('Article not found'));
         }
       } finally {
         if (!controller.signal.aborted) {
@@ -764,7 +754,7 @@ export const NewsDetailPage = () => {
     loadArticle();
     return () => controller.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [id]);
+  }, [id, retryToken]);
 
   // Load 3 related latest articles with loading skeleton state
   useEffect(() => {
@@ -858,6 +848,12 @@ export const NewsDetailPage = () => {
                 <div className="h-4 w-4/5 rounded bg-border/35" />
               </div>
             </div>
+          ) : error && error?.code !== 'NOT_FOUND' ? (
+            <ErrorRetryState
+              error={error}
+              onRetry={() => setRetryToken((c) => c + 1)}
+              className="py-14"
+            />
           ) : error || !article ? (
             <div className="max-w-md mx-auto py-16 px-4 text-center space-y-5">
               <span className="mx-auto w-16 h-16 rounded-full bg-accent/15 border border-accent/35 text-[#B87D14] dark:text-accent flex items-center justify-center">

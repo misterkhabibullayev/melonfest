@@ -6,12 +6,12 @@ import {
   ChevronLeft,
   ChevronRight,
   Expand,
-  RefreshCw,
   X,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { fetchGallery } from '../services/api';
 import { TitleOrnament } from './DecorativePattern';
+import { ErrorRetryState } from './ErrorRetryState';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -141,7 +141,7 @@ export const GalleryMarqueeSection = ({ onInitialLoad }) => {
           .filter(Boolean);
       } catch (err) {
         if (err?.name === 'AbortError') return;
-        setError(err?.message || 'Failed to load gallery');
+        setError(err || new Error('Failed to load gallery'));
       } finally {
         if (!signal?.aborted) {
           setLoading(false);
@@ -254,19 +254,10 @@ export const GalleryMarqueeSection = ({ onInitialLoad }) => {
             </>
           ) : error && allPhotos.length === 0 ? (
             <div className="container max-w-xl mx-auto px-4">
-              <div className="rounded-2xl bg-card p-8 text-center space-y-4 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)] dark:shadow-[0_6px_28px_-6px_rgba(0,0,0,0.45)]">
-                <p className="text-sm text-muted">
-                  {t('section.gallery_error', 'Unable to load gallery photos right now.')}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setRetryCount((c) => c + 1)}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary text-primary-foreground text-xs font-bold hover:bg-primary-hover transition-colors cursor-pointer focus-ring"
-                >
-                  <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{t('ui.retry', 'Try again')}</span>
-                </button>
-              </div>
+              <ErrorRetryState
+                error={error}
+                onRetry={() => setRetryCount((c) => c + 1)}
+              />
             </div>
           ) : (
             <>

@@ -607,7 +607,7 @@ export const AboutPage = () => {
 
           {/* Grand Prize + Venue & Date Cards */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            {/* Grand Prize Highlight Card with Chevrolet Tracker Showcase Background */}
+            {/* Grand Prize Highlight Card with Mystery Gray Car Silhouette & Question Mark */}
             <motion.div
               variants={fadeUp}
               custom={0.05}
@@ -616,26 +616,124 @@ export const AboutPage = () => {
               viewport={{ once: true, amount: 0.2 }}
               className="group lg:col-span-6 relative min-h-[300px] sm:min-h-[320px] rounded-3xl overflow-hidden shadow-lg bg-[#14180F] flex flex-col justify-between p-6 sm:p-8"
             >
-              {/* Background Chevrolet Tracker Image */}
-              <img
-                src="/media/chevrolet-tracker.webp"
-                alt={t('about_page.venue_partners.prize_value')}
-                loading="lazy"
-                className="absolute inset-0 w-full h-full object-cover object-[72%_center] sm:object-right transition-transform duration-700 ease-out group-hover:scale-105"
-              />
-
-              {/* Directional readability scrims keeping car crisp on right & text legible on left */}
+              {/* Subtle Studio Ambient Spotlight behind Mystery Car Silhouette */}
               <div
-                className="absolute inset-0 bg-gradient-to-r from-[#14180F]/95 via-[#14180F]/75 sm:via-[#14180F]/65 to-[#14180F]/10 pointer-events-none"
-                aria-hidden="true"
-              />
-              <div
-                className="absolute inset-0 bg-gradient-to-t from-[#14180F]/80 via-transparent to-[#14180F]/25 pointer-events-none"
+                className="pointer-events-none absolute -right-12 top-1/2 -translate-y-1/2 w-[380px] h-[300px] rounded-full blur-[90px] opacity-40"
+                style={{
+                  background:
+                    'radial-gradient(circle, rgba(242, 193, 78, 0.26) 0%, rgba(120, 128, 140, 0.16) 55%, transparent 100%)',
+                }}
                 aria-hidden="true"
               />
 
-              <div className="relative z-10 max-w-[80%] sm:max-w-[58%] space-y-4">
-                <div className="w-11 h-11 rounded-2xl bg-accent/20 border border-accent/45 backdrop-blur-md flex items-center justify-center text-accent shadow-sm">
+              {/* Gray Car Outer Silhouette & Question Mark */}
+              <div
+                className="pointer-events-none absolute right-[-14%] sm:right-[-4%] bottom-[-4%] sm:bottom-0 w-[88%] sm:w-[68%] max-w-[430px] select-none transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="430 180 805 445"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="w-full h-auto block"
+                >
+                  <defs>
+                    <linearGradient id="about-car-gray-body" x1="0.15" y1="0" x2="0.85" y2="1">
+                      <stop offset="0%" stopColor="#7A818D" />
+                      <stop offset="32%" stopColor="#5A616E" />
+                      <stop offset="68%" stopColor="#404550" />
+                      <stop offset="100%" stopColor="#2A2E36" />
+                    </linearGradient>
+
+                    <linearGradient id="about-car-glass-shade" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stopColor="#2A2F37" stopOpacity="0.72" />
+                      <stop offset="100%" stopColor="#191C22" stopOpacity="0.82" />
+                    </linearGradient>
+
+                    <linearGradient id="about-car-rim-light" x1="0.08" y1="0" x2="0.92" y2="0.8">
+                      <stop offset="0%" stopColor="#E6EAF2" stopOpacity="0.62" />
+                      <stop offset="45%" stopColor="#B2BAC6" stopOpacity="0.28" />
+                      <stop offset="85%" stopColor="#6E7582" stopOpacity="0.10" />
+                      <stop offset="100%" stopColor="#2A2E36" stopOpacity="0" />
+                    </linearGradient>
+
+                    <radialGradient id="about-car-ground-shadow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stopColor="#050704" stopOpacity="0.78" />
+                      <stop offset="60%" stopColor="#050704" stopOpacity="0.34" />
+                      <stop offset="100%" stopColor="#050704" stopOpacity="0" />
+                    </radialGradient>
+
+                    <radialGradient id="about-q-halo" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stopColor="#F2C14E" stopOpacity="0.36" />
+                      <stop offset="50%" stopColor="#F2C14E" stopOpacity="0.12" />
+                      <stop offset="100%" stopColor="#F2C14E" stopOpacity="0" />
+                    </radialGradient>
+
+                    <linearGradient id="about-q-gold" x1="0.3" y1="0" x2="0.7" y2="1">
+                      <stop offset="0%" stopColor="#FFE18F" />
+                      <stop offset="50%" stopColor="#F2C14E" />
+                      <stop offset="100%" stopColor="#D49B27" />
+                    </linearGradient>
+
+                    <filter id="about-car-blur" x="-15%" y="-30%" width="130%" height="160%">
+                      <feGaussianBlur stdDeviation="11" />
+                    </filter>
+                  </defs>
+
+                  {/* Grounded dark floor shadow */}
+                  <ellipse
+                    cx="835"
+                    cy="575"
+                    rx="355"
+                    ry="28"
+                    fill="url(#about-car-ground-shadow)"
+                    filter="url(#about-car-blur)"
+                  />
+
+                  {/* Gray Outer Car Silhouette (no brand, grille, or headlight details) */}
+                  <path
+                    d="M 754 224 C 776 213, 818 210, 868 212 L 906 215 C 925 215, 938 216, 948 219 C 962 211, 986 207, 1022 210 C 1060 214, 1090 222, 1106 234 C 1126 242, 1139 250, 1146 260 C 1157 274, 1168 292, 1179 308 C 1191 317, 1197 327, 1195 340 C 1201 364, 1204 396, 1204 426 C 1204 449, 1198 468, 1185 482 C 1185 512, 1172 544, 1142 550 C 1118 554, 1102 536, 1096 502 L 924 532 C 914 574, 892 595, 858 595 C 826 595, 807 575, 799 555 C 748 560, 675 557, 619 551 C 604 568, 578 574, 550 572 C 524 569, 509 553, 502 535 C 482 531, 467 517, 464 498 C 462 478, 464 452, 466 434 C 469 418, 476 401, 483 386 C 490 370, 504 353, 526 342 C 554 329, 590 321, 624 314 C 621 304, 628 294, 641 294 C 648 294, 653 297, 655 301 C 686 271, 722 241, 754 224 Z"
+                    fill="url(#about-car-gray-body)"
+                    stroke="url(#about-car-rim-light)"
+                    strokeWidth="2.5"
+                    strokeLinejoin="round"
+                  />
+
+                  {/* Subtle silhouette window planes */}
+                  <path
+                    d="M 744 240 C 800 233, 875 232, 945 236 L 892 316 C 876 327, 838 331, 770 331 L 648 326 C 672 296, 706 263, 744 240 Z"
+                    fill="url(#about-car-glass-shade)"
+                  />
+                  <path
+                    d="M 974 236 C 1018 230, 1082 242, 1122 268 L 1140 296 C 1138 308, 1114 318, 1074 325 L 924 338 C 938 302, 956 262, 974 236 Z"
+                    fill="url(#about-car-glass-shade)"
+                  />
+
+                  {/* Subtle wheel silhouette recesses */}
+                  <ellipse cx="868" cy="516" rx="50" ry="71" fill="#1C2026" opacity="0.52" />
+                  <ellipse cx="868" cy="516" rx="28" ry="42" fill="#2B3038" opacity="0.45" />
+                  <ellipse cx="1142" cy="486" rx="35" ry="57" fill="#1C2026" opacity="0.52" />
+                  <ellipse cx="1142" cy="486" rx="19" ry="33" fill="#2B3038" opacity="0.45" />
+
+                  {/* Soft golden halo + dark frosted backdrop + Question Mark (?) */}
+                  <circle cx="888" cy="390" r="122" fill="url(#about-q-halo)" />
+                  <circle cx="888" cy="390" r="68" fill="#14180F" fillOpacity="0.62" />
+                  <path
+                    d="M 861 364 C 861 343, 876 330, 896 330 C 917 330, 932 342, 932 360 C 932 375, 923 384, 910 392 C 901 397, 898 403, 898 412 L 898 416 L 878 416 L 878 410 C 878 396, 884 387, 897 379 C 907 373, 911 368, 911 360 C 911 352, 904 346, 894 346 C 884 346, 877 353, 877 364 Z"
+                    fill="url(#about-q-gold)"
+                  />
+                  <circle cx="888" cy="439" r="11.5" fill="url(#about-q-gold)" />
+                </svg>
+              </div>
+
+              {/* Directional readability scrim keeping text crisp on left & silhouette clear on right */}
+              <div
+                className="absolute inset-0 bg-gradient-to-r from-[#14180F]/95 via-[#14180F]/65 sm:via-[#14180F]/45 to-transparent pointer-events-none"
+                aria-hidden="true"
+              />
+
+              <div className="relative z-10 max-w-[85%] sm:max-w-[54%] space-y-4">
+                <div className="w-11 h-11 rounded-2xl bg-accent/20 backdrop-blur-md flex items-center justify-center text-accent shadow-sm">
                   <Award className="w-5 h-5" aria-hidden="true" />
                 </div>
 

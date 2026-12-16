@@ -7,7 +7,6 @@ import {
   Expand,
   ExternalLink,
   Image as ImageIcon,
-  RefreshCw,
   X,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -17,6 +16,7 @@ import {
   KhivaTilePattern,
   TitleOrnament,
 } from '../components/DecorativePattern';
+import { ErrorRetryState } from '../components/ErrorRetryState';
 
 const PAGE_SIZE = 30;
 const DEFAULT_ASPECT_RATIO = 16 / 9;
@@ -270,7 +270,7 @@ export const GalleryPage = () => {
         setCurrentPage(pageNumber);
       } catch (err) {
         if (err?.name === 'AbortError') return;
-        setError(err?.message || 'Failed to load gallery');
+        setError(err || new Error('Failed to load gallery'));
       } finally {
         if (!signal?.aborted) {
           setLoading(false);
@@ -461,25 +461,15 @@ export const GalleryPage = () => {
               {loading ? (
                 <JustifiedSkeleton />
               ) : error && photos.length === 0 ? (
-                <div className="max-w-lg mx-auto rounded-3xl bg-card p-8 sm:p-10 text-center space-y-4 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)] dark:shadow-[0_6px_28px_-6px_rgba(0,0,0,0.45)]">
-                  <div className="w-12 h-12 rounded-2xl bg-urgent/10 text-urgent mx-auto flex items-center justify-center">
+                <ErrorRetryState
+                  error={error}
+                  onRetry={() => setRetryToken((c) => c + 1)}
+                />
+              ) : photos.length === 0 ? (
+                <div className="max-w-md mx-auto py-12 px-4 text-center space-y-3">
+                  <div className="w-14 h-14 rounded-2xl bg-accent/15 text-[#9C660D] dark:text-accent mx-auto flex items-center justify-center">
                     <ImageIcon className="w-6 h-6" aria-hidden="true" />
                   </div>
-                  <p className="text-sm sm:text-base text-muted">
-                    {t('section.gallery_error')}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setRetryToken((c) => c + 1)}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent hover:bg-accent-hover text-accent-foreground text-sm font-bold transition-colors cursor-pointer focus-ring"
-                  >
-                    <RefreshCw className="w-4 h-4" aria-hidden="true" />
-                    <span>{t('ui.retry')}</span>
-                  </button>
-                </div>
-              ) : photos.length === 0 ? (
-                <div className="max-w-lg mx-auto rounded-3xl bg-card p-10 text-center space-y-3 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)] dark:shadow-[0_6px_28px_-6px_rgba(0,0,0,0.45)]">
-                  <ImageIcon className="w-10 h-10 text-muted/60 mx-auto" aria-hidden="true" />
                   <p className="text-sm sm:text-base text-muted">
                     {t('gallery_page.empty')}
                   </p>

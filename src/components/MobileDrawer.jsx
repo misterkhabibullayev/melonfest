@@ -17,7 +17,8 @@ import {
   LogOut,
   Sun, 
   Moon, 
-  ExternalLink 
+  ExternalLink,
+  ChevronRight 
 } from 'lucide-react';
 
 export const MobileDrawer = ({ isOpen, onClose }) => {
@@ -165,8 +166,17 @@ export const MobileDrawer = ({ isOpen, onClose }) => {
                     }`
                   }
                 >
-                  <span>{t(item.titleKey)}</span>
-                  <span className="text-xs text-muted" aria-hidden="true">→</span>
+                  {({ isActive }) => (
+                    <>
+                      <span>{t(item.titleKey)}</span>
+                      <ChevronRight
+                        className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
+                          isActive ? 'text-primary' : 'text-muted/70'
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </>
+                  )}
                 </NavLink>
               );
             })}
