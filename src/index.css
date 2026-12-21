@@ -75,7 +75,7 @@
     color: var(--text);
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     transition: background-color var(--primitive-duration-normal) ease, color var(--primitive-duration-normal) ease;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -440,10 +440,10 @@ body::-webkit-scrollbar {
   margin-top: 0.45rem;
 }
 .news-prose blockquote {
-  border-left: 3px solid var(--accent);
-  padding: 0.75rem 1.25rem;
+  border: 1px solid rgb(var(--accent-rgb) / 0.24);
+  padding: 0.875rem 1.25rem;
   margin: 1.5rem 0;
-  border-radius: 0 0.75rem 0.75rem 0;
+  border-radius: 0.75rem;
   background-color: rgb(var(--accent-rgb) / 0.08);
   color: var(--text);
   font-style: italic;

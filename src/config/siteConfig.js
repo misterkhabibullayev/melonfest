@@ -23,9 +23,9 @@ export const siteConfig = {
   },
   socials: {
     telegram: "https://t.me/qovunsayli",
-    instagram: "https://instagram.com/qovunsayli",
-    youtube: "https://instagram.com/qovunsayli",
-    facebook: "https://instagram.com/qovunsayli"
+    instagram: "https://www.instagram.com/travelkhorezm/",
+    youtube: "https://www.instagram.com/travelkhorezm/",
+    facebook: "https://www.instagram.com/travelkhorezm/"
   },
   usefulLinks: [
     {

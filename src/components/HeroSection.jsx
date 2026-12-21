@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Play, ChevronRight, CalendarDays, Sprout, Sparkles } from "lucide-react";
+import { Play, ChevronRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
@@ -101,7 +101,7 @@ export const HeroSection = ({ startAnimation = true }) => {
 
         <div className="container max-w-7xl mx-auto px-4 sm:px-6 relative z-10 h-full flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-12">
           <motion.div
-            className="text-center lg:text-left max-w-2xl space-y-5 sm:space-y-6 lg:-mt-28 xl:-mt-32"
+            className="text-center lg:text-left max-w-2xl space-y-5 sm:space-y-6 lg:-mt-12 xl:-mt-14"
             variants={heroContainer}
             initial="hidden"
             animate={startAnimation || shouldReduceMotion ? "visible" : "hidden"}
@@ -115,7 +115,7 @@ export const HeroSection = ({ startAnimation = true }) => {
 
             <motion.p
               variants={heroItem}
-              className="text-base sm:text-lg lg:text-xl text-content/85 max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal drop-shadow-sm"
+              className="text-base sm:text-lg text-content/85 max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal drop-shadow-sm"
             >
               {t(
                 "hero.subtitle",
@@ -123,15 +123,15 @@ export const HeroSection = ({ startAnimation = true }) => {
               )}
             </motion.p>
 
-            {/* Action Buttons: Video lavha (Video Modal trigger) & Festival haqida */}
+            {/* Action Buttons: Circular Play trigger & Festival haqida pill */}
             <motion.div
               variants={heroItem}
-              className="flex flex-nowrap sm:flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-5 pt-2"
+              className="flex flex-nowrap sm:flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-3.5 pt-1.5"
             >
               <button
                 type="button"
                 onClick={() => setIsVideoOpen(true)}
-                className="button-primary relative gap-1.5 sm:gap-2.5 px-4 py-2.5 sm:px-7 sm:py-3 text-xs sm:text-base rounded-xl shadow-sm focus-ring whitespace-nowrap"
+                className="button-primary relative w-10 h-10 sm:w-11 sm:h-11 p-0 rounded-full shadow-sm ring-0 ring-accent/35 hover:ring-[6px] transition-[box-shadow,background-color] duration-300 focus-ring shrink-0"
                 title={t(
                   "hero.about_festival_title",
                   "Festival video lavhasini ko'rish",
@@ -141,13 +141,12 @@ export const HeroSection = ({ startAnimation = true }) => {
                   "Festival video lavhasini ko'rish",
                 )}
               >
-                <Play className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 fill-current" aria-hidden="true" />
-                <span>{t("hero.about_festival", "Video lavha")}</span>
+                <Play className="w-4 h-4 sm:w-[18px] sm:h-[18px] ml-0.5 shrink-0 fill-current" aria-hidden="true" />
               </button>
 
               <Link
                 to="/about"
-                className="relative inline-flex items-center justify-center gap-1.5 sm:gap-2.5 px-4 py-2.5 sm:px-7 sm:py-3 text-xs sm:text-base font-semibold text-content hover:text-[#14180F] bg-surface/80 dark:bg-white/10 hover:bg-accent dark:hover:bg-accent border border-border dark:border-white/25 hover:border-accent dark:hover:border-accent backdrop-blur-md rounded-xl cursor-pointer focus-ring transition-colors duration-300 whitespace-nowrap"
+                className="relative inline-flex items-center justify-center gap-1.5 sm:gap-2 h-10 sm:h-11 px-5 sm:px-6 text-xs sm:text-[15px] leading-snug font-semibold text-content hover:text-[#14180F] bg-transparent hover:bg-accent border border-content/25 dark:border-white/25 hover:border-accent dark:hover:border-accent backdrop-blur-[2px] rounded-full cursor-pointer focus-ring transition-colors duration-300 whitespace-nowrap"
                 title={t(
                   "hero.about_us_title",
                   "Festival haqida batafsil ma'lumot olish",
@@ -190,7 +189,7 @@ export const HeroSection = ({ startAnimation = true }) => {
             />
 
             <img
-              src="/media/heroimage.png"
+              src="/media/hero-elder.png"
               alt={t("hero.elder_alt", "Khiva elder holding a melon")}
               className="w-full h-auto block select-none relative z-[1]"
               style={{
@@ -201,96 +200,36 @@ export const HeroSection = ({ startAnimation = true }) => {
               }}
             />
 
-            {/* Typewriter Speech Bubble Text */}
-            <div
-              className="pointer-events-none select-none absolute left-[6.5%] top-[9%] w-[30%] h-[20%] flex items-center justify-center px-2 text-center -rotate-3 z-[3]"
+            {/* Separated 3D Thought Cloud with 3-bubble tail emerging from the elder */}
+            <motion.div
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 10, scale: 0.92 }}
+              animate={
+                startAnimation || shouldReduceMotion
+                  ? { opacity: 1, y: 0, scale: 1 }
+                  : { opacity: 0, y: 10, scale: 0.92 }
+              }
+              transition={{ duration: 0.6, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="pointer-events-none select-none absolute -left-[2%] sm:-left-[5%] lg:-left-[6%] top-[1%] sm:top-[0%] lg:-top-[1%] w-[36%] sm:w-[37%] lg:w-[38%] z-[3]"
               aria-hidden="true"
             >
-              <span className="font-display font-extrabold text-[#9A5B13] text-[11px] sm:text-[12.5px] lg:text-[14px] xl:text-[15px] leading-[1.15] tracking-tight">
-                {displayedText}
-                {!shouldReduceMotion && (
-                  <span
-                    className="typewriter-cursor inline-block w-[2px] h-[0.95em] bg-[#9A5B13] align-middle ml-0.5 rounded-full"
-                    aria-hidden="true"
-                  />
-                )}
-              </span>
-            </div>
+              <div className="hero-float-1 relative w-full">
+                <img
+                  src="/media/hero-cloud.png?v=2"
+                  alt=""
+                  className="w-full h-auto block drop-shadow-sm"
+                />
 
-            {/* Floating Info Card 1: Festival Date (top-right) */}
-            <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 14, scale: 0.96 }}
-              animate={
-                startAnimation || shouldReduceMotion
-                  ? { opacity: 1, y: 0, scale: 1 }
-                  : { opacity: 0, y: 14, scale: 0.96 }
-              }
-              transition={{ duration: 0.55, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute right-0 sm:-right-3 lg:-right-6 top-[10%] sm:top-[12%] z-20"
-            >
-              <div className="hero-float-1 flex items-center gap-2.5 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-2xl bg-card/85 dark:bg-card/80 backdrop-blur-md shadow-lg shadow-black/5 dark:shadow-black/35">
-                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-accent/15 border border-accent/30 flex items-center justify-center shrink-0">
-                  <CalendarDays className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#B87D14] dark:text-accent" aria-hidden="true" />
-                </div>
-                <div className="leading-tight pr-0.5">
-                  <div className="text-[11px] sm:text-xs font-extrabold text-content whitespace-nowrap">
-                    {t("hero.badge_date_title", "July – August")}
-                  </div>
-                  <div className="text-[10px] sm:text-[11px] text-muted whitespace-nowrap">
-                    {t("hero.badge_date_sub", "Khiva, Uzbekistan")}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Floating Info Card 2: Melon Varieties (bottom-left) */}
-            <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 14, scale: 0.96 }}
-              animate={
-                startAnimation || shouldReduceMotion
-                  ? { opacity: 1, y: 0, scale: 1 }
-                  : { opacity: 0, y: 14, scale: 0.96 }
-              }
-              transition={{ duration: 0.55, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute left-0 sm:-left-6 lg:-left-10 bottom-[22%] sm:bottom-[24%] z-20"
-            >
-              <div className="hero-float-2 flex items-center gap-2.5 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-2xl bg-card/85 dark:bg-card/80 backdrop-blur-md shadow-lg shadow-black/5 dark:shadow-black/35">
-                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center shrink-0">
-                  <Sprout className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-primary" aria-hidden="true" />
-                </div>
-                <div className="leading-tight pr-0.5">
-                  <div className="text-[11px] sm:text-xs font-extrabold text-content whitespace-nowrap">
-                    {t("hero.badge_varieties_title", "160+ Varieties")}
-                  </div>
-                  <div className="text-[10px] sm:text-[11px] text-muted whitespace-nowrap">
-                    {t("hero.badge_varieties_sub", "Sweet Khorezm harvest")}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Floating Info Card 3: Free Entry (bottom-right) */}
-            <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 14, scale: 0.96 }}
-              animate={
-                startAnimation || shouldReduceMotion
-                  ? { opacity: 1, y: 0, scale: 1 }
-                  : { opacity: 0, y: 14, scale: 0.96 }
-              }
-              transition={{ duration: 0.55, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute right-0 sm:-right-3 lg:-right-5 bottom-[7%] sm:bottom-[9%] z-20"
-            >
-              <div className="hero-float-3 flex items-center gap-2.5 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-2xl bg-card/85 dark:bg-card/80 backdrop-blur-md shadow-lg shadow-black/5 dark:shadow-black/35">
-                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-accent/15 border border-accent/30 flex items-center justify-center shrink-0">
-                  <Sparkles className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#B87D14] dark:text-accent" aria-hidden="true" />
-                </div>
-                <div className="leading-tight pr-0.5">
-                  <div className="text-[11px] sm:text-xs font-extrabold text-content whitespace-nowrap">
-                    {t("hero.badge_entry_title", "Free Entry")}
-                  </div>
-                  <div className="text-[10px] sm:text-[11px] text-muted whitespace-nowrap">
-                    {t("hero.badge_entry_sub", "Arda Khiva • Ichan Qala")}
-                  </div>
+                {/* Typewriter Speech Bubble Text centered inside the cloud */}
+                <div className="absolute left-[10%] right-[13%] top-[10%] h-[53%] flex items-center justify-center px-1.5 text-center -rotate-2">
+                  <span className="font-display font-extrabold text-[#9A5B13] text-[10.5px] sm:text-[12.5px] lg:text-[13.5px] xl:text-[15px] leading-[1.15] tracking-tight">
+                    {displayedText}
+                    {!shouldReduceMotion && (
+                      <span
+                        className="typewriter-cursor inline-block w-[2px] h-[0.95em] bg-[#9A5B13] align-middle ml-0.5 rounded-full"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </span>
                 </div>
               </div>
             </motion.div>

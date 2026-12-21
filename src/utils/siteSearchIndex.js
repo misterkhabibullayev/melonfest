@@ -201,7 +201,7 @@ export const buildSiteSearchIndex = (t, lang = 'uz', newsItems = []) => {
     title: t('social.banner_text', 'Instagram'),
     body: joinText(
       t('social.eyebrow', ''),
-      '@qovunsayli',
+      '@travelkhorezm',
       t('social.cta_primary', ''),
       t('social.cta_secondary', '')
     ),

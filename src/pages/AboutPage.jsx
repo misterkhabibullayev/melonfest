@@ -8,12 +8,8 @@ import {
   Sprout,
   Eye,
   ShoppingCart,
-  Music,
-  Palette,
-  Globe2,
   Sparkles,
   Calendar,
-  Clock,
   ChevronDown,
   ArrowRight,
   ArrowUpRight,
@@ -21,11 +17,18 @@ import {
   Images,
   Trophy,
   Mail,
+  Wheat,
+  Route,
+  Tent,
+  Landmark,
+  MicVocal,
 } from 'lucide-react';
 import { motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
 import { siteConfig } from '../config/siteConfig';
 import { GirihPattern, KhivaTilePattern, TitleOrnament } from '../components/DecorativePattern';
 import { KhivaSkylineDrawing } from '../components/KhivaSkylineDrawing';
+import { ProgramScrollShowcase } from '../components/ProgramScrollShowcase';
+import { ZonesVisualShowcase } from '../components/ZonesVisualShowcase';
 
 const statIcons = {
   1: Users,
@@ -34,14 +37,8 @@ const statIcons = {
   4: ShoppingCart,
 };
 
-const zoneIcons = {
-  tasting: Sprout,
-  awards: Trophy,
-  concerts: Music,
-  crafts: Palette,
-  tourism: Globe2,
-  family: Sparkles,
-};
+const timelineIcons = [Wheat, Route, Tent, Landmark];
+const storyHighlightIcons = [Wheat, Users, MicVocal];
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
@@ -87,7 +84,7 @@ const CountUpNumber = ({ value }) => {
   return <span ref={ref}>{displayValue}</span>;
 };
 
-const SectionHeading = ({ id, badge, title, subtitle }) => (
+const SectionHeading = ({ id, title, subtitle }) => (
   <motion.div
     variants={fadeUp}
     initial="hidden"
@@ -95,11 +92,6 @@ const SectionHeading = ({ id, badge, title, subtitle }) => (
     viewport={{ once: true, amount: 0.25 }}
     className="text-center max-w-3xl mx-auto space-y-3"
   >
-    {badge && (
-      <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-accent/15 border border-accent/30 text-[#B87D14] dark:text-accent text-xs font-bold uppercase tracking-wider">
-        <span>{badge}</span>
-      </div>
-    )}
     <div className="flex items-center justify-center gap-3 sm:gap-4">
       <TitleOrnament
         side="left"
@@ -131,6 +123,9 @@ export const AboutPage = () => {
   const rawTimeline = t('about_page.story.timeline', { returnObjects: true });
   const timeline = Array.isArray(rawTimeline) ? rawTimeline : [];
 
+  const rawStoryHighlights = t('about.highlights', { returnObjects: true });
+  const storyHighlights = Array.isArray(rawStoryHighlights) ? rawStoryHighlights : [];
+
   const rawZones = t('about_page.zones.items', { returnObjects: true });
   const zones = Array.isArray(rawZones) ? rawZones : [];
 
@@ -141,7 +136,7 @@ export const AboutPage = () => {
   const faqs = Array.isArray(rawFaqs) ? rawFaqs : [];
 
   return (
-    <div className="relative overflow-hidden">
+    <div className="relative overflow-x-clip">
       {/* Layered Khiva Ornamental Background (non-interactive, behind all content) */}
       <div
         className="pointer-events-none select-none absolute inset-0 overflow-hidden z-0"
@@ -240,34 +235,50 @@ export const AboutPage = () => {
         {/* SECTION 1: History, Narrative & Heritage Timeline */}
         <section className="space-y-10 sm:space-y-12" aria-labelledby="story-heading">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-            {/* Editorial Story Copy */}
+            {/* Editorial Story Card: Concise Lead + 3 Scannable Key Highlights */}
             <motion.div
               variants={fadeUp}
               custom={0.05}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.2 }}
-              className="lg:col-span-7 rounded-3xl bg-card p-6 sm:p-9 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)] dark:shadow-[0_6px_28px_-6px_rgba(0,0,0,0.45)] flex flex-col justify-center space-y-5"
+              className="lg:col-span-7 rounded-3xl bg-card p-6 sm:p-8 lg:p-9 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)] dark:shadow-[0_6px_28px_-6px_rgba(0,0,0,0.45)] flex flex-col justify-between gap-6"
             >
-              <div className="inline-flex items-center gap-3">
-                <span className="w-8 h-[2px] rounded-full bg-accent" aria-hidden="true" />
-                <span className="text-xs font-bold uppercase tracking-wider text-primary dark:text-accent">
-                  {t('about_page.story.badge')}
-                </span>
+              <div className="space-y-3.5">
+                <h2
+                  id="story-heading"
+                  className="text-2xl sm:text-3xl font-extrabold text-content leading-snug tracking-tight"
+                >
+                  {t('about_page.story.title')}
+                </h2>
+
+                <p className="text-sm sm:text-base leading-relaxed text-muted">
+                  {t('about.info1')}
+                </p>
               </div>
 
-              <h2
-                id="story-heading"
-                className="text-2xl sm:text-3xl font-extrabold text-content leading-snug"
-              >
-                {t('about_page.story.title')}
-              </h2>
-
-              <div className="space-y-4 text-sm sm:text-base leading-relaxed text-content/85">
-                <p>{t('about.info1')}</p>
-                <p>{t('about.info2')}</p>
-                <p>{t('about.info3')}</p>
-              </div>
+              {storyHighlights.length > 0 && (
+                <ul>
+                  {storyHighlights.map((item, idx) => {
+                    const HighlightIcon =
+                      storyHighlightIcons[idx % storyHighlightIcons.length] || Sparkles;
+                    return (
+                      <li
+                        key={idx}
+                        className="py-3.5 first:pt-4 last:pb-0 flex items-center gap-3.5"
+                      >
+                        <HighlightIcon
+                          className="w-[18px] h-[18px] text-[#B87D14] dark:text-accent stroke-[2] shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span className="text-sm sm:text-[15px] font-semibold text-content leading-snug">
+                          {item}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
             </motion.div>
 
             {/* Featured Khiva Festival Image */}
@@ -285,13 +296,13 @@ export const AboutPage = () => {
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
               <div
-                className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent pointer-events-none"
+                className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none"
                 aria-hidden="true"
               />
-              <div className="absolute bottom-5 left-5 right-5 flex flex-col gap-2">
-                <span className="self-start inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent text-accent-foreground text-xs font-bold shadow-md">
-                  <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
-                  {t('about.photo_main_badge', 'Ichan Qala • Khiva')}
+              <div className="absolute bottom-5 left-5 right-5 flex flex-col gap-1.5">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white/90 drop-shadow-sm">
+                  <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>{t('about.photo_main_badge', 'Ichan Qala • Khiva')}</span>
                 </span>
                 <p className="text-sm sm:text-base font-semibold text-white leading-snug">
                   {t('about_page.story.photo_caption')}
@@ -300,43 +311,132 @@ export const AboutPage = () => {
             </motion.div>
           </div>
 
-          {/* 4-Stage Heritage Timeline */}
+          {/* 4-Stage Bespoke Khiva Rub-el-Hizb Silk Road Timeline (No Cards) */}
           {timeline.length > 0 && (
-            <div className="space-y-6">
-              <div className="flex items-center gap-3">
-                <h3 className="text-lg sm:text-xl font-extrabold text-content">
+            <div className="space-y-8 sm:space-y-10 pt-4">
+              <div className="flex items-center gap-4">
+                <h3 className="text-lg sm:text-xl font-extrabold text-content tracking-tight">
                   {t('about_page.story.timeline_title')}
                 </h3>
-                <div className="h-px flex-1 bg-gradient-to-r from-border to-transparent" />
+                <div className="h-px flex-1 bg-gradient-to-r from-[#B87D14]/35 via-border to-transparent dark:from-accent/40" />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-                {timeline.map((step, idx) => (
-                  <motion.div
-                    key={idx}
-                    variants={fadeUp}
-                    custom={0.06 * idx}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, amount: 0.2 }}
-                    className="relative rounded-2xl bg-card p-5 sm:p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)] dark:shadow-[0_6px_28px_-6px_rgba(0,0,0,0.45)] transition-all duration-300 hover:-translate-y-0.5 flex flex-col gap-3"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center px-3 py-1 rounded-full bg-accent/15 border border-accent/30 text-[#B87D14] dark:text-accent text-xs font-bold">
-                        {step.era}
-                      </span>
-                      <span className="text-xs font-timer font-bold text-muted/60">
-                        0{idx + 1}
-                      </span>
-                    </div>
-                    <h4 className="text-base font-bold text-content leading-snug">
-                      {step.title}
-                    </h4>
-                    <p className="text-xs sm:text-sm text-muted leading-relaxed">
-                      {step.desc}
-                    </p>
-                  </motion.div>
-                ))}
+              <div className="relative">
+                {/* Mobile & Tablet Animated Vertical Silk Road Rail */}
+                <motion.div
+                  initial={{ scaleY: 0 }}
+                  whileInView={{ scaleY: 1 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+                  className="pointer-events-none lg:hidden absolute left-[23.5px] top-6 bottom-8 w-px origin-top bg-gradient-to-b from-[#B87D14]/60 via-[#B87D14]/40 to-[#B87D14]/15 dark:from-accent/65 dark:via-accent/45 dark:to-accent/15"
+                  aria-hidden="true"
+                />
+
+                {/* Desktop Animated Horizontal Silk Road Rail (exact center of 8-pointed Khiva medallions) */}
+                <motion.div
+                  initial={{ scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                  className="pointer-events-none hidden lg:block absolute left-6 right-6 top-[68px] origin-left"
+                  aria-hidden="true"
+                >
+                  <div className="h-px w-full bg-gradient-to-r from-[#B87D14]/55 via-[#B87D14]/45 to-[#B87D14]/15 dark:from-accent/65 dark:via-accent/45 dark:to-accent/15" />
+                  <div className="mt-[3px] border-t border-dashed border-[#B87D14]/25 dark:border-accent/25 w-full" />
+                </motion.div>
+
+                <ol className="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-7 xl:gap-9">
+                  {timeline.map((step, idx) => {
+                    const isCurrent = idx === timeline.length - 1;
+                    const StageIcon = timelineIcons[idx % timelineIcons.length] || Sparkles;
+
+                    return (
+                      <motion.li
+                        key={idx}
+                        variants={fadeUp}
+                        custom={0.09 * idx}
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: true, amount: 0.2 }}
+                        className="group relative flex flex-row lg:flex-col items-start gap-5 lg:gap-0"
+                      >
+                        {/* Era Label — Desktop sits crisply above the medallion rail */}
+                        <div className="hidden lg:flex items-center h-6 mb-4">
+                          <span className="text-[11px] xl:text-xs font-extrabold uppercase tracking-[0.12em] text-[#B87D14] dark:text-accent">
+                            {step.era}
+                          </span>
+                        </div>
+
+                        {/* Khiva 8-Pointed Star (Rub-el-Hizb) Medallion Node */}
+                        <div className="relative z-10 flex items-center justify-center w-12 h-12 lg:h-14 lg:mb-2 shrink-0">
+                          <div className="relative w-11 h-11 flex items-center justify-center transition-transform duration-300 ease-out group-hover:scale-110">
+                            {/* Soft warm ambient halo on hover or current era */}
+                            <span
+                              className={`pointer-events-none absolute -inset-1.5 rounded-full blur-md transition-opacity duration-300 ${
+                                isCurrent
+                                  ? 'bg-accent/35 opacity-90'
+                                  : 'bg-accent/30 opacity-0 group-hover:opacity-100'
+                              }`}
+                              aria-hidden="true"
+                            />
+
+                            {/* Back rotated square (45deg) — forms Khiva 8-pointed star silhouette */}
+                            <span
+                              className={`absolute inset-1 rounded-[9px] rotate-45 transition-colors duration-300 ${
+                                isCurrent
+                                  ? 'bg-accent/90 shadow-md shadow-accent/30'
+                                  : 'bg-body ring-1 ring-[#B87D14]/35 dark:ring-accent/40 group-hover:ring-[#B87D14]/70 dark:group-hover:ring-accent'
+                              }`}
+                              aria-hidden="true"
+                            />
+
+                            {/* Front aligned square (0deg) — completes 8-pointed Rub-el-Hizb geometry */}
+                            <span
+                              className={`absolute inset-1 rounded-[9px] transition-colors duration-300 ${
+                                isCurrent
+                                  ? 'bg-accent'
+                                  : 'bg-[#FDF4DC] dark:bg-[#232014] ring-1 ring-[#B87D14]/30 dark:ring-accent/35 group-hover:bg-[#F9E7B7] dark:group-hover:bg-[#2F2917]'
+                              }`}
+                              aria-hidden="true"
+                            />
+
+                            {/* Symbolic Era Icon */}
+                            <StageIcon
+                              className={`relative z-10 w-[18px] h-[18px] stroke-[2] transition-colors duration-300 ${
+                                isCurrent
+                                  ? 'text-[#14180F]'
+                                  : 'text-[#B87D14] dark:text-accent'
+                              }`}
+                              aria-hidden="true"
+                            />
+                          </div>
+                        </div>
+
+                        {/* Subtle vertical golden connector stem on desktop */}
+                        <div
+                          className="hidden lg:block w-px h-4 ml-[23.5px] mb-2.5 bg-gradient-to-b from-[#B87D14]/50 to-transparent dark:from-accent/55 transition-colors duration-300 group-hover:from-[#B87D14] dark:group-hover:from-accent"
+                          aria-hidden="true"
+                        />
+
+                        {/* Editorial Copy (open directly on Khiva canvas, zero card boxes) */}
+                        <div className="min-w-0 flex-1 space-y-1.5 lg:space-y-2 pt-0.5 lg:pt-0 lg:pr-2">
+                          {/* Era Label — Mobile & Tablet */}
+                          <span className="lg:hidden inline-block text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#B87D14] dark:text-accent">
+                            {step.era}
+                          </span>
+
+                          <h4 className="text-base xl:text-[17px] font-extrabold text-content group-hover:text-[#B87D14] dark:group-hover:text-accent leading-snug transition-colors duration-200">
+                            {step.title}
+                          </h4>
+
+                          <p className="text-xs sm:text-sm text-muted leading-relaxed">
+                            {step.desc}
+                          </p>
+                        </div>
+                      </motion.li>
+                    );
+                  })}
+                </ol>
               </div>
             </div>
           )}
@@ -383,30 +483,24 @@ export const AboutPage = () => {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.2 }}
-              className="md:col-span-2 lg:col-span-4 rounded-3xl bg-card/95 backdrop-blur-md p-4 sm:p-5 flex flex-col justify-center shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)] dark:shadow-[0_6px_28px_-6px_rgba(0,0,0,0.45)]"
+              className="md:col-span-2 lg:col-span-4 rounded-3xl bg-card/95 backdrop-blur-md p-6 sm:p-7 flex flex-col justify-center shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)] dark:shadow-[0_6px_28px_-6px_rgba(0,0,0,0.45)]"
             >
-              <div className="grid grid-cols-2 gap-3 sm:gap-3.5 h-full">
-                {siteConfig.stats.map((stat, idx) => {
+              <div className="grid grid-cols-2 gap-x-6 gap-y-7 sm:gap-x-7 sm:gap-y-8">
+                {siteConfig.stats.map((stat) => {
                   const Icon = statIcons[stat.id] || Users;
-                  const useAccent = idx % 2 === 0;
                   return (
                     <div
                       key={stat.id}
-                      className="rounded-2xl bg-body/70 dark:bg-body/55 p-3.5 sm:p-4 flex flex-col justify-between gap-2.5 transition-colors"
+                      className="flex flex-col justify-between gap-2.5"
                     >
-                      <div
-                        className={`w-9 h-9 rounded-xl flex items-center justify-center border ${
-                          useAccent
-                            ? 'bg-accent/15 border-accent/25 text-[#B87D14] dark:text-accent'
-                            : 'bg-primary/15 border-primary/25 text-primary'
-                        }`}
-                      >
-                        <Icon className="w-[18px] h-[18px] stroke-[2]" aria-hidden="true" />
-                      </div>
+                      <Icon
+                        className="w-5 h-5 text-[#B87D14] dark:text-accent stroke-[2] shrink-0"
+                        aria-hidden="true"
+                      />
 
                       <div>
                         <div className="inline-flex items-start font-extrabold tracking-tight leading-none">
-                          <span className="text-2xl sm:text-[26px] text-content">
+                          <span className="text-2xl sm:text-[26px] text-content tabular-nums">
                             <CountUpNumber value={stat.value} />
                           </span>
                           <span className="text-sm font-extrabold text-accent ml-0.5 -mt-0.5">
@@ -450,149 +544,28 @@ export const AboutPage = () => {
           </div>
         </section>
 
-        {/* SECTION 3: 6 Experience Zones ("What Awaits You?") */}
+        {/* SECTION 3: 6 Visual Experience Zones ("What Awaits You?") */}
         <section className="space-y-8 sm:space-y-10" aria-labelledby="zones-heading">
           <SectionHeading
             id="zones-heading"
-            badge={t('about_page.zones.badge')}
             title={t('about_page.zones.title')}
             subtitle={t('about_page.zones.subtitle')}
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-            {zones.map((zone, idx) => {
-              const Icon = zoneIcons[zone.id] || Sparkles;
-              const useAccent = idx % 2 === 0;
-              return (
-                <motion.div
-                  key={zone.id || idx}
-                  variants={fadeUp}
-                  custom={0.05 * idx}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, amount: 0.2 }}
-                  className="group rounded-3xl bg-card p-6 sm:p-7 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)] dark:shadow-[0_6px_28px_-6px_rgba(0,0,0,0.45)] hover:shadow-xl hover:shadow-black/[0.06] dark:hover:shadow-black/40 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between gap-5"
-                >
-                  <div className="space-y-4">
-                    <div
-                      className={`w-12 h-12 rounded-2xl flex items-center justify-center border transition-transform duration-300 group-hover:scale-105 ${
-                        useAccent
-                          ? 'bg-accent/15 border-accent/30 text-[#B87D14] dark:text-accent'
-                          : 'bg-primary/15 border-primary/30 text-primary'
-                      }`}
-                    >
-                      <Icon className="w-6 h-6 stroke-[1.9]" aria-hidden="true" />
-                    </div>
-
-                    <div className="space-y-2">
-                      <h3 className="text-lg font-bold text-content leading-snug">
-                        {zone.title}
-                      </h3>
-                      <p className="text-sm text-muted leading-relaxed">
-                        {zone.desc}
-                      </p>
-                    </div>
-                  </div>
-
-                  {zone.id === 'awards' && (
-                    <Link
-                      to="/nomination"
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-primary dark:text-accent hover:underline focus-ring rounded-md w-fit"
-                    >
-                      <span>{t('about_page.zones.nomination_link')}</span>
-                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </Link>
-                  )}
-                </motion.div>
-              );
-            })}
-          </div>
+          <ZonesVisualShowcase zones={zones} />
         </section>
 
-        {/* SECTION 4: 3-Day Festival Program — All 3 Days Visible in 3 Cards */}
+        {/* SECTION 4: 3-Day Festival Program */}
         {programDays.length > 0 && (
           <section className="space-y-8 sm:space-y-10" aria-labelledby="program-heading">
             <SectionHeading
               id="program-heading"
-              badge={t('about_page.program.badge')}
               title={t('about_page.program.title')}
               subtitle={t('about_page.program.subtitle')}
             />
 
-            {/* Date Notice Banner (July - August, exact dates TBA) */}
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.25 }}
-              className="max-w-3xl mx-auto flex items-start sm:items-center gap-3 px-5 py-3.5 rounded-2xl bg-card/90 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)] dark:shadow-[0_6px_28px_-6px_rgba(0,0,0,0.45)] text-xs sm:text-sm text-content/90"
-            >
-              <Calendar
-                className="w-4 h-4 sm:w-5 sm:h-5 text-[#B87D14] dark:text-accent shrink-0 mt-0.5 sm:mt-0"
-                aria-hidden="true"
-              />
-              <p className="leading-relaxed font-medium">
-                {t('about_page.program.date_notice')}
-              </p>
-            </motion.div>
-
-            {/* 3-Column Day Cards Grid */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch">
-              {programDays.map((day, idx) => {
-                const isHighlight = idx === 1;
-                return (
-                  <motion.div
-                    key={idx}
-                    variants={fadeUp}
-                    custom={0.07 * idx}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, amount: 0.2 }}
-                    className="rounded-3xl bg-card p-6 sm:p-7 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)] dark:shadow-[0_6px_28px_-6px_rgba(0,0,0,0.45)] hover:shadow-xl hover:shadow-black/[0.06] dark:hover:shadow-black/40 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between gap-5"
-                  >
-                    <div className="space-y-4">
-                      {/* Day Badge & Number */}
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-accent text-accent-foreground text-xs font-extrabold tracking-wide shadow-sm">
-                          {day.tab}
-                        </span>
-                        <span className="text-xs font-timer font-bold text-muted/60">
-                          0{idx + 1}
-                        </span>
-                      </div>
-
-                      {/* Day Title & Short Summary */}
-                      <div className="space-y-2">
-                        <h3 className="text-lg sm:text-xl font-extrabold text-content leading-snug">
-                          {day.title}
-                        </h3>
-                        <p className="text-xs sm:text-sm text-muted leading-relaxed">
-                          {day.summary}
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Concise Morning / Afternoon / Evening Highlights */}
-                    <ul className="space-y-2.5 pt-4 border-t border-border/80">
-                      {(day.slots || []).map((slot, slotIdx) => (
-                        <li
-                          key={slotIdx}
-                          className="rounded-xl bg-body/70 dark:bg-body/50 px-3.5 py-2.5 space-y-0.5"
-                        >
-                          <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-primary dark:text-accent">
-                            <Clock className="w-3 h-3" aria-hidden="true" />
-                            <span>{slot.time}</span>
-                          </div>
-                          <div className="text-xs sm:text-sm font-semibold text-content leading-snug">
-                            {slot.title}
-                          </div>
-                        </li>
-                      ))}
-                    </ul>
-                  </motion.div>
-                );
-              })}
-            </div>
+            {/* Scroll-Driven 3-Day Mechanical Wheel + Synchronized Program Content */}
+            <ProgramScrollShowcase days={programDays} />
           </section>
         )}
 
@@ -600,14 +573,13 @@ export const AboutPage = () => {
         <section className="space-y-8 sm:space-y-10" aria-labelledby="venue-heading">
           <SectionHeading
             id="venue-heading"
-            badge={t('about_page.venue_partners.badge')}
             title={t('about_page.venue_partners.title')}
             subtitle={t('about_page.venue_partners.subtitle')}
           />
 
           {/* Grand Prize + Venue & Date Cards */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            {/* Grand Prize Highlight Card with Mystery Gray Car Silhouette & Question Mark */}
+            {/* Grand Prize Highlight Card with Bespoke Khiva Emerald & Gold Mystery Gift Box */}
             <motion.div
               variants={fadeUp}
               custom={0.05}
@@ -616,119 +588,18 @@ export const AboutPage = () => {
               viewport={{ once: true, amount: 0.2 }}
               className="group lg:col-span-6 relative min-h-[300px] sm:min-h-[320px] rounded-3xl overflow-hidden shadow-lg bg-[#14180F] flex flex-col justify-between p-6 sm:p-8"
             >
-              {/* Subtle Studio Ambient Spotlight behind Mystery Car Silhouette */}
-              <div
-                className="pointer-events-none absolute -right-12 top-1/2 -translate-y-1/2 w-[380px] h-[300px] rounded-full blur-[90px] opacity-40"
-                style={{
-                  background:
-                    'radial-gradient(circle, rgba(242, 193, 78, 0.26) 0%, rgba(120, 128, 140, 0.16) 55%, transparent 100%)',
-                }}
+              {/* Full-Bleed Mystery Gift Box Background Artwork */}
+              <img
+                src="/media/mystery-prize-box.webp"
+                alt=""
+                loading="lazy"
                 aria-hidden="true"
+                className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-[76%_center] sm:object-right transition-transform duration-700 ease-out group-hover:scale-[1.04]"
               />
 
-              {/* Gray Car Outer Silhouette & Question Mark */}
+              {/* Directional readability scrim keeping text crisp on left & gift box vivid on right */}
               <div
-                className="pointer-events-none absolute right-[-14%] sm:right-[-4%] bottom-[-4%] sm:bottom-0 w-[88%] sm:w-[68%] max-w-[430px] select-none transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                aria-hidden="true"
-              >
-                <svg
-                  viewBox="430 180 805 445"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="w-full h-auto block"
-                >
-                  <defs>
-                    <linearGradient id="about-car-gray-body" x1="0.15" y1="0" x2="0.85" y2="1">
-                      <stop offset="0%" stopColor="#7A818D" />
-                      <stop offset="32%" stopColor="#5A616E" />
-                      <stop offset="68%" stopColor="#404550" />
-                      <stop offset="100%" stopColor="#2A2E36" />
-                    </linearGradient>
-
-                    <linearGradient id="about-car-glass-shade" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stopColor="#2A2F37" stopOpacity="0.72" />
-                      <stop offset="100%" stopColor="#191C22" stopOpacity="0.82" />
-                    </linearGradient>
-
-                    <linearGradient id="about-car-rim-light" x1="0.08" y1="0" x2="0.92" y2="0.8">
-                      <stop offset="0%" stopColor="#E6EAF2" stopOpacity="0.62" />
-                      <stop offset="45%" stopColor="#B2BAC6" stopOpacity="0.28" />
-                      <stop offset="85%" stopColor="#6E7582" stopOpacity="0.10" />
-                      <stop offset="100%" stopColor="#2A2E36" stopOpacity="0" />
-                    </linearGradient>
-
-                    <radialGradient id="about-car-ground-shadow" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stopColor="#050704" stopOpacity="0.78" />
-                      <stop offset="60%" stopColor="#050704" stopOpacity="0.34" />
-                      <stop offset="100%" stopColor="#050704" stopOpacity="0" />
-                    </radialGradient>
-
-                    <radialGradient id="about-q-halo" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stopColor="#F2C14E" stopOpacity="0.36" />
-                      <stop offset="50%" stopColor="#F2C14E" stopOpacity="0.12" />
-                      <stop offset="100%" stopColor="#F2C14E" stopOpacity="0" />
-                    </radialGradient>
-
-                    <linearGradient id="about-q-gold" x1="0.3" y1="0" x2="0.7" y2="1">
-                      <stop offset="0%" stopColor="#FFE18F" />
-                      <stop offset="50%" stopColor="#F2C14E" />
-                      <stop offset="100%" stopColor="#D49B27" />
-                    </linearGradient>
-
-                    <filter id="about-car-blur" x="-15%" y="-30%" width="130%" height="160%">
-                      <feGaussianBlur stdDeviation="11" />
-                    </filter>
-                  </defs>
-
-                  {/* Grounded dark floor shadow */}
-                  <ellipse
-                    cx="835"
-                    cy="575"
-                    rx="355"
-                    ry="28"
-                    fill="url(#about-car-ground-shadow)"
-                    filter="url(#about-car-blur)"
-                  />
-
-                  {/* Gray Outer Car Silhouette (no brand, grille, or headlight details) */}
-                  <path
-                    d="M 754 224 C 776 213, 818 210, 868 212 L 906 215 C 925 215, 938 216, 948 219 C 962 211, 986 207, 1022 210 C 1060 214, 1090 222, 1106 234 C 1126 242, 1139 250, 1146 260 C 1157 274, 1168 292, 1179 308 C 1191 317, 1197 327, 1195 340 C 1201 364, 1204 396, 1204 426 C 1204 449, 1198 468, 1185 482 C 1185 512, 1172 544, 1142 550 C 1118 554, 1102 536, 1096 502 L 924 532 C 914 574, 892 595, 858 595 C 826 595, 807 575, 799 555 C 748 560, 675 557, 619 551 C 604 568, 578 574, 550 572 C 524 569, 509 553, 502 535 C 482 531, 467 517, 464 498 C 462 478, 464 452, 466 434 C 469 418, 476 401, 483 386 C 490 370, 504 353, 526 342 C 554 329, 590 321, 624 314 C 621 304, 628 294, 641 294 C 648 294, 653 297, 655 301 C 686 271, 722 241, 754 224 Z"
-                    fill="url(#about-car-gray-body)"
-                    stroke="url(#about-car-rim-light)"
-                    strokeWidth="2.5"
-                    strokeLinejoin="round"
-                  />
-
-                  {/* Subtle silhouette window planes */}
-                  <path
-                    d="M 744 240 C 800 233, 875 232, 945 236 L 892 316 C 876 327, 838 331, 770 331 L 648 326 C 672 296, 706 263, 744 240 Z"
-                    fill="url(#about-car-glass-shade)"
-                  />
-                  <path
-                    d="M 974 236 C 1018 230, 1082 242, 1122 268 L 1140 296 C 1138 308, 1114 318, 1074 325 L 924 338 C 938 302, 956 262, 974 236 Z"
-                    fill="url(#about-car-glass-shade)"
-                  />
-
-                  {/* Subtle wheel silhouette recesses */}
-                  <ellipse cx="868" cy="516" rx="50" ry="71" fill="#1C2026" opacity="0.52" />
-                  <ellipse cx="868" cy="516" rx="28" ry="42" fill="#2B3038" opacity="0.45" />
-                  <ellipse cx="1142" cy="486" rx="35" ry="57" fill="#1C2026" opacity="0.52" />
-                  <ellipse cx="1142" cy="486" rx="19" ry="33" fill="#2B3038" opacity="0.45" />
-
-                  {/* Soft golden halo + dark frosted backdrop + Question Mark (?) */}
-                  <circle cx="888" cy="390" r="122" fill="url(#about-q-halo)" />
-                  <circle cx="888" cy="390" r="68" fill="#14180F" fillOpacity="0.62" />
-                  <path
-                    d="M 861 364 C 861 343, 876 330, 896 330 C 917 330, 932 342, 932 360 C 932 375, 923 384, 910 392 C 901 397, 898 403, 898 412 L 898 416 L 878 416 L 878 410 C 878 396, 884 387, 897 379 C 907 373, 911 368, 911 360 C 911 352, 904 346, 894 346 C 884 346, 877 353, 877 364 Z"
-                    fill="url(#about-q-gold)"
-                  />
-                  <circle cx="888" cy="439" r="11.5" fill="url(#about-q-gold)" />
-                </svg>
-              </div>
-
-              {/* Directional readability scrim keeping text crisp on left & silhouette clear on right */}
-              <div
-                className="absolute inset-0 bg-gradient-to-r from-[#14180F]/95 via-[#14180F]/65 sm:via-[#14180F]/45 to-transparent pointer-events-none"
+                className="absolute inset-0 bg-gradient-to-r from-[#14180F]/95 via-[#14180F]/60 sm:via-[#14180F]/25 to-transparent pointer-events-none"
                 aria-hidden="true"
               />
 
@@ -818,7 +689,7 @@ export const AboutPage = () => {
                   href={siteConfig.khiva_360}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-body hover:bg-primary/10 border border-border text-content text-xs sm:text-sm font-bold transition-colors focus-ring"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-transparent hover:bg-primary/10 dark:hover:bg-white/10 text-content text-xs sm:text-sm font-bold transition-colors focus-ring"
                 >
                   <Compass className="w-4 h-4 text-primary dark:text-accent" aria-hidden="true" />
                   <span>{t('about_page.venue_partners.tour_btn')}</span>
@@ -891,7 +762,6 @@ export const AboutPage = () => {
           <section className="space-y-8 sm:space-y-10" aria-labelledby="faq-heading">
             <SectionHeading
               id="faq-heading"
-              badge={t('about_page.faq.badge')}
               title={t('about_page.faq.title')}
               subtitle={t('about_page.faq.subtitle')}
             />
@@ -926,7 +796,7 @@ export const AboutPage = () => {
                         className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-all duration-200 ${
                           isOpen
                             ? 'bg-accent text-accent-foreground rotate-180'
-                            : 'bg-body border border-border text-muted'
+                            : 'bg-transparent text-muted'
                         }`}
                       >
                         <ChevronDown className="w-4 h-4" aria-hidden="true" />
@@ -980,11 +850,6 @@ export const AboutPage = () => {
           />
 
           <div className="relative z-10 max-w-2xl mx-auto space-y-5">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent/15 border border-accent/35 text-xs font-bold uppercase tracking-wider text-accent backdrop-blur-sm">
-              <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
-              {t('about_page.cta.eyebrow')}
-            </span>
-
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-tight tracking-tight">
               {t('about_page.cta.title')}
             </h2>

@@ -251,7 +251,8 @@
     "tickets_purchase": "Comprar entradas",
     "read_more": "Leer más",
     "news_error": "No se pudieron cargar las últimas noticias.",
-    "retry": "Reintentar"
+    "retry": "Reintentar",
+    "skip_preloader": "Omitir"
   },
   "alerts": {
     "error_general": "¡Algo salió mal!",
@@ -557,7 +558,7 @@
   },
   "hero": {
     "badge": "Festival 2026 • Jiva",
-    "subtitle": "Una celebración de melones dulces, cultura nacional y hospitalidad en la antigua Jiva.",
+    "subtitle": "Una celebración de melones dulces, cultura nacional y hospitalidad en la antigua Jiva. Degusta variedades únicas de melones de Corasmia, disfruta de conciertos de folclore en vivo y ferias artesanales en Ichan Kala y Arda Jiva.",
     "bg_alt": "Festival del Melón y panorama de Ichan Kala en Jiva",
     "buy_tickets_title": "Ir a la página de compra de entradas",
     "about_us_title": "Conoce más sobre el festival y los organizadores",
@@ -743,7 +744,7 @@
       "date_notice": "El festival se celebra cada año en julio – agosto. Las fechas y horarios exactos se anunciarán cuando se acerque el evento.",
       "days": [
         {
-          "tab": "Día 1",
+          "tab": "Día 1 del festival",
           "title": "Inauguración oficial y apertura de pabellones",
           "summary": "Ceremonia inaugural, presentación de pabellones regionales, primeras degustaciones y concierto de apertura.",
           "slots": [
@@ -765,7 +766,7 @@
           ]
         },
         {
-          "tab": "Día 2",
+          "tab": "Día 2 del festival",
           "title": "Degustaciones, concursos y fiesta gastronómica",
           "summary": "Evaluación del jurado, muestra de variedades raras, cocina de Jorezm y juegos populares.",
           "slots": [
@@ -787,7 +788,7 @@
           ]
         },
         {
-          "tab": "Día 3",
+          "tab": "Día 3 del festival",
           "title": "Entrega de premios y gala de clausura",
           "summary": "Anuncio de los ganadores, entrega del gran premio y gran concierto de cierre.",
           "slots": [

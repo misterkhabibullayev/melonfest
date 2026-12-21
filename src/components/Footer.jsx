@@ -281,15 +281,16 @@ export const Footer = () => {
                 </span>
               </div>
 
-              <div className="space-y-3 text-sm">
+              <div className="space-y-3.5 text-sm">
                 <a
                   href={`tel:${primaryPhone}`}
                   title={t('header.call_phone', 'Call by phone')}
                   className="group flex items-center gap-3 text-content hover:text-primary dark:text-[#D5DCC4] dark:hover:text-white transition-colors focus-ring rounded-lg"
                 >
-                  <span className="w-8 h-8 rounded-lg bg-primary/10 dark:bg-white/[0.06] border border-primary/15 dark:border-white/10 text-primary dark:text-[#F2C14E] flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-white dark:group-hover:bg-[#F2C14E] dark:group-hover:text-[#14180F] transition-colors">
-                    <Phone className="w-3.5 h-3.5" aria-hidden="true" />
-                  </span>
+                  <Phone
+                    className="w-4 h-4 text-primary dark:text-[#F2C14E] shrink-0 transition-transform duration-200 group-hover:scale-110"
+                    aria-hidden="true"
+                  />
                   <span className="font-mono font-semibold tracking-tight">{formattedPhone}</span>
                 </a>
 
@@ -298,9 +299,10 @@ export const Footer = () => {
                   title={t('header.send_email', 'Send an email')}
                   className="group flex items-center gap-3 text-content hover:text-primary dark:text-[#D5DCC4] dark:hover:text-white transition-colors focus-ring rounded-lg"
                 >
-                  <span className="w-8 h-8 rounded-lg bg-primary/10 dark:bg-white/[0.06] border border-primary/15 dark:border-white/10 text-primary dark:text-[#F2C14E] flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-white dark:group-hover:bg-[#F2C14E] dark:group-hover:text-[#14180F] transition-colors">
-                    <Mail className="w-3.5 h-3.5" aria-hidden="true" />
-                  </span>
+                  <Mail
+                    className="w-4 h-4 text-primary dark:text-[#F2C14E] shrink-0 transition-transform duration-200 group-hover:scale-110"
+                    aria-hidden="true"
+                  />
                   <span className="truncate">{siteConfig.email}</span>
                 </a>
 
@@ -311,9 +313,10 @@ export const Footer = () => {
                   title={t('header.open_map', 'Open in Google Maps')}
                   className="group flex items-start gap-3 text-content hover:text-primary dark:text-[#D5DCC4] dark:hover:text-white transition-colors focus-ring rounded-lg"
                 >
-                  <span className="w-8 h-8 rounded-lg bg-primary/10 dark:bg-white/[0.06] border border-primary/15 dark:border-white/10 text-primary dark:text-[#A6D45A] flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-primary group-hover:text-white dark:group-hover:bg-[#A6D45A] dark:group-hover:text-[#14180F] transition-colors">
-                    <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
-                  </span>
+                  <MapPin
+                    className="w-4 h-4 text-primary dark:text-[#A6D45A] shrink-0 mt-0.5 transition-transform duration-200 group-hover:scale-110"
+                    aria-hidden="true"
+                  />
                   <span className="leading-snug">
                     {t('contact.address_value', siteConfig.map_title)}
                     <span className="block text-xs text-muted dark:text-[#8F987D] mt-0.5">
@@ -323,9 +326,10 @@ export const Footer = () => {
                 </a>
 
                 <div className="flex items-center gap-3 text-muted dark:text-[#A9B296] pt-0.5">
-                  <span className="w-8 h-8 rounded-lg bg-body/80 dark:bg-white/[0.04] border border-border dark:border-white/[0.08] text-muted dark:text-[#A9B296] flex items-center justify-center shrink-0">
-                    <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-                  </span>
+                  <Clock
+                    className="w-4 h-4 text-primary/80 dark:text-[#A9B296] shrink-0"
+                    aria-hidden="true"
+                  />
                   <span className="text-xs">
                     {t('contact.work_days', 'Monday – Friday')} ·{' '}
                     <span className="font-mono font-semibold text-content dark:text-[#D5DCC4]">
@@ -341,9 +345,13 @@ export const Footer = () => {
         {/* ================= ARCHITECTURAL MONUMENTAL WORDMARK ================= */}
         <div
           className="pointer-events-none select-none overflow-hidden py-2 sm:py-3 text-center"
+          style={{
+            maskImage: 'linear-gradient(to bottom, black 25%, transparent 100%)',
+            WebkitMaskImage: 'linear-gradient(to bottom, black 25%, transparent 100%)',
+          }}
           aria-hidden="true"
         >
-          <div className="font-display font-black uppercase tracking-[0.08em] leading-[0.88] text-[clamp(2.6rem,10.5vw,8.5rem)] bg-gradient-to-b from-[#2B3320]/[0.13] via-[#2B3320]/[0.05] to-transparent dark:from-white/[0.09] dark:via-white/[0.04] dark:to-transparent bg-clip-text text-transparent">
+          <div className="font-display font-black uppercase tracking-[0.08em] leading-[0.88] text-[clamp(2.6rem,10.5vw,8.5rem)] text-[#2B3320]/[0.12] dark:text-white/[0.08]">
             QOVUN SAYLI
           </div>
         </div>

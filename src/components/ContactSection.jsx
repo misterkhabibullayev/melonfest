@@ -278,16 +278,16 @@ export const ContactSection = () => {
               <div className="relative z-10 p-5 sm:p-7 space-y-5">
                 {/* Card Top Bar: Venue Eyebrow + Live Status */}
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 dark:bg-primary/15 border border-primary/20 text-[11px] font-bold tracking-wide text-primary">
-                    <MapPin className="w-3 h-3" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wide text-primary">
+                    <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>{t('contact.card_eyebrow', 'Arda Khiva • Khorezm')}</span>
                   </span>
 
                   <span
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border ${
+                    className={`inline-flex items-center gap-1.5 text-[11px] font-bold ${
                       isOpen
-                        ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25'
-                        : 'bg-body/80 dark:bg-white/[0.06] text-muted border-border'
+                        ? 'text-emerald-700 dark:text-emerald-300'
+                        : 'text-muted'
                     }`}
                   >
                     <span
@@ -318,9 +318,9 @@ export const ContactSection = () => {
                     href={siteConfig.arda_khiva_map_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center gap-3.5 p-2.5 -mx-2.5 rounded-2xl hover:bg-primary/[0.06] dark:hover:bg-white/[0.05] transition-colors focus-ring"
+                    className="group flex items-center gap-3.5 p-2.5 -mx-2.5 rounded-2xl transition-colors focus-ring"
                   >
-                    <span className="w-10 h-10 rounded-xl bg-primary/10 dark:bg-primary/15 border border-primary/15 text-primary flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+                    <span className="w-10 h-10 rounded-xl bg-transparent group-hover:bg-primary/12 dark:group-hover:bg-primary/20 text-primary flex items-center justify-center shrink-0 transition-all duration-200 group-hover:scale-105">
                       <MapPin className="w-[18px] h-[18px]" aria-hidden="true" />
                     </span>
                     <div className="min-w-0 flex-1">
@@ -341,13 +341,13 @@ export const ContactSection = () => {
                   </a>
 
                   {/* Phone + Copy */}
-                  <div className="group flex items-center gap-3.5 p-2.5 -mx-2.5 rounded-2xl hover:bg-primary/[0.06] dark:hover:bg-white/[0.05] transition-colors">
+                  <div className="group flex items-center gap-3.5 p-2.5 -mx-2.5 rounded-2xl transition-colors">
                     <a
                       href={`tel:${primaryPhone}`}
                       className="flex items-center gap-3.5 min-w-0 flex-1 focus-ring rounded-xl"
                       title={t('header.call_phone', 'Call by phone')}
                     >
-                      <span className="w-10 h-10 rounded-xl bg-primary/10 dark:bg-primary/15 border border-primary/15 text-primary flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+                      <span className="w-10 h-10 rounded-xl bg-transparent group-hover:bg-primary/12 dark:group-hover:bg-primary/20 text-primary flex items-center justify-center shrink-0 transition-all duration-200 group-hover:scale-105">
                         <Phone className="w-[18px] h-[18px]" aria-hidden="true" />
                       </span>
                       <div className="min-w-0">
@@ -365,10 +365,10 @@ export const ContactSection = () => {
                       onClick={() => handleCopy('phone', primaryPhone)}
                       aria-label={t('contact.copy', 'Copy')}
                       title={copiedKey === 'phone' ? t('contact.copied', 'Copied') : t('contact.copy', 'Copy')}
-                      className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition-all shrink-0 cursor-pointer focus-ring ${
+                      className={`inline-flex items-center gap-1 p-2 rounded-lg text-[11px] font-semibold transition-all shrink-0 cursor-pointer focus-ring ${
                         copiedKey === 'phone'
-                          ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
-                          : 'bg-body/70 dark:bg-white/[0.05] text-muted border-border hover:text-content hover:border-primary/40'
+                          ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 px-2.5'
+                          : 'bg-transparent text-muted hover:bg-primary/10 dark:hover:bg-white/10 hover:text-content'
                       }`}
                     >
                       {copiedKey === 'phone' ? (
@@ -383,13 +383,13 @@ export const ContactSection = () => {
                   </div>
 
                   {/* Email + Copy */}
-                  <div className="group flex items-center gap-3.5 p-2.5 -mx-2.5 rounded-2xl hover:bg-primary/[0.06] dark:hover:bg-white/[0.05] transition-colors">
+                  <div className="group flex items-center gap-3.5 p-2.5 -mx-2.5 rounded-2xl transition-colors">
                     <a
                       href={`mailto:${siteConfig.email}`}
                       className="flex items-center gap-3.5 min-w-0 flex-1 focus-ring rounded-xl"
                       title={t('header.send_email', 'Send an email')}
                     >
-                      <span className="w-10 h-10 rounded-xl bg-primary/10 dark:bg-primary/15 border border-primary/15 text-primary flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+                      <span className="w-10 h-10 rounded-xl bg-transparent group-hover:bg-primary/12 dark:group-hover:bg-primary/20 text-primary flex items-center justify-center shrink-0 transition-all duration-200 group-hover:scale-105">
                         <Mail className="w-[18px] h-[18px]" aria-hidden="true" />
                       </span>
                       <div className="min-w-0">
@@ -407,10 +407,10 @@ export const ContactSection = () => {
                       onClick={() => handleCopy('email', siteConfig.email)}
                       aria-label={t('contact.copy', 'Copy')}
                       title={copiedKey === 'email' ? t('contact.copied', 'Copied') : t('contact.copy', 'Copy')}
-                      className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition-all shrink-0 cursor-pointer focus-ring ${
+                      className={`inline-flex items-center gap-1 p-2 rounded-lg text-[11px] font-semibold transition-all shrink-0 cursor-pointer focus-ring ${
                         copiedKey === 'email'
-                          ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
-                          : 'bg-body/70 dark:bg-white/[0.05] text-muted border-border hover:text-content hover:border-primary/40'
+                          ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 px-2.5'
+                          : 'bg-transparent text-muted hover:bg-primary/10 dark:hover:bg-white/10 hover:text-content'
                       }`}
                     >
                       {copiedKey === 'email' ? (
@@ -424,15 +424,15 @@ export const ContactSection = () => {
                     </button>
                   </div>
 
-                  {/* Website + Working Hours (compact paired info) */}
+                  {/* Website + Working Hours (clean paired info without background cards) */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-0.5">
                     <a
                       href={`https://${siteConfig.web_title}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center gap-3 p-2.5 -mx-2.5 sm:mx-0 rounded-2xl bg-body/55 dark:bg-white/[0.03] hover:bg-primary/[0.07] dark:hover:bg-white/[0.06] border border-border/70 dark:border-white/[0.07] transition-colors focus-ring"
+                      className="group flex items-center gap-3 p-2.5 -mx-2.5 sm:mx-0 rounded-2xl transition-colors focus-ring"
                     >
-                      <span className="w-8 h-8 rounded-lg bg-accent/20 text-[#946409] dark:text-accent flex items-center justify-center shrink-0">
+                      <span className="w-9 h-9 rounded-xl bg-transparent group-hover:bg-accent/20 text-[#946409] dark:text-accent flex items-center justify-center shrink-0 transition-all duration-200 group-hover:scale-105">
                         <Globe className="w-4 h-4" aria-hidden="true" />
                       </span>
                       <div className="min-w-0">
@@ -445,8 +445,8 @@ export const ContactSection = () => {
                       </div>
                     </a>
 
-                    <div className="flex items-center gap-3 p-2.5 -mx-2.5 sm:mx-0 rounded-2xl bg-body/55 dark:bg-white/[0.03] border border-border/70 dark:border-white/[0.07]">
-                      <span className="w-8 h-8 rounded-lg bg-accent/20 text-[#946409] dark:text-accent flex items-center justify-center shrink-0">
+                    <div className="group flex items-center gap-3 p-2.5 -mx-2.5 sm:mx-0 rounded-2xl transition-colors">
+                      <span className="w-9 h-9 rounded-xl bg-transparent group-hover:bg-accent/20 text-[#946409] dark:text-accent flex items-center justify-center shrink-0 transition-all duration-200 group-hover:scale-105">
                         <Clock className="w-4 h-4" aria-hidden="true" />
                       </span>
                       <div className="min-w-0">
@@ -466,7 +466,7 @@ export const ContactSection = () => {
 
                 {/* Bottom Bar: Social Links + Send Message CTA */}
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-2" aria-label={t('contact.follow_us', 'Follow Us')}>
+                  <div className="flex items-center gap-1.5" aria-label={t('contact.follow_us', 'Follow Us')}>
                     {socialItems.map(({ id, label, href, icon: Icon, hoverClass }) => (
                       <a
                         key={id}
@@ -475,7 +475,7 @@ export const ContactSection = () => {
                         rel="noopener noreferrer"
                         aria-label={label}
                         title={label}
-                        className={`w-10 h-10 rounded-full bg-body/80 dark:bg-white/[0.06] border border-border dark:border-white/12 text-content flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 shadow-xs focus-ring ${hoverClass}`}
+                        className={`w-10 h-10 rounded-full bg-transparent border border-transparent text-content/80 flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 focus-ring ${hoverClass}`}
                       >
                         <Icon className="w-4 h-4" />
                       </a>

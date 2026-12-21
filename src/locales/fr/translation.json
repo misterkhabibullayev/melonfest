@@ -251,7 +251,8 @@
     "tickets_purchase": "Acheter des billets",
     "read_more": "Lire la suite",
     "news_error": "Impossible de charger les dernières actualités.",
-    "retry": "Réessayer"
+    "retry": "Réessayer",
+    "skip_preloader": "Passer"
   },
   "alerts": {
     "error_general": "Une erreur s'est produite !",
@@ -557,7 +558,7 @@
   },
   "hero": {
     "badge": "Festival 2026 • Khiva",
-    "subtitle": "Une célébration des melons sucrés, de la culture nationale et de l'hospitalité dans l'ancienne Khiva.",
+    "subtitle": "Une célébration des melons sucrés, de la culture nationale et de l'hospitalité dans l'ancienne Khiva. Dégustez des variétés rares du Khorezm, profitez des concerts folkloriques en plein air et des marchés artisanaux à Ichan Kala et Arda Khiva.",
     "bg_alt": "Festival du Melon et panorama d'Ichan Kala à Khiva",
     "buy_tickets_title": "Accéder à l'achat des billets du festival",
     "about_us_title": "En savoir plus sur le festival et ses organisateurs",
@@ -743,7 +744,7 @@
       "date_notice": "Le festival a lieu chaque année en juillet – août. Les dates et horaires exacts seront annoncés à l'approche de l'événement.",
       "days": [
         {
-          "tab": "Jour 1",
+          "tab": "Jour 1 du festival",
           "title": "Ouverture officielle et pavillons régionaux",
           "summary": "Cérémonie d'inauguration, ouverture des pavillons régionaux, premières dégustations et spectacle d'ouverture.",
           "slots": [
@@ -765,7 +766,7 @@
           ]
         },
         {
-          "tab": "Jour 2",
+          "tab": "Jour 2 du festival",
           "title": "Dégustations, concours et gastronomie",
           "summary": "Évaluations du jury, présentation des variétés rares, cuisine du Khorezm et jeux populaires.",
           "slots": [
@@ -787,7 +788,7 @@
           ]
         },
         {
-          "tab": "Jour 3",
+          "tab": "Jour 3 du festival",
           "title": "Remise des prix et gala de clôture",
           "summary": "Annonce des lauréats, remise du grand prix et soirée de clôture inoubliable.",
           "slots": [

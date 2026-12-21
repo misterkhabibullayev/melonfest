@@ -251,7 +251,8 @@
     "tickets_purchase": "Çiptalar xaridi",
     "read_more": "Batafsil öqiş",
     "news_error": "Yangiliklarni yuklaşda xatolik yuz berdi.",
-    "retry": "Qayta uriniş"
+    "retry": "Qayta uriniş",
+    "skip_preloader": "Ötkazib yuboriş"
   },
   "alerts": {
     "error_general": "Nimadir xato ketdi!",
@@ -545,7 +546,7 @@
   },
   "hero": {
     "badge": "Festivali 2026 • Xiva",
-    "subtitle": "Qadimiy Xivada mazali qovunlar, milliy madaniyat va mehmondöstlik bayrami.",
+    "subtitle": "Qadimiy Xivada mazali qovunlar, milliy madaniyat va mehmondöstlik bayrami. Içan Qal'a va Arda Xiva maydonlarida Xorazmning nodir qovun navlarini tatib köring, jonli folklor konsertlari hamda hunarmandlar yarmarkasidan bahramand böling.",
     "bg_alt": "Qovun sayli festivali va Xiva Içan Qal'a manzarasi",
     "buy_tickets_title": "Festival çiptalarini xarid qiliş sahifasiga ötiş",
     "about_us_title": "Festival haqida batafsil ma'lumot oliş",
@@ -731,7 +732,7 @@
       "date_notice": "Festival har yili iyul – avgust oylarida ötkaziladi. Aniq sanalar va soatlar festival yaqinlaşganda rasmiy sahifada e'lon qilinadi.",
       "days": [
         {
-          "tab": "1-kun",
+          "tab": "Festivalning 1-kuni",
           "title": "Tantanali oçiliş va pavilonlar körgazmasi",
           "summary": "Festivalning rasmiy oçiliş marosimi, hududiy pavilonlar taqdimoti va ilk qovun degustatsiyalari.",
           "slots": [
@@ -753,7 +754,7 @@
           ]
         },
         {
-          "tab": "2-kun",
+          "tab": "Festivalning 2-kuni",
           "title": "Degustatsiyalar, tanlovlar va gastronomik bayram",
           "summary": "Hakamlar hay'ati baholaşi, qovun navlari taqdimoti, milliy taomlar festivali va xalq öyinlari.",
           "slots": [
@@ -775,7 +776,7 @@
           ]
         },
         {
-          "tab": "3-kun",
+          "tab": "Festivalning 3-kuni",
           "title": "Ğoliblarni taqdirlaş va yakuniy gala-konsert",
           "summary": "Festival nominatsiyalari ğoliblarini e'lon qiliş, boş sovrinlarni topşiriş va tantanali yopiliş.",
           "slots": [

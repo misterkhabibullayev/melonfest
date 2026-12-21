@@ -1,6 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
 import { KhivaTilePattern } from './DecorativePattern';
 import { KhivaSkylineDrawing } from './KhivaSkylineDrawing';
 
@@ -17,6 +19,7 @@ export const HomePreloader = ({
   onRevealStart,
   onFinished,
 }) => {
+  const { t } = useTranslation();
   const shouldReduceMotion = useReducedMotion();
   const [displayProgress, setDisplayProgress] = useState(0);
   // Phases: 'loading' -> 'holdComplete' -> 'exiting' -> 'done'
@@ -34,6 +37,25 @@ export const HomePreloader = ({
   readyRef.current = isReady;
   onRevealStartRef.current = onRevealStart;
   onFinishedRef.current = onFinished;
+
+  const handleSkip = useCallback(() => {
+    if (phase === 'exiting' || phase === 'done') return;
+    setDisplayProgress(100);
+    setPhase('exiting');
+    onRevealStartRef.current?.();
+  }, [phase]);
+
+  // Allow Escape key to skip the preloader immediately
+  useEffect(() => {
+    if (phase !== 'loading' && phase !== 'holdComplete') return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        handleSkip();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [phase, handleSkip]);
 
   // Lock page scroll while preloader is covering viewport
   useEffect(() => {
@@ -143,6 +165,18 @@ export const HomePreloader = ({
         isExiting ? 'pointer-events-none' : ''
       }`}
     >
+      {/* Skip Preloader Button */}
+      {!isExiting && (
+        <button
+          type="button"
+          onClick={handleSkip}
+          className="fixed top-5 right-5 sm:top-7 sm:right-8 z-30 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-muted hover:text-content bg-card/85 hover:bg-card border border-border/80 backdrop-blur-md shadow-sm transition-all duration-200 cursor-pointer focus-ring"
+        >
+          <span>{t('ui.skip_preloader', "Ötkazib yuboriş")}</span>
+          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+        </button>
+      )}
+
       {/* Subtle Khiva Tile Background Texture */}
       <div
         className="pointer-events-none absolute inset-0 overflow-hidden"

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
+  ArrowUpRight,
   CalendarDays,
   Eye,
 } from 'lucide-react';
@@ -27,28 +28,26 @@ const fadeUp = {
 const FALLBACK_IMG = '/media/about1.jpg';
 
 const NewsSkeleton = () => (
-  <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6 items-stretch animate-pulse">
-    <div className="rounded-3xl bg-card shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)] dark:shadow-[0_6px_28px_-6px_rgba(0,0,0,0.45)] overflow-hidden flex flex-col">
-      <div className="aspect-video w-full bg-border/40" />
-      <div className="p-5 sm:p-6 space-y-3 flex-1">
-        <div className="h-5 w-4/5 rounded-lg bg-border/50" />
-        <div className="h-5 w-3/5 rounded-lg bg-border/40" />
-        <div className="space-y-2 pt-1">
-          <div className="h-3.5 w-full rounded bg-border/40" />
-          <div className="h-3.5 w-4/5 rounded bg-border/35" />
-        </div>
+  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch animate-pulse">
+    {/* Featured full-bleed cover skeleton */}
+    <div className="lg:col-span-7 min-h-[380px] sm:min-h-[450px] lg:min-h-[500px] rounded-[28px] bg-border/40 relative overflow-hidden">
+      <div className="absolute inset-x-6 bottom-6 space-y-3">
+        <div className="h-6 w-4/5 rounded-lg bg-border/60" />
+        <div className="h-6 w-3/5 rounded-lg bg-border/50" />
+        <div className="h-3.5 w-2/3 rounded bg-border/45 pt-1" />
       </div>
     </div>
 
-    <div className="flex flex-col gap-3.5 justify-between">
+    {/* Right open editorial list skeleton */}
+    <div className="lg:col-span-5 flex flex-col justify-between divide-y divide-content/10 dark:divide-white/10">
       {[0, 1, 2].map((idx) => (
         <div
           key={idx}
-          className="flex-1 rounded-2xl bg-card shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)] dark:shadow-[0_6px_28px_-6px_rgba(0,0,0,0.45)] p-2.5 sm:p-3 flex gap-3.5 sm:gap-4 items-center"
+          className="py-5 first:pt-1 last:pb-1 flex gap-4 items-center"
         >
-          <div className="w-24 h-24 sm:w-28 sm:h-28 lg:w-32 lg:h-32 xl:w-[136px] xl:h-[136px] aspect-square rounded-xl bg-border/40 shrink-0" />
-          <div className="flex-1 pr-2 space-y-2">
-            <div className="h-3 w-24 rounded bg-border/35" />
+          <div className="w-28 h-24 sm:w-36 sm:h-[104px] lg:w-32 lg:h-[96px] xl:w-36 xl:h-[108px] rounded-2xl bg-border/40 shrink-0" />
+          <div className="flex-1 space-y-2.5">
+            <div className="h-3 w-28 rounded bg-border/35" />
             <div className="h-4 w-full rounded bg-border/50" />
             <div className="h-3.5 w-4/5 rounded bg-border/40" />
           </div>
@@ -177,11 +176,11 @@ export const NewsSection = ({ onInitialLoad }) => {
           />
         )}
 
-        {/* Live News Editorial Grid */}
+        {/* Live News Editorial Magazine Layout */}
         {!loading && !error && featured && (
           <>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6 items-stretch">
-              {/* Left (50%): Featured Lead Story with 16:9 Cover Image */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+              {/* Left (7 cols): Full-Bleed Editorial Cover Story */}
               {(() => {
                 const { title, excerpt } = getLocalizedNewsContent(
                   featured,
@@ -200,34 +199,36 @@ export const NewsSection = ({ onInitialLoad }) => {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.2 }}
-                    className="flex"
+                    className="lg:col-span-7 flex"
                   >
                     <Link
                       to={`/news/${featured.id}`}
                       state={{ article: featured }}
-                      className="group w-full rounded-3xl overflow-hidden bg-card/95 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col focus-ring"
+                      className="group relative w-full min-h-[380px] sm:min-h-[450px] lg:min-h-[500px] rounded-[28px] overflow-hidden bg-[#14120D] shadow-lg shadow-black/10 dark:shadow-black/45 hover:shadow-2xl hover:shadow-black/15 transition-shadow duration-500 flex flex-col justify-between focus-ring"
                     >
-                      {/* 16:9 Featured Cover Image */}
-                      <div className="relative aspect-video w-full overflow-hidden bg-body shrink-0">
-                        <img
-                          src={imageSrc}
-                          alt={title}
-                          loading="lazy"
-                          onError={(e) => {
-                            e.currentTarget.onerror = null;
-                            e.currentTarget.src = FALLBACK_IMG;
-                          }}
-                          className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                        />
-                        <div
-                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"
-                          aria-hidden="true"
-                        />
+                      {/* Full-Bleed Cover Image */}
+                      <img
+                        src={imageSrc}
+                        alt={title}
+                        loading="lazy"
+                        onError={(e) => {
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.src = FALLBACK_IMG;
+                        }}
+                        className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      />
 
-                        {/* Floating Date & Views Badges */}
-                        <div className="absolute bottom-3.5 left-3.5 right-3.5 flex flex-wrap items-center gap-2">
+                      {/* Multi-Stop Editorial Dark Scrim for High-Contrast Typography */}
+                      <div
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#100D08]/95 via-[#100D08]/45 to-black/15 transition-opacity duration-500 group-hover:opacity-95"
+                        aria-hidden="true"
+                      />
+
+                      {/* Top Bar: Meta Pills & Circular Corner Arrow */}
+                      <div className="relative z-10 p-5 sm:p-6 flex items-start justify-between gap-3">
+                        <div className="flex flex-wrap items-center gap-2">
                           {formattedDate && (
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-white">
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-[11px] sm:text-xs font-semibold text-white">
                               <CalendarDays
                                 className="w-3.5 h-3.5 text-accent shrink-0"
                                 aria-hidden="true"
@@ -236,7 +237,7 @@ export const NewsSection = ({ onInitialLoad }) => {
                             </span>
                           )}
                           {typeof featured.views === 'number' && (
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-white tabular-nums">
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-[11px] sm:text-xs font-semibold text-white tabular-nums">
                               <Eye
                                 className="w-3.5 h-3.5 text-accent shrink-0"
                                 aria-hidden="true"
@@ -245,25 +246,31 @@ export const NewsSection = ({ onInitialLoad }) => {
                             </span>
                           )}
                         </div>
+
+                        <span
+                          className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white flex items-center justify-center shrink-0 transition-all duration-300 group-hover:bg-accent group-hover:border-accent group-hover:text-[#14180F] group-hover:scale-105"
+                          aria-hidden="true"
+                        >
+                          <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.2]" />
+                        </span>
                       </div>
 
-                      {/* Featured Content */}
-                      <div className="p-5 flex-1 flex flex-col justify-between gap-3">
-                        <div className="space-y-2">
-                          <h3 className="text-base sm:text-lg font-extrabold text-content group-hover:text-primary dark:group-hover:text-accent leading-snug line-clamp-2 transition-colors">
-                            {title}
-                          </h3>
-                          {excerpt && (
-                            <p className="text-xs sm:text-sm text-muted leading-relaxed line-clamp-2">
-                              {excerpt}
-                            </p>
-                          )}
-                        </div>
+                      {/* Bottom Content Overlay */}
+                      <div className="relative z-10 p-5 sm:p-7 lg:p-8 space-y-3">
+                        <h3 className="text-lg sm:text-2xl xl:text-[26px] font-extrabold text-white tracking-[-0.01em] leading-[1.22] line-clamp-2 drop-shadow-sm">
+                          {title}
+                        </h3>
 
-                        <div className="pt-1 inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#B87D14] dark:text-accent">
+                        {excerpt && (
+                          <p className="text-xs sm:text-sm text-white/80 leading-relaxed line-clamp-2 max-w-2xl">
+                            {excerpt}
+                          </p>
+                        )}
+
+                        <div className="pt-1.5 inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-accent">
                           <span>{t('ui.read_more', 'Read more')}</span>
                           <ArrowRight
-                            className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+                            className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
                             aria-hidden="true"
                           />
                         </div>
@@ -273,8 +280,8 @@ export const NewsSection = ({ onInitialLoad }) => {
                 );
               })()}
 
-              {/* Right (55%): 3 Compact Editorial News Cards with 1:1 Square Images */}
-              <div className="flex flex-col gap-3.5 justify-between">
+              {/* Right (5 cols): Open Editorial List with Hairline Dividers (No Heavy Boxes) */}
+              <div className="lg:col-span-5 flex flex-col justify-between divide-y divide-content/10 dark:divide-white/10">
                 {secondary.map((item, idx) => {
                   const { title, excerpt } = getLocalizedNewsContent(
                     item,
@@ -294,15 +301,15 @@ export const NewsSection = ({ onInitialLoad }) => {
                       initial="hidden"
                       whileInView="visible"
                       viewport={{ once: true, amount: 0.2 }}
-                      className="flex-1 flex"
+                      className="flex-1 flex py-4 sm:py-5 first:pt-0 last:pb-0"
                     >
                       <Link
                         to={`/news/${item.id}`}
                         state={{ article: item }}
-                        className="group w-full rounded-2xl bg-card/95 p-2.5 sm:p-3 flex gap-3.5 sm:gap-4 items-center shadow-sm hover:shadow-md transition-all duration-300 focus-ring"
+                        className="group w-full flex gap-4 sm:gap-5 items-center rounded-2xl p-2.5 -m-2.5 hover:bg-content/[0.035] dark:hover:bg-white/[0.04] transition-colors duration-300 focus-ring"
                       >
-                        {/* Exact 1:1 Square Cover Thumbnail */}
-                        <div className="w-24 h-24 sm:w-28 sm:h-28 lg:w-32 lg:h-32 xl:w-[136px] xl:h-[136px] aspect-square rounded-xl overflow-hidden bg-body shrink-0 relative">
+                        {/* Crisp 4:3 Editorial Thumbnail */}
+                        <div className="w-28 h-24 sm:w-36 sm:h-[104px] lg:w-32 lg:h-[96px] xl:w-36 xl:h-[108px] rounded-2xl overflow-hidden bg-body shrink-0 relative shadow-sm shadow-black/5">
                           <img
                             src={imageSrc}
                             alt={title}
@@ -315,39 +322,44 @@ export const NewsSection = ({ onInitialLoad }) => {
                           />
                         </div>
 
-                        {/* Text & Meta */}
-                        <div className="min-w-0 flex-1 pr-1 sm:pr-2 space-y-1.5">
-                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] sm:text-xs font-medium text-muted">
-                            {formattedDate && (
-                              <span className="inline-flex items-center gap-1">
-                                <CalendarDays
-                                  className="w-3.5 h-3.5 text-[#B87D14] dark:text-accent shrink-0"
-                                  aria-hidden="true"
-                                />
-                                <span>{formattedDate}</span>
-                              </span>
-                            )}
-                            {typeof item.views === 'number' && (
-                              <span className="inline-flex items-center gap-1 tabular-nums">
-                                <Eye
-                                  className="w-3.5 h-3.5 text-primary shrink-0"
-                                  aria-hidden="true"
-                                />
-                                <span>{item.views}</span>
-                              </span>
-                            )}
+                        {/* Clean Editorial Copy & Uniform Gold Metadata */}
+                        <div className="min-w-0 flex-1 space-y-1.5">
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] sm:text-xs font-medium text-muted">
+                              {formattedDate && (
+                                <span className="inline-flex items-center gap-1.5">
+                                  <CalendarDays
+                                    className="w-3.5 h-3.5 text-[#B87D14] dark:text-accent shrink-0"
+                                    aria-hidden="true"
+                                  />
+                                  <span>{formattedDate}</span>
+                                </span>
+                              )}
+                              {typeof item.views === 'number' && (
+                                <span className="inline-flex items-center gap-1.5 tabular-nums">
+                                  <Eye
+                                    className="w-3.5 h-3.5 text-[#B87D14] dark:text-accent shrink-0"
+                                    aria-hidden="true"
+                                  />
+                                  <span>{item.views}</span>
+                                </span>
+                              )}
+                            </div>
+
+                            <ArrowUpRight
+                              className="w-4 h-4 text-muted/60 group-hover:text-[#B87D14] dark:group-hover:text-accent shrink-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                              aria-hidden="true"
+                            />
                           </div>
 
-                          <h3 className="text-sm sm:text-[15px] font-bold text-content group-hover:text-primary dark:group-hover:text-accent leading-snug line-clamp-2 transition-colors">
+                          <h3 className="text-sm sm:text-[15px] font-extrabold text-content group-hover:text-[#B87D14] dark:group-hover:text-accent tracking-[-0.01em] leading-snug line-clamp-2 transition-colors">
                             {title}
                           </h3>
 
                           {excerpt && (
-                            <div className="hidden sm:block">
-                              <p className="text-xs text-muted leading-relaxed line-clamp-2">
-                                {excerpt}
-                              </p>
-                            </div>
+                            <p className="text-xs sm:text-[13px] text-muted leading-relaxed line-clamp-2">
+                              {excerpt}
+                            </p>
                           )}
                         </div>
                       </Link>
@@ -370,7 +382,7 @@ export const NewsSection = ({ onInitialLoad }) => {
                 to="/news"
                 className="group inline-flex items-center gap-3 pr-5 pl-2 py-2 rounded-full bg-card border border-border hover:border-accent/60 shadow-sm hover:shadow-md transition-all focus-ring"
               >
-                <span className="w-9 h-9 rounded-full flex items-center justify-center bg-accent/15 border border-accent/35 text-[#B87D14] dark:text-accent group-hover:bg-accent group-hover:border-accent group-hover:text-accent-foreground transition-all duration-200">
+                <span className="w-9 h-9 rounded-full flex items-center justify-center bg-accent/15 text-[#B87D14] dark:text-accent group-hover:bg-accent group-hover:text-accent-foreground transition-all duration-200">
                   <ArrowRight
                     className="w-4 h-4 stroke-[2.2] transition-transform duration-300 ease-out group-hover:-rotate-45"
                     aria-hidden="true"

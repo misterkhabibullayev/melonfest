@@ -14,7 +14,8 @@ import { HomePreloader } from '../components/HomePreloader';
 
 const CORE_STATIC_IMAGES = [
   '/media/logo.png',
-  '/media/heroimage.png',
+  '/media/hero-elder.png',
+  '/media/hero-cloud.png?v=2',
   '/media/about1.jpg',
   '/media/about2.jpg',
 ];

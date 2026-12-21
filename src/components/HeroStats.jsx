@@ -1,6 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Users, Sprout, Eye, ShoppingCart } from 'lucide-react';
+import {
+  Users,
+  Sprout,
+  Eye,
+  ShoppingCart,
+  CalendarDays,
+  MapPin,
+  TicketCheck,
+} from 'lucide-react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { siteConfig } from '../config/siteConfig';
 
@@ -89,24 +97,45 @@ export const HeroStats = ({ startAnimation = true }) => {
               : { opacity: 0, y: 20 }
           }
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-3xl bg-card/95 backdrop-blur-xl shadow-xl shadow-black/[0.06] dark:shadow-black/40 p-4 sm:p-5 lg:py-6 lg:px-3"
+          className="rounded-3xl bg-card/95 backdrop-blur-xl shadow-xl shadow-black/[0.06] dark:shadow-black/40 p-4 sm:p-5 lg:py-5 lg:px-4"
         >
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-0 lg:divide-x divide-border/70">
-            {siteConfig.stats.map((stat, idx) => {
+          {/* Top Single-Line Festival Info Strip inside the Card */}
+          <div className="flex flex-wrap items-center justify-center gap-x-5 sm:gap-x-8 lg:gap-x-10 gap-y-2 pb-4 sm:pb-5 px-2">
+            <span className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-semibold text-content/85 whitespace-nowrap">
+              <CalendarDays
+                className="w-4 h-4 text-[#B87D14] dark:text-accent shrink-0"
+                aria-hidden="true"
+              />
+              <span>{t('hero.badge_date_title', 'July – August')}</span>
+            </span>
+
+            <span className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-semibold text-content/85 whitespace-nowrap">
+              <MapPin
+                className="w-4 h-4 text-[#B87D14] dark:text-accent shrink-0"
+                aria-hidden="true"
+              />
+              <span>{t('hero.badge_entry_sub', 'Arda Khiva • Ichan Qala')}</span>
+            </span>
+
+            <span className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-semibold text-content/85 whitespace-nowrap">
+              <TicketCheck
+                className="w-4 h-4 text-[#B87D14] dark:text-accent shrink-0"
+                aria-hidden="true"
+              />
+              <span>{t('hero.badge_entry_title', 'Free Entry')}</span>
+            </span>
+          </div>
+
+          {/* 4-Column Statistics Row */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-0">
+            {siteConfig.stats.map((stat) => {
               const Icon = statIcons[stat.id] || Users;
-              const useAccent = idx % 2 === 0;
               return (
                 <div
                   key={stat.id}
                   className="flex items-center gap-3 sm:gap-3.5 rounded-2xl lg:rounded-none bg-body/60 lg:bg-transparent p-3 sm:p-3.5 lg:py-1 lg:px-6 transition-colors"
                 >
-                  <div
-                    className={`w-10 h-10 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center shrink-0 border ${
-                      useAccent
-                        ? 'bg-accent/15 border-accent/30 text-[#B87D14] dark:text-accent'
-                        : 'bg-primary/15 border-primary/30 text-primary'
-                    }`}
-                  >
+                  <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center shrink-0 bg-accent/15 text-[#B87D14] dark:text-accent">
                     <Icon
                       className="w-5 h-5 stroke-[2]"
                       aria-hidden="true"

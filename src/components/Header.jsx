@@ -129,17 +129,12 @@ export const Header = () => {
             </nav>
 
             {/* Right Utilities & User Auth Action */}
-            <div className="flex items-center gap-1.5 sm:gap-2">
+            <div className="flex items-center gap-2 sm:gap-2.5">
               <div className="flex items-center gap-1 sm:gap-1.5">
                 <SiteSearchModal isOverHero={isOverHero} />
                 <AccessibilityModal isOverHero={isOverHero} />
                 <LanguageDropdown isOverHero={isOverHero} />
               </div>
-
-              <span
-                className="w-[1px] h-5 shrink-0 mx-0.5 sm:mx-1 transition-colors bg-border"
-                aria-hidden="true"
-              />
 
               {user ? (
                 <div className="relative" ref={userMenuRef}>
