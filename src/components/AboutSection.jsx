@@ -267,9 +267,7 @@ export const AboutSection = () => {
                         }`}
                       >
                         <div className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-black/45 backdrop-blur-md border border-white/15 text-white">
-                          <span className="w-7 h-7 rounded-xl bg-accent/25 border border-accent/40 flex items-center justify-center shrink-0">
-                            <MapPin className="w-4 h-4 text-accent" aria-hidden="true" />
-                          </span>
+                          <MapPin className="w-4 h-4 text-white shrink-0" aria-hidden="true" />
                           <div className="leading-tight pr-1">
                             <div className="text-xs sm:text-sm font-bold tracking-wide">
                               {t(photo.badgeKey, photo.badgeFallback)}
@@ -353,21 +351,15 @@ export const AboutSection = () => {
             />
 
             {/* 3 Clean Highlights */}
-            <ul className="space-y-3.5">
+            <ul className="space-y-4">
               {highlights.slice(0, 3).map((item, idx) => {
                 const Icon = highlightIcons[idx] || Landmark;
-                const isAccent = idx % 2 === 0;
                 return (
                   <li key={idx} className="flex items-center gap-3.5">
-                    <span
-                      className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border ${
-                        isAccent
-                          ? 'bg-accent/15 border-accent/30 text-[#B87D14] dark:text-accent'
-                          : 'bg-primary/15 border-primary/30 text-primary'
-                      }`}
-                    >
-                      <Icon className="w-[18px] h-[18px] stroke-[2]" aria-hidden="true" />
-                    </span>
+                    <Icon
+                      className="w-[18px] h-[18px] stroke-[2] text-[#B87D14] dark:text-accent shrink-0"
+                      aria-hidden="true"
+                    />
                     <span className="text-sm sm:text-[15px] font-semibold text-content">
                       {item}
                     </span>

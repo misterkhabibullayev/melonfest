@@ -65,6 +65,34 @@
   --sectionHeight: calc(100vh - var(--navHeight));
 }
 
+/* Inverted Theme Cursor Spotlight Colors:
+   Light mode -> Dark mode deep olive-green glow
+   Dark mode  -> Light mode warm cream-gold glow */
+:root {
+  --cursor-spotlight-inner: rgba(31, 46, 20, 0.13);
+  --cursor-spotlight-mid: rgba(79, 122, 31, 0.055);
+}
+
+.dark {
+  --cursor-spotlight-inner: rgba(242, 193, 78, 0.16);
+  --cursor-spotlight-mid: rgba(217, 147, 30, 0.065);
+}
+
+/* Custom Qovun Sayli Cursor (desktop fine-pointer only, preserves native I-beam on text fields) */
+html.has-custom-cursor,
+html.has-custom-cursor a,
+html.has-custom-cursor button,
+html.has-custom-cursor [role="button"] {
+  cursor: none !important;
+}
+
+html.has-custom-cursor input,
+html.has-custom-cursor textarea,
+html.has-custom-cursor select,
+html.has-custom-cursor [contenteditable="true"] {
+  cursor: text !important;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;

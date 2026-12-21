@@ -9,7 +9,40 @@ export const LanguageDropdown = ({ isOverHero = false }) => {
   const { t, i18n } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
+  const closeTimerRef = useRef(null);
   const isMobile = useIsMobile();
+
+  const isDesktopMouse = (e) =>
+    !isMobile &&
+    e.pointerType === 'mouse' &&
+    typeof window !== 'undefined' &&
+    window.innerWidth >= 1024 &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  const cancelScheduledClose = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  };
+
+  const handlePointerEnter = (e) => {
+    if (!isDesktopMouse(e)) return;
+    cancelScheduledClose();
+    setIsOpen(true);
+  };
+
+  const handlePointerLeave = (e) => {
+    if (!isDesktopMouse(e)) return;
+    cancelScheduledClose();
+    closeTimerRef.current = setTimeout(() => {
+      setIsOpen(false);
+    }, 150);
+  };
+
+  useEffect(() => {
+    return () => cancelScheduledClose();
+  }, []);
 
   // Normalize current language code (e.g., 'en-US' -> 'en')
   const currentLangCode = (i18n.language || 'en').slice(0, 2);
@@ -24,8 +57,15 @@ export const LanguageDropdown = ({ isOverHero = false }) => {
         setIsOpen(false);
       }
     };
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setIsOpen(false);
+    };
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, [isMobile]);
 
   const handleSelectLang = (targetLang) => {
@@ -35,10 +75,26 @@ export const LanguageDropdown = ({ isOverHero = false }) => {
   };
 
   return (
-    <div className="relative" ref={dropdownRef}>
+    <div
+      className="relative"
+      ref={dropdownRef}
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
+    >
       <button
         type="button"
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={(e) => {
+          if (
+            !isMobile &&
+            e.detail > 0 &&
+            window.innerWidth >= 1024 &&
+            window.matchMedia('(hover: hover) and (pointer: fine)').matches
+          ) {
+            setIsOpen(true);
+            return;
+          }
+          setIsOpen((prev) => !prev);
+        }}
         className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-bold border transition-colors cursor-pointer focus-ring shrink-0 ${
           isOpen
             ? 'bg-accent text-accent-foreground border-accent'
@@ -54,38 +110,40 @@ export const LanguageDropdown = ({ isOverHero = false }) => {
         <span className="hidden sm:inline tracking-wide">{currentLang.label}</span>
       </button>
 
-      {/* Desktop / Tablet Anchored Popover */}
+      {/* Desktop / Tablet Anchored Popover (pt-2 hover bridge prevents accidental close across gap) */}
       {isOpen && !isMobile && (
-        <div
-          className="hidden sm:block absolute right-0 mt-2 w-44 max-w-[calc(100vw-2rem)] max-h-80 overflow-y-auto p-1.5 z-[200] rounded-2xl bg-card border border-border shadow-2xl shadow-black/10 dark:shadow-black/60"
-          role="listbox"
-          aria-label={t('ui.change_language', 'Mavjud tillar')}
-        >
-          <div className="space-y-1">
-            {siteConfig.languages.map((item) => {
-              const isSelected = currentLang.code === item.code;
-              return (
-                <button
-                  key={item.code}
-                  type="button"
-                  onClick={() => handleSelectLang(item)}
-                  className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all text-left cursor-pointer focus-ring ${
-                    isSelected
-                      ? 'bg-accent text-accent-foreground font-bold border border-accent'
-                      : 'text-content hover:bg-body border border-transparent'
-                  }`}
-                  role="option"
-                  title={item.label}
-                  aria-label={item.label}
-                  aria-selected={isSelected}
-                >
-                  <div className="flex items-center gap-2.5">
-                    <FlagIcon code={item.code} className="w-5 h-5 shrink-0" />
-                    <span className="font-medium">{item.label}</span>
-                  </div>
-                </button>
-              );
-            })}
+        <div className="hidden sm:block absolute right-0 top-full pt-2 z-[200]">
+          <div
+            className="w-44 max-w-[calc(100vw-2rem)] max-h-80 overflow-y-auto p-1.5 rounded-2xl bg-card border border-border shadow-2xl shadow-black/10 dark:shadow-black/60 animate-in fade-in zoom-in-95 duration-150"
+            role="listbox"
+            aria-label={t('ui.change_language', 'Mavjud tillar')}
+          >
+            <div className="space-y-1">
+              {siteConfig.languages.map((item) => {
+                const isSelected = currentLang.code === item.code;
+                return (
+                  <button
+                    key={item.code}
+                    type="button"
+                    onClick={() => handleSelectLang(item)}
+                    className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all text-left cursor-pointer focus-ring ${
+                      isSelected
+                        ? 'bg-accent text-accent-foreground font-bold border border-accent'
+                        : 'text-content hover:bg-body border border-transparent'
+                    }`}
+                    role="option"
+                    title={item.label}
+                    aria-label={item.label}
+                    aria-selected={isSelected}
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <FlagIcon code={item.code} className="w-5 h-5 shrink-0" />
+                      <span className="font-medium">{item.label}</span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       )}

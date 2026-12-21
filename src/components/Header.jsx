@@ -22,6 +22,7 @@ export const Header = () => {
   const isHomePage = pathname === "/";
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const userMenuRef = useRef(null);
   const isOverHero = isHomePage;
@@ -131,8 +132,13 @@ export const Header = () => {
             {/* Right Utilities & User Auth Action */}
             <div className="flex items-center gap-2 sm:gap-2.5">
               <div className="flex items-center gap-1 sm:gap-1.5">
-                <SiteSearchModal isOverHero={isOverHero} />
-                <AccessibilityModal isOverHero={isOverHero} />
+                <div className="hidden md:flex items-center gap-1.5">
+                  <SiteSearchModal
+                    isOpen={isSearchOpen}
+                    onOpenChange={setIsSearchOpen}
+                  />
+                  <AccessibilityModal isOverHero={isOverHero} />
+                </div>
                 <LanguageDropdown isOverHero={isOverHero} />
               </div>
 
@@ -221,6 +227,7 @@ export const Header = () => {
       <MobileDrawer
         isOpen={isMobileMenuOpen}
         onClose={() => setIsMobileMenuOpen(false)}
+        onOpenSearch={() => setIsSearchOpen(true)}
       />
     </>
   );

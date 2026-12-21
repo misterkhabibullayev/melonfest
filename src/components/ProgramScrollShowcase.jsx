@@ -9,45 +9,56 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion';
+import { KhivaTilePattern } from './DecorativePattern';
 
 const SLOT_HEIGHT = 72;
 
 /**
- * Computes scroll progress windows for each day:
- * Each day gets a full active span for step-by-step reveals (title -> summary -> slots)
- * plus a dedicated empty/breathing pause before the wheel rolls cleanly to the next day.
+ * Compact 3-day scroll choreography with comfortable dwell plateaus
+ * so each day locks cleanly between the two lines before rolling to the next.
  */
-const buildChoreography = (count) => {
+const buildScrollTimeline = (count) => {
   if (count <= 1) {
     return {
-      wheelInput: [0, 1],
-      wheelOutput: [0, 0],
-      dayRanges: [{ start: 0, end: 1, clickPoint: 0.7 }],
+      inputRange: [0, 1],
+      outputRange: [0, 0],
+      snapPoints: [0],
+      thresholds: [],
     };
   }
 
-  // Reserve a small crisp roll gap between consecutive days
-  const rollGap = 0.05;
-  const totalRoll = rollGap * (count - 1);
-  const daySpan = (1 - totalRoll) / count;
-
-  const wheelInput = [];
-  const wheelOutput = [];
-  const dayRanges = [];
-
-  for (let i = 0; i < count; i += 1) {
-    const start = i * (daySpan + rollGap);
-    const end = i === count - 1 ? 1 : start + daySpan;
-
-    wheelInput.push(start, end);
-    wheelOutput.push(i, i);
-
-    // Click lands inside the fully-revealed reading pause of that day
-    const clickPoint = start + daySpan * 0.72;
-    dayRanges.push({ start, end, clickPoint });
+  if (count === 3) {
+    return {
+      inputRange: [0, 0.24, 0.38, 0.62, 0.76, 1],
+      outputRange: [0, 0, 1, 1, 2, 2],
+      snapPoints: [0.1, 0.5, 0.9],
+      thresholds: [0.31, 0.69],
+    };
   }
 
-  return { wheelInput, wheelOutput, dayRanges };
+  const segments = count * 2 - 1;
+  const step = 1 / segments;
+  const inputRange = [0];
+  const outputRange = [0];
+  const snapPoints = [];
+  const thresholds = [];
+
+  for (let i = 0; i < count; i += 1) {
+    const dwellStart = i * 2 * step;
+    const dwellEnd = (i * 2 + 1) * step;
+    snapPoints.push((dwellStart + dwellEnd) / 2);
+    if (i > 0) {
+      inputRange.push(dwellStart);
+      outputRange.push(i);
+    }
+    inputRange.push(Math.min(1, dwellEnd));
+    outputRange.push(i);
+    if (i < count - 1) {
+      thresholds.push(dwellEnd + step / 2);
+    }
+  }
+
+  return { inputRange, outputRange, snapPoints, thresholds };
 };
 
 const DayWheelItem = ({ day, index, smoothProgress, isActive, onSelect }) => {
@@ -90,250 +101,192 @@ const DayWheelItem = ({ day, index, smoothProgress, isActive, onSelect }) => {
   );
 };
 
-const revealTransition = { duration: 0.42, ease: [0.22, 1, 0.36, 1] };
-
 export const ProgramScrollShowcase = ({ days = [] }) => {
   const trackRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
-  const [revealStep, setRevealStep] = useState(0);
-  const prevStateRef = useRef({ day: 0, step: 0 });
+  const prevIndexRef = useRef(0);
 
   const count = days.length;
 
-  const { wheelInput, wheelOutput, dayRanges } = useMemo(
-    () => buildChoreography(count),
+  const { inputRange, outputRange, snapPoints, thresholds } = useMemo(
+    () => buildScrollTimeline(count),
     [count]
   );
 
   const { scrollYProgress } = useScroll({
     target: trackRef,
-    offset: ['start 96px', 'end end'],
+    offset: ['start start', 'end end'],
   });
 
-  const rawDayProgress = useTransform(scrollYProgress, wheelInput, wheelOutput);
+  const rawDayProgress = useTransform(scrollYProgress, inputRange, outputRange);
   const smoothProgress = useSpring(rawDayProgress, {
-    stiffness: 155,
+    stiffness: 170,
     damping: 26,
-    mass: 0.55,
+    mass: 0.5,
   });
 
   useMotionValueEvent(scrollYProgress, 'change', (latest) => {
-    if (count === 0) return;
-
-    // Determine active day (switching right at the midpoint of each roll gap)
-    let nextDay = 0;
-    for (let i = 0; i < count - 1; i += 1) {
-      const switchMid = (dayRanges[i].end + dayRanges[i + 1].start) / 2;
-      if (latest >= switchMid) {
-        nextDay = i + 1;
+    if (count <= 1) return;
+    let nextIdx = 0;
+    for (let i = 0; i < thresholds.length; i += 1) {
+      if (latest >= thresholds[i]) {
+        nextIdx = i + 1;
       }
     }
-
-    // Compute local 0..1 progress inside the active day's dwell span:
-    // 0.00..0.14 -> step 0 (Title)
-    // 0.14..0.28 -> step 1 (+ Summary)
-    // 0.28..0.44 -> step 2 (+ Ertalab)
-    // 0.44..0.60 -> step 3 (+ Kunduzi)
-    // 0.60..1.00 -> step 4 (+ Kechqurun) + full breathing pause (0.60..1.00)
-    const range = dayRanges[nextDay] || { start: 0, end: 1 };
-    const span = Math.max(0.001, range.end - range.start);
-    const local = Math.max(0, Math.min(1, (latest - range.start) / span));
-
-    const slotsCount = days[nextDay]?.slots?.length || 3;
-    const totalRevealSteps = 1 + slotsCount; // summary (1) + each slot (2..N+1)
-    // First 62% of the day span reveals items one-by-one; final 38% is a full breathing pause
-    const revealWindow = 0.62;
-    let nextStep = 0;
-    if (local >= revealWindow) {
-      nextStep = totalRevealSteps;
-    } else {
-      nextStep = Math.floor((local / revealWindow) * (totalRevealSteps + 0.35));
-      nextStep = Math.min(totalRevealSteps, Math.max(0, nextStep));
-    }
-
-    if (
-      nextDay !== prevStateRef.current.day ||
-      nextStep !== prevStateRef.current.step
-    ) {
-      prevStateRef.current = { day: nextDay, step: nextStep };
-      setActiveIndex(nextDay);
-      setRevealStep(nextStep);
+    if (nextIdx !== prevIndexRef.current) {
+      prevIndexRef.current = nextIdx;
+      setActiveIndex(nextIdx);
     }
   });
 
   const handleSelectDesktopDay = (idx) => {
-    const slotsCount = days[idx]?.slots?.length || 3;
     if (shouldReduceMotion || !trackRef.current) {
-      prevStateRef.current = { day: idx, step: 1 + slotsCount };
+      prevIndexRef.current = idx;
       setActiveIndex(idx);
-      setRevealStep(1 + slotsCount);
       return;
     }
 
     const rect = trackRef.current.getBoundingClientRect();
     const trackTop = rect.top + window.scrollY;
-    const startY = trackTop - 96;
-    const endY = trackTop + trackRef.current.offsetHeight - window.innerHeight;
-    const span = Math.max(0, endY - startY);
-    const ratio = dayRanges[idx]?.clickPoint ?? 0;
-    const targetY = startY + ratio * span;
+    const span = Math.max(0, trackRef.current.offsetHeight - window.innerHeight);
+    const ratio = snapPoints[idx] ?? 0;
+    const targetY = trackTop + ratio * span;
 
     window.scrollTo({ top: targetY, behavior: 'smooth' });
   };
 
   const handleSelectMobileDay = (idx) => {
-    prevStateRef.current = { day: idx, step: 99 };
+    prevIndexRef.current = idx;
     setActiveIndex(idx);
-    setRevealStep(99);
   };
 
   if (count === 0) return null;
 
   const activeDay = days[activeIndex] || days[0];
-  const effectiveStep = shouldReduceMotion ? 99 : revealStep;
 
-  const renderOpenDayContent = (day, idx, stepLimit) => {
-    const showSummary = stepLimit >= 1;
-    const slots = day.slots || [];
+  const renderDayCardContent = (day, idx) => (
+    <motion.div
+      key={idx}
+      initial={
+        shouldReduceMotion
+          ? false
+          : { opacity: 0, filter: 'blur(4px)' }
+      }
+      animate={{ opacity: 1, filter: 'blur(0px)' }}
+      exit={
+        shouldReduceMotion
+          ? undefined
+          : { opacity: 0, filter: 'blur(4px)' }
+      }
+      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+      className="space-y-6"
+    >
+      {/* Day Header */}
+      <div className="space-y-2.5">
+        <span className="inline-block text-xs font-extrabold uppercase tracking-[0.14em] text-[#B87D14] dark:text-accent">
+          {day.tab}
+        </span>
 
-    return (
-      <motion.div
-        key={idx}
-        initial={
-          shouldReduceMotion
-            ? false
-            : { opacity: 0, filter: 'blur(4px)' }
-        }
-        animate={{ opacity: 1, filter: 'blur(0px)' }}
-        exit={
-          shouldReduceMotion
-            ? undefined
-            : { opacity: 0, filter: 'blur(4px)' }
-        }
-        transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-        className="space-y-6"
-      >
-        {/* Day Label & Title (Step 0 — immediately visible when the day enters) */}
-        <div className="space-y-3">
-          <span className="inline-block text-xs font-extrabold uppercase tracking-[0.14em] text-[#B87D14] dark:text-accent">
-            {day.tab}
-          </span>
+        <h3 className="text-xl sm:text-2xl xl:text-[26px] font-extrabold text-content leading-snug tracking-tight">
+          {day.title}
+        </h3>
 
-          <h3 className="text-2xl sm:text-3xl xl:text-[32px] font-extrabold text-content leading-[1.2] tracking-tight">
-            {day.title}
-          </h3>
+        <p className="text-xs sm:text-sm lg:text-[15px] text-muted leading-relaxed">
+          {day.summary}
+        </p>
+      </div>
 
-          {/* Step 1: Summary Text reveals on first scroll */}
-          <motion.p
-            initial={false}
-            animate={
-              showSummary
-                ? { opacity: 1, y: 0, filter: 'blur(0px)' }
-                : { opacity: 0, y: 10, filter: 'blur(4px)' }
-            }
-            transition={revealTransition}
-            aria-hidden={!showSummary}
-            className="text-sm sm:text-base text-muted leading-relaxed max-w-2xl"
-          >
-            {day.summary}
-          </motion.p>
-        </div>
-
-        {/* Steps 2, 3, 4: Morning / Afternoon / Evening reveal one by one (no card bg, open on canvas) */}
-        <ul>
-          {slots.map((slot, slotIdx) => {
-            const isVisible = stepLimit >= slotIdx + 2;
-            return (
-              <motion.li
-                key={slotIdx}
-                initial={false}
-                animate={
-                  isVisible
-                    ? { opacity: 1, y: 0, filter: 'blur(0px)' }
-                    : { opacity: 0, y: 12, filter: 'blur(4px)' }
-                }
-                transition={revealTransition}
-                aria-hidden={!isVisible}
-                className="py-4 first:pt-5 last:pb-0 border-t border-content/10 dark:border-white/10 space-y-1"
-              >
-                <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#B87D14] dark:text-accent">
-                  <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>{slot.time}</span>
-                </div>
-                <div className="text-base sm:text-[17px] font-bold text-content leading-snug">
-                  {slot.title}
-                </div>
-                {slot.desc && (
-                  <p className="text-xs sm:text-sm text-muted leading-relaxed pt-0.5 max-w-2xl">
-                    {slot.desc}
-                  </p>
-                )}
-              </motion.li>
-            );
-          })}
-        </ul>
-      </motion.div>
-    );
-  };
+      {/* All Slots Visible Together — Clean Spacing, No Borders & No Divider Lines */}
+      <ul className="space-y-5 pt-1">
+        {(day.slots || []).map((slot, slotIdx) => (
+          <li key={slotIdx} className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#B87D14] dark:text-accent">
+              <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>{slot.time}</span>
+            </div>
+            <div className="text-sm sm:text-base font-bold text-content leading-snug">
+              {slot.title}
+            </div>
+            {slot.desc && (
+              <p className="text-xs sm:text-[13px] text-muted leading-relaxed">
+                {slot.desc}
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+    </motion.div>
+  );
 
   return (
     <>
-      {/* Desktop (lg+): Extended Sticky Scrollytelling Stage with Step-by-Step Reveal + Breathing Pause */}
+      {/* Desktop (lg+): Compact Pinned Full-Viewport Stage (Static Background + 3-Day Wheel) */}
       <div
         ref={trackRef}
-        className="hidden lg:block relative"
-        style={{ height: `${Math.max(360, count * 210)}vh` }}
+        className="hidden lg:block relative w-screen left-1/2 -translate-x-1/2"
+        style={{ height: `${Math.max(210, count * 92)}vh` }}
       >
-        <div className="sticky top-24 h-[calc(100vh-7rem)] min-h-[540px] max-h-[720px] flex items-center">
-          <div className="w-full grid grid-cols-12 gap-10 xl:gap-16 items-center">
-            {/* Left (5 cols): Compact Telegram-Style Cylindrical Day Picker */}
-            <div className="col-span-5 flex flex-col items-center justify-center">
-              <div
-                className="relative w-full max-w-[300px] h-[250px] overflow-hidden select-none"
-                style={{
-                  perspective: '680px',
-                  maskImage:
-                    'linear-gradient(to bottom, transparent 0%, black 22%, black 78%, transparent 100%)',
-                  WebkitMaskImage:
-                    'linear-gradient(to bottom, transparent 0%, black 22%, black 78%, transparent 100%)',
-                }}
-              >
-                {/* Compact Centered Two Horizontal Golden Lines */}
-                <div
-                  className="pointer-events-none absolute left-1/2 -translate-x-1/2 w-[235px] xl:w-[265px] top-1/2 -translate-y-[33px] h-[1.5px] bg-gradient-to-r from-transparent via-[#B87D14]/70 to-transparent dark:via-accent/75"
-                  aria-hidden="true"
-                />
-                <div
-                  className="pointer-events-none absolute left-1/2 -translate-x-1/2 w-[235px] xl:w-[265px] top-1/2 translate-y-[33px] h-[1.5px] bg-gradient-to-r from-transparent via-[#B87D14]/70 to-transparent dark:via-accent/75"
-                  aria-hidden="true"
-                />
+        <div className="sticky top-0 h-screen bg-body flex items-center overflow-hidden">
+          {/* Static Khiva Tile Backdrop pinned inside sticky stage so background never drifts */}
+          <KhivaTilePattern
+            id="program-sticky-tile"
+            fullBleed
+            className="pointer-events-none absolute inset-0 w-full h-full text-primary dark:text-accent opacity-[0.045] dark:opacity-[0.06]"
+          />
 
-                {days.map((day, idx) => (
-                  <DayWheelItem
-                    key={idx}
-                    day={day}
-                    index={idx}
-                    smoothProgress={smoothProgress}
-                    isActive={activeIndex === idx}
-                    onSelect={handleSelectDesktopDay}
+          <div className="container max-w-7xl mx-auto px-4 sm:px-6 relative z-10 pt-14">
+            <div className="w-full grid grid-cols-12 gap-10 xl:gap-14 items-center">
+              {/* Left (5 cols): Compact Telegram-Style Cylindrical Day Picker */}
+              <div className="col-span-5 flex flex-col items-center justify-center">
+                <div
+                  className="relative w-full max-w-[300px] h-[250px] overflow-hidden select-none"
+                  style={{
+                    perspective: '680px',
+                    maskImage:
+                      'linear-gradient(to bottom, transparent 0%, black 22%, black 78%, transparent 100%)',
+                    WebkitMaskImage:
+                      'linear-gradient(to bottom, transparent 0%, black 22%, black 78%, transparent 100%)',
+                  }}
+                >
+                  {/* Compact Centered Two Horizontal Golden Lines */}
+                  <div
+                    className="pointer-events-none absolute left-1/2 -translate-x-1/2 w-[235px] xl:w-[265px] top-1/2 -translate-y-[33px] h-[1.5px] bg-gradient-to-r from-transparent via-[#B87D14]/70 to-transparent dark:via-accent/75"
+                    aria-hidden="true"
                   />
-                ))}
-              </div>
-            </div>
+                  <div
+                    className="pointer-events-none absolute left-1/2 -translate-x-1/2 w-[235px] xl:w-[265px] top-1/2 translate-y-[33px] h-[1.5px] bg-gradient-to-r from-transparent via-[#B87D14]/70 to-transparent dark:via-accent/75"
+                    aria-hidden="true"
+                  />
 
-            {/* Right (7 cols): Backgroundless Open Editorial Content with Progressive Scroll Reveal */}
-            <div className="col-span-7 py-4">
-              <AnimatePresence mode="wait">
-                {renderOpenDayContent(activeDay, activeIndex, effectiveStep)}
-              </AnimatePresence>
+                  {days.map((day, idx) => (
+                    <DayWheelItem
+                      key={idx}
+                      day={day}
+                      index={idx}
+                      smoothProgress={smoothProgress}
+                      isActive={activeIndex === idx}
+                      onSelect={handleSelectDesktopDay}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              {/* Right (7 cols): Borderless & Line-Free Card Showing Full Day Immediately */}
+              <div className="col-span-7">
+                <div className="rounded-3xl bg-card p-8 xl:p-9 shadow-[0_12px_40px_-14px_rgba(20,24,15,0.08)] dark:shadow-[0_14px_44px_-12px_rgba(0,0,0,0.5)] min-h-[430px] flex flex-col justify-center overflow-hidden">
+                  <AnimatePresence mode="wait">
+                    {renderDayCardContent(activeDay, activeIndex)}
+                  </AnimatePresence>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Mobile & Tablet (< lg): Clean Two-Line Day Selector + Backgroundless Schedule */}
-      <div className="lg:hidden space-y-6">
+      {/* Mobile & Tablet (< lg): Clean Two-Line Day Selector + Borderless Card */}
+      <div className="lg:hidden space-y-5">
         <div
           className="grid grid-cols-3 gap-1.5 py-1"
           role="tablist"
@@ -373,9 +326,9 @@ export const ProgramScrollShowcase = ({ days = [] }) => {
           })}
         </div>
 
-        <div className="pt-2">
+        <div className="rounded-3xl bg-card p-6 sm:p-7 shadow-[0_6px_28px_-8px_rgba(20,24,15,0.08)] dark:shadow-[0_8px_32px_-8px_rgba(0,0,0,0.5)] overflow-hidden">
           <AnimatePresence mode="wait">
-            {renderOpenDayContent(activeDay, activeIndex, 99)}
+            {renderDayCardContent(activeDay, activeIndex)}
           </AnimatePresence>
         </div>
       </div>

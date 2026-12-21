@@ -16,7 +16,40 @@ export const AccessibilityModal = ({ isOverHero = false }) => {
   } = useAccessibility();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
+  const closeTimerRef = useRef(null);
   const isMobile = useIsMobile();
+
+  const isDesktopMouse = (e) =>
+    !isMobile &&
+    e.pointerType === "mouse" &&
+    typeof window !== "undefined" &&
+    window.innerWidth >= 1024 &&
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  const cancelScheduledClose = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  };
+
+  const handlePointerEnter = (e) => {
+    if (!isDesktopMouse(e)) return;
+    cancelScheduledClose();
+    setIsOpen(true);
+  };
+
+  const handlePointerLeave = (e) => {
+    if (!isDesktopMouse(e)) return;
+    cancelScheduledClose();
+    closeTimerRef.current = setTimeout(() => {
+      setIsOpen(false);
+    }, 150);
+  };
+
+  useEffect(() => {
+    return () => cancelScheduledClose();
+  }, []);
 
   useEffect(() => {
     if (isMobile) return;
@@ -25,8 +58,15 @@ export const AccessibilityModal = ({ isOverHero = false }) => {
         setIsOpen(false);
       }
     };
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, [isMobile]);
 
   const controlsContent = (
@@ -152,10 +192,27 @@ export const AccessibilityModal = ({ isOverHero = false }) => {
   );
 
   return (
-    <div className="relative" ref={dropdownRef}>
+    <div
+      className="relative"
+      ref={dropdownRef}
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
+    >
       <button
         type="button"
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={(e) => {
+          // On desktop mouse, hover already opens/closes the popover cleanly
+          if (
+            !isMobile &&
+            e.detail > 0 &&
+            window.innerWidth >= 1024 &&
+            window.matchMedia("(hover: hover) and (pointer: fine)").matches
+          ) {
+            setIsOpen(true);
+            return;
+          }
+          setIsOpen((prev) => !prev);
+        }}
         title={t("ui.accessibility", "Maxsus imkoniyatlar")}
         className={`p-2 rounded-xl transition-colors flex items-center justify-center cursor-pointer focus-ring ${
           isOpen || grayscale
@@ -172,22 +229,24 @@ export const AccessibilityModal = ({ isOverHero = false }) => {
         />
       </button>
 
-      {/* Desktop / Tablet Anchored Popover */}
+      {/* Desktop / Tablet Anchored Popover (pt-2 hover bridge prevents accidental close across gap) */}
       {isOpen && !isMobile && (
-        <div
-          className="hidden sm:block absolute right-0 mt-2 w-72 max-w-[calc(100vw-2rem)] p-5 z-[200] rounded-2xl bg-card border border-border shadow-2xl shadow-black/10 dark:shadow-black/60 animate-in fade-in zoom-in-95 duration-150"
-          role="dialog"
-          aria-label={t("ui.accessibility", "Maxsus imkoniyatlar")}
-        >
-          <div className="pb-3 mb-4 border-b border-border">
-            <h4 className="font-bold text-sm text-content">
-              {t("ui.accessibility", "Maxsus imkoniyatlar")}
-            </h4>
-            <p className="text-[11px] text-muted">
-              Sayt körinişini özingizga moslang
-            </p>
+        <div className="hidden sm:block absolute right-0 top-full pt-2 z-[200]">
+          <div
+            className="w-72 max-w-[calc(100vw-2rem)] p-5 rounded-2xl bg-card border border-border shadow-2xl shadow-black/10 dark:shadow-black/60 animate-in fade-in zoom-in-95 duration-150"
+            role="dialog"
+            aria-label={t("ui.accessibility", "Maxsus imkoniyatlar")}
+          >
+            <div className="pb-3 mb-4 border-b border-border">
+              <h4 className="font-bold text-sm text-content">
+                {t("ui.accessibility", "Maxsus imkoniyatlar")}
+              </h4>
+              <p className="text-[11px] text-muted">
+                Sayt körinişini özingizga moslang
+              </p>
+            </div>
+            {controlsContent}
           </div>
-          {controlsContent}
         </div>
       )}
 

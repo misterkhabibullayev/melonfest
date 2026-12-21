@@ -579,7 +579,7 @@ export const AboutPage = () => {
 
           {/* Grand Prize + Venue & Date Cards */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            {/* Grand Prize Highlight Card with Bespoke Khiva Emerald & Gold Mystery Gift Box */}
+            {/* Grand Prize Highlight Card with Mystery Car Silhouette */}
             <motion.div
               variants={fadeUp}
               custom={0.05}
@@ -588,18 +588,28 @@ export const AboutPage = () => {
               viewport={{ once: true, amount: 0.2 }}
               className="group lg:col-span-6 relative min-h-[300px] sm:min-h-[320px] rounded-3xl overflow-hidden shadow-lg bg-[#14180F] flex flex-col justify-between p-6 sm:p-8"
             >
-              {/* Full-Bleed Mystery Gift Box Background Artwork */}
+              {/* Subtle Warm Studio Spotlight behind Mystery Car */}
+              <div
+                className="pointer-events-none absolute -right-12 top-1/2 -translate-y-1/2 w-[380px] h-[300px] rounded-full blur-[90px] opacity-40"
+                style={{
+                  background:
+                    'radial-gradient(circle, rgba(242, 193, 78, 0.26) 0%, rgba(166, 212, 90, 0.1) 55%, transparent 100%)',
+                }}
+                aria-hidden="true"
+              />
+
+              {/* Mystery Car Silhouette Image */}
               <img
-                src="/media/mystery-prize-box.webp"
+                src="/media/mystery-prize-car.webp"
                 alt=""
                 loading="lazy"
                 aria-hidden="true"
-                className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-[76%_center] sm:object-right transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                className="pointer-events-none select-none absolute -right-10 sm:-right-6 bottom-2 sm:bottom-3 w-[78%] sm:w-[64%] max-w-[400px] h-auto object-contain opacity-90 transition-transform duration-700 ease-out group-hover:scale-[1.04]"
               />
 
-              {/* Directional readability scrim keeping text crisp on left & gift box vivid on right */}
+              {/* Directional readability scrim keeping text crisp on left & car clear on right */}
               <div
-                className="absolute inset-0 bg-gradient-to-r from-[#14180F]/95 via-[#14180F]/60 sm:via-[#14180F]/25 to-transparent pointer-events-none"
+                className="absolute inset-0 bg-gradient-to-r from-[#14180F]/95 via-[#14180F]/65 sm:via-[#14180F]/35 to-transparent pointer-events-none"
                 aria-hidden="true"
               />
 

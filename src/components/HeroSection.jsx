@@ -208,7 +208,7 @@ export const HeroSection = ({ startAnimation = true }) => {
             }}
             aria-hidden="true"
           >
-            <KhivaSkylineDrawing className="w-full max-w-[1440px] text-[#C68612] dark:text-[#F9D56E] drop-shadow-[0_0_8px_rgba(242,193,78,0.45)]" />
+            <KhivaSkylineDrawing className="w-full max-w-[1440px] text-[#3B6116] dark:text-[#F9D56E] drop-shadow-[0_0_8px_rgba(79,122,31,0.45)] dark:drop-shadow-[0_0_10px_rgba(242,193,78,0.55)]" />
           </motion.div>
         )}
 
@@ -229,7 +229,7 @@ export const HeroSection = ({ startAnimation = true }) => {
 
             <motion.p
               variants={heroItem}
-              className="text-base sm:text-lg text-content/85 max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal drop-shadow-sm"
+              className="text-base sm:text-lg lg:text-xl text-content/85 max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal drop-shadow-sm"
             >
               {t(
                 "hero.subtitle",

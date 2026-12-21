@@ -74,11 +74,37 @@ const HighlightedText = ({ text, query }) => {
   return nodes;
 };
 
-export const SiteSearchModal = () => {
+export const SiteSearchModal = ({
+  isOpen: controlledIsOpen,
+  onOpenChange,
+} = {}) => {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
 
-  const [isOpen, setIsOpen] = useState(false);
+  const [internalIsOpen, setInternalIsOpen] = useState(false);
+  const isControlled = typeof controlledIsOpen === 'boolean';
+  const isOpen = isControlled ? controlledIsOpen : internalIsOpen;
+
+  const setIsOpen = useCallback(
+    (next) => {
+      if (typeof next === 'function') {
+        if (isControlled) {
+          onOpenChange?.(next(controlledIsOpen));
+        } else {
+          setInternalIsOpen((prev) => {
+            const resolved = next(prev);
+            onOpenChange?.(resolved);
+            return resolved;
+          });
+        }
+      } else {
+        if (!isControlled) setInternalIsOpen(next);
+        onOpenChange?.(next);
+      }
+    },
+    [isControlled, controlledIsOpen, onOpenChange]
+  );
+
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
   const [newsItems, setNewsItems] = useState(
@@ -163,7 +189,7 @@ export const SiteSearchModal = () => {
     };
     window.addEventListener('keydown', handleGlobalKey);
     return () => window.removeEventListener('keydown', handleGlobalKey);
-  }, [isOpen]);
+  }, [isOpen, setIsOpen]);
 
   // Focus input & lock body scroll when modal opens
   useEffect(() => {
@@ -201,7 +227,7 @@ export const SiteSearchModal = () => {
 
   const handleClose = useCallback(() => {
     setIsOpen(false);
-  }, []);
+  }, [setIsOpen]);
 
   const handleSelectResult = useCallback(
     (item) => {
@@ -209,7 +235,7 @@ export const SiteSearchModal = () => {
       setIsOpen(false);
       navigate(item.to);
     },
-    [navigate]
+    [navigate, setIsOpen]
   );
 
   const handleInputKeyDown = (e) => {

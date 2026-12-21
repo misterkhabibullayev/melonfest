@@ -1,7 +1,7 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   Phone,
   Mail,
@@ -75,7 +75,41 @@ const FooterLink = ({ to, children }) => (
 
 export const Footer = () => {
   const { t } = useTranslation();
+  const shouldReduceMotion = useReducedMotion();
+  const wordmarkGlowRef = useRef(null);
+  const footerTileGlowRef = useRef(null);
   const currentYear = new Date().getFullYear();
+
+  const handleFooterMouseMove = (e) => {
+    if (shouldReduceMotion) return;
+
+    if (wordmarkGlowRef.current) {
+      const rect = wordmarkGlowRef.current.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      wordmarkGlowRef.current.style.setProperty('--wm-x', `${x.toFixed(1)}px`);
+      wordmarkGlowRef.current.style.setProperty('--wm-y', `${y.toFixed(1)}px`);
+      wordmarkGlowRef.current.style.opacity = '1';
+    }
+
+    if (footerTileGlowRef.current) {
+      const rect = footerTileGlowRef.current.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      footerTileGlowRef.current.style.setProperty('--ft-x', `${x.toFixed(1)}px`);
+      footerTileGlowRef.current.style.setProperty('--ft-y', `${y.toFixed(1)}px`);
+      footerTileGlowRef.current.style.opacity = '1';
+    }
+  };
+
+  const handleFooterMouseLeave = () => {
+    if (wordmarkGlowRef.current) {
+      wordmarkGlowRef.current.style.opacity = '0';
+    }
+    if (footerTileGlowRef.current) {
+      footerTileGlowRef.current.style.opacity = '0';
+    }
+  };
 
   const primaryPhone = siteConfig.phone[0];
   const formattedPhone = useMemo(() => formatPhoneDisplay(primaryPhone), [primaryPhone]);
@@ -120,19 +154,51 @@ export const Footer = () => {
   ];
 
   return (
-    <footer className="relative w-full mt-auto bg-gradient-to-b from-[#FBF4DC] via-[#F6EBC8] to-[#EFE0B5] dark:from-[#161E10] dark:via-[#11170C] dark:to-[#0B0F08] text-content dark:text-[#F2F4E8] border-t border-[#E2D2A3] dark:border-[#F2C14E]/20 overflow-hidden">
+    <footer
+      onMouseMove={handleFooterMouseMove}
+      onMouseLeave={handleFooterMouseLeave}
+      className="relative w-full mt-auto bg-gradient-to-b from-[#FBF4DC] via-[#F6EBC8] to-[#EFE0B5] dark:from-[#161E10] dark:via-[#11170C] dark:to-[#0B0F08] text-content dark:text-[#F2F4E8] border-t border-[#E2D2A3] dark:border-[#F2C14E]/20 overflow-hidden"
+    >
       {/* Subtle Golden Filigree Top Hairline */}
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#C99A2E]/50 dark:via-[#F2C14E]/65 to-transparent"
         aria-hidden="true"
       />
 
-      {/* Full-Bleed Subtle Khiva Majolica Tile Texture */}
-      <KhivaTilePattern
-        id="footer-tile-bg"
-        fullBleed
-        className="absolute inset-0 w-full h-full text-[#9A7016] dark:text-[#F2C14E] opacity-[0.065] dark:opacity-[0.045]"
-      />
+      {/* Subtle Base & Cursor-Illuminated Khiva Tile Texture — strictly above the QOVUN SAYLI wordmark */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          maskImage: 'linear-gradient(to bottom, black 0%, black 54%, transparent 68%)',
+          WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 54%, transparent 68%)',
+        }}
+        aria-hidden="true"
+      >
+        <KhivaTilePattern
+          id="footer-tile-bg"
+          fullBleed
+          className="absolute inset-0 w-full h-full text-[#9A7016] dark:text-[#F2C14E] opacity-[0.065] dark:opacity-[0.045]"
+        />
+
+        {!shouldReduceMotion && (
+          <div
+            ref={footerTileGlowRef}
+            className="hidden lg:block absolute inset-0 opacity-0 transition-opacity duration-500 text-[#2E4A16]/45 dark:text-[#F2C14E]/40"
+            style={{
+              maskImage:
+                'radial-gradient(160px circle at var(--ft-x, -999px) var(--ft-y, -999px), black 0%, rgba(0, 0, 0, 0.45) 46%, transparent 76%)',
+              WebkitMaskImage:
+                'radial-gradient(160px circle at var(--ft-x, -999px) var(--ft-y, -999px), black 0%, rgba(0, 0, 0, 0.45) 46%, transparent 76%)',
+            }}
+          >
+            <KhivaTilePattern
+              id="footer-tile-spotlight"
+              fullBleed
+              className="absolute inset-0 w-full h-full"
+            />
+          </div>
+        )}
+      </div>
 
       {/* Warm Ambient Lighting */}
       <div
@@ -344,16 +410,35 @@ export const Footer = () => {
 
         {/* ================= ARCHITECTURAL MONUMENTAL WORDMARK ================= */}
         <div
-          className="pointer-events-none select-none overflow-hidden py-2 sm:py-3 text-center"
+          className="relative pointer-events-none select-none overflow-hidden py-2 sm:py-3 text-center"
           style={{
             maskImage: 'linear-gradient(to bottom, black 25%, transparent 100%)',
             WebkitMaskImage: 'linear-gradient(to bottom, black 25%, transparent 100%)',
           }}
           aria-hidden="true"
         >
+          {/* Base subtle watermark */}
           <div className="font-display font-black uppercase tracking-[0.08em] leading-[0.88] text-[clamp(2.6rem,10.5vw,8.5rem)] text-[#2B3320]/[0.12] dark:text-white/[0.08]">
             QOVUN SAYLI
           </div>
+
+          {/* Cursor-Illuminated Wordmark Layer (Light -> Deep Khiva Green, Dark -> Luminous Gold) */}
+          {!shouldReduceMotion && (
+            <div
+              ref={wordmarkGlowRef}
+              className="hidden lg:block absolute inset-0 py-2 sm:py-3 opacity-0 transition-opacity duration-500"
+              style={{
+                maskImage:
+                  'radial-gradient(185px circle at var(--wm-x, -999px) var(--wm-y, -999px), black 0%, rgba(0, 0, 0, 0.55) 45%, transparent 76%)',
+                WebkitMaskImage:
+                  'radial-gradient(185px circle at var(--wm-x, -999px) var(--wm-y, -999px), black 0%, rgba(0, 0, 0, 0.55) 45%, transparent 76%)',
+              }}
+            >
+              <div className="font-display font-black uppercase tracking-[0.08em] leading-[0.88] text-[clamp(2.6rem,10.5vw,8.5rem)] text-[#3B6116]/75 dark:text-[#F9D56E]/85 drop-shadow-[0_0_12px_rgba(79,122,31,0.35)] dark:drop-shadow-[0_0_14px_rgba(242,193,78,0.5)]">
+                QOVUN SAYLI
+              </div>
+            </div>
+          )}
         </div>
 
         {/* ================= BOTTOM LEGAL & DEVELOPER CREDIT BAR ================= */}
@@ -372,11 +457,19 @@ export const Footer = () => {
               aria-label="Limon.uz"
               className="inline-flex items-center rounded-md focus-ring"
             >
+              {/* Light mode: yellow icon + crisp black text */}
+              <img
+                src="/media/logo/limon-dark-text.webp"
+                alt="Limon.uz"
+                loading="lazy"
+                className="h-7 sm:h-8 w-auto object-contain block dark:hidden"
+              />
+              {/* Dark mode: yellow icon + crisp white text */}
               <img
                 src="/media/logo/limon.webp"
                 alt="Limon.uz"
                 loading="lazy"
-                className="h-7 sm:h-8 w-auto object-contain block drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]"
+                className="h-7 sm:h-8 w-auto object-contain hidden dark:block"
               />
             </a>
             {devSuffix && <span className="font-medium">{devSuffix}</span>}
