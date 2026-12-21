@@ -588,35 +588,78 @@ export const AboutPage = () => {
               viewport={{ once: true, amount: 0.2 }}
               className="group lg:col-span-6 relative min-h-[300px] sm:min-h-[320px] rounded-3xl overflow-hidden shadow-lg bg-[#14180F] flex flex-col justify-between p-6 sm:p-8"
             >
-              {/* Subtle Warm Studio Spotlight behind Mystery Car */}
+              {/* Mystery Car + Centered Prize-Reveal Rotating Golden Sunburst strictly BEHIND the car */}
               <div
-                className="pointer-events-none absolute -right-12 top-1/2 -translate-y-1/2 w-[380px] h-[300px] rounded-full blur-[90px] opacity-40"
-                style={{
-                  background:
-                    'radial-gradient(circle, rgba(242, 193, 78, 0.26) 0%, rgba(166, 212, 90, 0.1) 55%, transparent 100%)',
-                }}
+                className="pointer-events-none select-none absolute -right-10 sm:-right-6 bottom-2 sm:bottom-3 z-[2] w-[78%] sm:w-[64%] max-w-[400px]"
                 aria-hidden="true"
-              />
+              >
+                {/* Rotating Soft Golden Sunburst & Radiant Halo — strictly behind the opaque car (z-0) */}
+                <div
+                  className="pointer-events-none absolute left-1/2 top-[54%] -translate-x-1/2 -translate-y-1/2 w-[124%] aspect-square z-0 flex items-center justify-center"
+                  style={{
+                    maskImage:
+                      'linear-gradient(to bottom, black 0%, black 70%, transparent 88%)',
+                    WebkitMaskImage:
+                      'linear-gradient(to bottom, black 0%, black 70%, transparent 88%)',
+                  }}
+                >
+                  {/* Warm Luminous Sun Core right behind the car silhouette */}
+                  <div
+                    className="absolute inset-[18%] rounded-full blur-2xl opacity-95 motion-safe:animate-pulse"
+                    style={{
+                      animationDuration: '4s',
+                      background:
+                        'radial-gradient(circle, rgba(255, 232, 148, 0.78) 0%, rgba(242, 193, 78, 0.42) 40%, rgba(217, 147, 30, 0.12) 66%, transparent 80%)',
+                    }}
+                  />
 
-              {/* Mystery Car Silhouette Image */}
-              <img
-                src="/media/mystery-prize-car.webp"
-                alt=""
-                loading="lazy"
-                aria-hidden="true"
-                className="pointer-events-none select-none absolute -right-10 sm:-right-6 bottom-2 sm:bottom-3 w-[78%] sm:w-[64%] max-w-[400px] h-auto object-contain opacity-90 transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-              />
+                  {/* Primary Soft-Feathered Rotating Golden Sunrays */}
+                  <div
+                    className="absolute inset-0 rounded-full blur-[2px] motion-safe:animate-[spin_22s_linear_infinite]"
+                    style={{
+                      background:
+                        'repeating-conic-gradient(from 0deg, transparent 0deg, rgba(255, 224, 125, 0.52) 7.5deg, transparent 15deg, transparent 30deg)',
+                      maskImage:
+                        'radial-gradient(circle, black 0%, rgba(0, 0, 0, 0.85) 36%, rgba(0, 0, 0, 0.28) 58%, transparent 72%)',
+                      WebkitMaskImage:
+                        'radial-gradient(circle, black 0%, rgba(0, 0, 0, 0.85) 36%, rgba(0, 0, 0, 0.28) 58%, transparent 72%)',
+                    }}
+                  />
 
-              {/* Directional readability scrim keeping text crisp on left & car clear on right */}
+                  {/* Secondary Counter-Rotating Fine Golden Shimmer Rays */}
+                  <div
+                    className="absolute inset-[6%] rounded-full blur-[2px] opacity-75 motion-safe:animate-[spin_34s_linear_infinite_reverse]"
+                    style={{
+                      background:
+                        'repeating-conic-gradient(from 15deg, transparent 0deg, rgba(255, 212, 92, 0.38) 5deg, transparent 10deg, transparent 22.5deg)',
+                      maskImage:
+                        'radial-gradient(circle, black 0%, rgba(0, 0, 0, 0.75) 34%, transparent 68%)',
+                      WebkitMaskImage:
+                        'radial-gradient(circle, black 0%, rgba(0, 0, 0, 0.75) 34%, transparent 68%)',
+                    }}
+                  />
+                </div>
+
+                {/* 100% Solid Opaque Mystery Car Silhouette (z-20, zero ray bleed-through) */}
+                <img
+                  src="/media/mystery-prize-car.webp?v=2"
+                  alt=""
+                  loading="lazy"
+                  className="relative z-20 w-full h-auto object-contain opacity-100 drop-shadow-[0_14px_26px_rgba(0,0,0,0.7)] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                />
+              </div>
+
+              {/* Left-side readability scrim keeping text crisp without dimming the car or sunburst */}
               <div
-                className="absolute inset-0 bg-gradient-to-r from-[#14180F]/95 via-[#14180F]/65 sm:via-[#14180F]/35 to-transparent pointer-events-none"
+                className="absolute inset-y-0 left-0 w-[68%] sm:w-[58%] z-[3] bg-gradient-to-r from-[#14180F]/95 via-[#14180F]/70 to-transparent pointer-events-none"
                 aria-hidden="true"
               />
 
               <div className="relative z-10 max-w-[85%] sm:max-w-[54%] space-y-4">
-                <div className="w-11 h-11 rounded-2xl bg-accent/20 backdrop-blur-md flex items-center justify-center text-accent shadow-sm">
-                  <Award className="w-5 h-5" aria-hidden="true" />
-                </div>
+                <Trophy
+                  className="w-8 h-8 text-accent stroke-[1.8] drop-shadow-[0_0_12px_rgba(242,193,78,0.4)]"
+                  aria-hidden="true"
+                />
 
                 <div className="space-y-1">
                   <span className="text-xs font-extrabold uppercase tracking-wider text-accent">
