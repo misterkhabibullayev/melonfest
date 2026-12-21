@@ -4,6 +4,7 @@ import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { OverlayScrollbar } from '../components/OverlayScrollbar';
 import { NetworkToast } from '../components/NetworkToast';
+import { CursorOrnamentSpotlight } from '../components/CursorOrnamentSpotlight';
 
 export const RootLayout = () => {
   const { pathname, hash } = useLocation();
@@ -32,9 +33,10 @@ export const RootLayout = () => {
   }, [pathname, hash]);
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="relative flex flex-col min-h-screen">
+      <CursorOrnamentSpotlight />
       <Header />
-      <main className="flex-1 flex flex-col">
+      <main className="relative z-[1] flex-1 flex flex-col">
         <Outlet />
       </main>
       <Footer />

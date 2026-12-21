@@ -140,7 +140,7 @@ export const ContactSection = () => {
   return (
     <section
       id="contact"
-      className="relative py-16 sm:py-24 bg-body text-content overflow-hidden"
+      className="relative py-16 sm:py-24 text-content overflow-hidden"
     >
       {/* Subtle top divider */}
       <div

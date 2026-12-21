@@ -118,7 +118,7 @@ export const MelonsSection = () => {
   return (
     <section
       id="melons"
-      className="relative py-16 sm:py-24 bg-body text-content overflow-hidden"
+      className="relative py-16 sm:py-24 text-content overflow-hidden"
     >
       {/* Subtle top transition divider from AboutSection */}
       <div

@@ -95,7 +95,7 @@ export const FestivalVideosSection = () => {
     <>
       <section
         id="videos"
-        className="relative py-16 sm:py-24 bg-body text-content overflow-hidden"
+        className="relative py-16 sm:py-24 text-content overflow-hidden"
       >
         {/* Subtle top transition divider from NewsSection */}
         <div
