@@ -55,7 +55,7 @@ export const PhoneMockup = ({
 
       {/* Brushed Natural-Titanium Outer Chassis */}
       <div
-        className="relative z-10 w-full aspect-[590/1280] rounded-[42px] sm:rounded-[46px] p-[3px] sm:p-[3.5px]"
+        className="relative z-10 w-full rounded-[42px] sm:rounded-[46px] p-[3px] sm:p-[3.5px]"
         style={{
           background:
             'linear-gradient(145deg, #E5DDD3 0%, #BEB4A7 22%, #92887C 50%, #CFC7BC 78%, #A59B8F 100%)',
@@ -65,14 +65,14 @@ export const PhoneMockup = ({
       >
         {/* Ultra-Slim Jet-Black Glass Bezel */}
         <div
-          className="relative w-full h-full rounded-[39px] sm:rounded-[43px] bg-[#0B0C0F] p-[7.5px] sm:p-[9px]"
+          className="relative w-full rounded-[39px] sm:rounded-[43px] bg-[#0B0C0F] p-[7.5px] sm:p-[9px]"
           style={{
             boxShadow:
               'inset 0 0 0 0.75px rgba(255,255,255,0.12), inset 0 1px 2px rgba(255,255,255,0.06)',
           }}
         >
-          {/* Full-Bleed Rounded OLED Screen */}
-          <div className="relative w-full h-full rounded-[32px] sm:rounded-[35px] overflow-hidden bg-white ring-1 ring-black/25">
+          {/* Full-Bleed Rounded OLED Screen — matches exact 750x1624 screenshot ratio so nothing is clipped */}
+          <div className="relative w-full aspect-[750/1624] rounded-[32px] sm:rounded-[35px] overflow-hidden bg-white ring-1 ring-black/25">
             {/* Dynamic Island Pill */}
             <div
               className="pointer-events-none absolute top-[1.7%] left-1/2 -translate-x-1/2 z-20 w-[28.5%] h-[3.05%] rounded-full bg-[#090A0D] flex items-center justify-end pr-[7%] shadow-xs"
@@ -88,7 +88,7 @@ export const PhoneMockup = ({
               src={screenSrc}
               alt={screenAlt}
               loading="lazy"
-              className="w-full h-full object-cover object-top block transition-transform duration-700 ease-out group-hover:scale-[1.015]"
+              className="w-full h-full object-contain block"
             />
 
             {/* Subtle Anti-Reflective Glass Sheen */}
