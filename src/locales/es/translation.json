@@ -337,6 +337,24 @@
       "participants": "Participantes: Más de 200 granjas de todas las regiones de Uzbekistán",
       "prize": "Fondo de premios: Valor total superior a 300 millones de sums",
       "desc2": "El festival ofrece degustaciones de melón, talleres, feria de gastronomía nacional y programas culturales. Los visitantes podrán descubrir las ricas tradiciones meloneras de Uzbekistán.",
+      "highlights": [
+        {
+          "title": "Misión oficial y turismo",
+          "text": "Organizado en el marco de los decretos de desarrollo turístico para proyectar el patrimonio de Jorezm ante visitantes locales e internacionales."
+        },
+        {
+          "title": "Sedes históricas en Jiva",
+          "text": "Se celebra en el complejo turístico Arda Jiva y en el corredor histórico de Ichan Kala, desde Polvon Darvoza hasta la Plaza Alleya."
+        },
+        {
+          "title": "Pabellones regionales",
+          "text": "Los pabellones de ciudades y distritos exhiben variedades selectas de melón, frutas frescas, cultivos locales y artesanía tradicional."
+        },
+        {
+          "title": "Degustaciones y cultura",
+          "text": "Degustaciones de melón, clases magistrales, feria gastronómica nacional y conciertos folclóricos en vivo."
+        }
+      ],
       "history_title": "Historia del cultivo del melón:",
       "history_desc": "El cultivo del melón en Uzbekistán tiene más de 3000 años de historia. Hoy existen más de 160 variedades en el país, cada una con un sabor, aroma y aspecto únicos."
     },
@@ -515,7 +533,7 @@
         "time": "10:00 - 22:00",
         "location": "Ciudad de Jiva, Arda Jiva",
         "visitors": "Más de 5000 visitantes esperados",
-        "prize": "Chevrolet Tracker"
+        "prize": "Aún no anunciado"
       }
     },
     "contacts": {

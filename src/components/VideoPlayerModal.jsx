@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Play,
   Pause,
@@ -76,8 +77,7 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
   const [isSpeedOpen, setIsSpeedOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [videoError, setVideoError] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
-  const [isControlsIdle, setIsControlsIdle] = useState(false);
+  const [showOverlay, setShowOverlay] = useState(true);
   const [isFocusWithin, setIsFocusWithin] = useState(false);
 
   const activeLang =
@@ -90,12 +90,12 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
     }
   }, []);
 
-  const scheduleIdleHide = useCallback(
-    (delay = 2500) => {
+  const scheduleHideOverlay = useCallback(
+    (delay = 2800) => {
       clearHideTimer();
       hideTimerRef.current = setTimeout(() => {
         if (!isHoveringControlsRef.current) {
-          setIsControlsIdle(true);
+          setShowOverlay(false);
         }
       }, delay);
     },
@@ -106,15 +106,15 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
     return () => clearHideTimer();
   }, [clearHideTimer]);
 
-  // Manage idle auto-hide while playing
+  // Keep controls visible when paused or when a menu is open; auto-hide while playing
   useEffect(() => {
     if (!isPlaying || isLangOpen || isSpeedOpen) {
       clearHideTimer();
-      setIsControlsIdle(false);
-    } else if (isHovered && !isHoveringControlsRef.current) {
-      scheduleIdleHide(2500);
+      setShowOverlay(true);
+    } else if (showOverlay && !isHoveringControlsRef.current) {
+      scheduleHideOverlay(2800);
     }
-  }, [isPlaying, isHovered, isLangOpen, isSpeedOpen, clearHideTimer, scheduleIdleHide]);
+  }, [isPlaying, showOverlay, isLangOpen, isSpeedOpen, clearHideTimer, scheduleHideOverlay]);
 
   // Lock background scroll while modal is open
   useEffect(() => {
@@ -138,6 +138,7 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
         setSelectedLangCode(siteLang);
       }
       setVideoError(false);
+      setShowOverlay(true);
     } else {
       clearHideTimer();
       if (videoRef.current) {
@@ -147,8 +148,7 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
       setIsBuffering(false);
       setIsLangOpen(false);
       setIsSpeedOpen(false);
-      setIsHovered(false);
-      setIsControlsIdle(false);
+      setShowOverlay(true);
       setIsFocusWithin(false);
       isHoveringControlsRef.current = false;
     }
@@ -186,15 +186,70 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
     video.playbackRate = playbackSpeed;
   }, [volume, isMuted, playbackSpeed, selectedLangCode]);
 
+  const playVideo = useCallback(() => {
+    const video = videoRef.current;
+    if (!video || videoError) return;
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {});
+    }
+    scheduleHideOverlay(2200);
+  }, [videoError, scheduleHideOverlay]);
+
+  const pauseVideo = useCallback(() => {
+    const video = videoRef.current;
+    if (!video || videoError) return;
+    video.pause();
+    clearHideTimer();
+    setShowOverlay(true);
+  }, [videoError, clearHideTimer]);
+
   const togglePlay = useCallback(() => {
     const video = videoRef.current;
     if (!video || videoError) return;
     if (video.paused) {
-      video.play().catch(() => {});
+      playVideo();
     } else {
-      video.pause();
+      pauseVideo();
     }
-  }, [videoError]);
+  }, [videoError, playVideo, pauseVideo]);
+
+  // Stage tap/click:
+  // - If paused: immediately start playing on the very first tap.
+  // - If playing: do NOT pause on screen tap — reveal the center Pause button & controls instead
+  //   (or hide them if already visible); user pauses cleanly by tapping the Pause button.
+  const handleVideoStageClick = useCallback(() => {
+    if (videoError) return;
+    if (isLangOpen || isSpeedOpen) {
+      setIsLangOpen(false);
+      setIsSpeedOpen(false);
+      return;
+    }
+
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (video.paused) {
+      playVideo();
+      return;
+    }
+
+    if (!showOverlay) {
+      setShowOverlay(true);
+      scheduleHideOverlay(3200);
+    } else {
+      clearHideTimer();
+      setShowOverlay(false);
+    }
+  }, [
+    videoError,
+    isLangOpen,
+    isSpeedOpen,
+    playVideo,
+    showOverlay,
+    scheduleHideOverlay,
+    clearHideTimer,
+  ]);
 
   const toggleMute = useCallback(() => {
     if (isMuted || volume === 0) {
@@ -261,6 +316,7 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
     if (videoRef.current) {
       videoRef.current.currentTime = nextTime;
     }
+    if (isPlaying) scheduleHideOverlay(3200);
   };
 
   const handleVolumeChange = (e) => {
@@ -283,6 +339,7 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
     setCurrentTime(0);
     setDuration(0);
     setVideoError(false);
+    setShowOverlay(true);
     setSelectedLangCode(code);
     setIsLangOpen(false);
   };
@@ -298,27 +355,22 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
     video.playbackRate = playbackSpeed;
   };
 
-  const handlePlayerPointerMove = () => {
-    setIsHovered(true);
-    setIsControlsIdle(false);
+  // Mouse-only hover reveal (never intercepts touch taps on mobile)
+  const handlePlayerPointerMove = (e) => {
+    if (e.pointerType !== 'mouse') return;
+    setShowOverlay(true);
     if (isPlaying && !isLangOpen && !isSpeedOpen && !isHoveringControlsRef.current) {
-      scheduleIdleHide(2500);
+      scheduleHideOverlay(2500);
     }
   };
 
-  const handlePlayerMouseLeave = () => {
+  const handlePlayerPointerLeave = (e) => {
+    if (e.pointerType !== 'mouse') return;
     clearHideTimer();
     isHoveringControlsRef.current = false;
-    setIsHovered(false);
-    setIsControlsIdle(false);
     setIsFocusWithin(false);
-  };
-
-  const handlePlayerTouchStart = () => {
-    setIsHovered(true);
-    setIsControlsIdle(false);
     if (isPlaying && !isLangOpen && !isSpeedOpen) {
-      scheduleIdleHide(3500);
+      setShowOverlay(false);
     }
   };
 
@@ -326,16 +378,19 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
   const volumePercent = isMuted ? 0 : Math.round(volume * 100);
 
   const controlsVisible =
+    !isPlaying ||
     videoError ||
     isLangOpen ||
     isSpeedOpen ||
     isFocusWithin ||
-    (isHovered && !isControlsIdle);
+    showOverlay;
 
   const hideCursor =
-    isPlaying && isHovered && isControlsIdle && !isLangOpen && !isSpeedOpen && !videoError;
+    isPlaying && !controlsVisible && !isLangOpen && !isSpeedOpen && !videoError;
 
-  return (
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
     <AnimatePresence>
       {isOpen && (
         <motion.div
@@ -343,7 +398,7 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm"
+          className="fixed inset-0 z-[9500] flex items-center justify-center p-0 sm:p-4 bg-black/85 backdrop-blur-sm"
           onClick={onClose}
           role="dialog"
           aria-modal="true"
@@ -371,8 +426,7 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
             exit={{ opacity: 0, scale: 0.97, y: 12 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative"
-            style={{ width: 'min(80vw, calc(80vh * 16 / 9))' }}
+            className="relative w-full sm:w-[min(80vw,calc(80vh*16/9))]"
           >
             {/* Desktop Close Button — positioned outside on the right side of the video */}
             {!isFullscreen && (
@@ -387,13 +441,11 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
               </button>
             )}
 
-            {/* Video Player Container */}
+            {/* Video Player Container (edge-to-edge on mobile, rounded cinema frame on sm+) */}
             <div
               ref={playerWrapperRef}
-              onMouseEnter={handlePlayerPointerMove}
-              onMouseMove={handlePlayerPointerMove}
-              onMouseLeave={handlePlayerMouseLeave}
-              onTouchStart={handlePlayerTouchStart}
+              onPointerMove={handlePlayerPointerMove}
+              onPointerLeave={handlePlayerPointerLeave}
               onFocus={(e) => {
                 if (e.target.matches(':focus-visible')) {
                   setIsFocusWithin(true);
@@ -407,7 +459,7 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
               className={`relative w-full bg-[#0E110A] overflow-hidden shadow-2xl select-none ${
                 isFullscreen
                   ? 'h-screen w-screen rounded-none'
-                  : 'aspect-video rounded-2xl ring-1 ring-white/15'
+                  : 'aspect-video rounded-none sm:rounded-2xl sm:ring-1 sm:ring-white/15'
               } ${hideCursor ? 'cursor-none' : ''}`}
             >
               <video
@@ -416,7 +468,7 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
                 src={activeLang.src}
                 playsInline
                 preload="metadata"
-                onClick={togglePlay}
+                onClick={handleVideoStageClick}
                 onDoubleClick={toggleFullscreen}
                 onLoadedMetadata={handleLoadedMetadata}
                 onCanPlay={() => setIsBuffering(false)}
@@ -425,7 +477,10 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
                 onTimeUpdate={() => setCurrentTime(videoRef.current?.currentTime || 0)}
                 onPlay={() => setIsPlaying(true)}
                 onPause={() => setIsPlaying(false)}
-                onEnded={() => setIsPlaying(false)}
+                onEnded={() => {
+                  setIsPlaying(false);
+                  setShowOverlay(true);
+                }}
                 onError={() => {
                   setVideoError(true);
                   setIsPlaying(false);
@@ -441,13 +496,14 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
                 </div>
               )}
 
-              {/* Center Play Button Overlay when Paused */}
+              {/* Center Play Button Overlay when Paused (first tap immediately starts playback) */}
               {!isPlaying && !isBuffering && !videoError && (
                 <button
                   type="button"
                   onClick={(e) => {
+                    e.stopPropagation();
                     blurOnMouseClick(e);
-                    togglePlay();
+                    playVideo();
                   }}
                   aria-label="Videoni ijro etish"
                   className="absolute inset-0 z-10 flex items-center justify-center bg-black/25 hover:bg-black/35 transition-colors cursor-pointer group"
@@ -456,6 +512,31 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
                     <Play className="w-7 h-7 sm:w-8 sm:h-8 fill-current ml-1" aria-hidden="true" />
                   </span>
                 </button>
+              )}
+
+              {/* Center Pause Button Overlay while Playing (revealed on 1st screen tap/hover; tap Pause to pause) */}
+              {isPlaying && !isBuffering && !videoError && (
+                <div
+                  className={`pointer-events-none absolute inset-0 z-10 flex items-center justify-center transition-opacity duration-200 ${
+                    controlsVisible ? 'opacity-100' : 'opacity-0'
+                  }`}
+                >
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      blurOnMouseClick(e);
+                      pauseVideo();
+                    }}
+                    tabIndex={controlsVisible ? 0 : -1}
+                    aria-label="Videoni to'xtatish"
+                    className={`w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full bg-black/55 hover:bg-black/70 border border-white/25 text-white backdrop-blur-md flex items-center justify-center shadow-2xl transition-transform duration-200 hover:scale-105 cursor-pointer focus-ring ${
+                      controlsVisible ? 'pointer-events-auto scale-100' : 'pointer-events-none scale-90'
+                    }`}
+                  >
+                    <Pause className="w-7 h-7 sm:w-8 sm:h-8 fill-current" aria-hidden="true" />
+                  </button>
+                </div>
               )}
 
               {/* Missing Video Fallback Notice */}
@@ -469,18 +550,20 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
                 </div>
               )}
 
-              {/* Hover-Revealed Overlay Controls Bar */}
+              {/* Overlay Controls Bar */}
               <div
                 onClick={(e) => e.stopPropagation()}
-                onMouseEnter={() => {
+                onPointerEnter={(e) => {
+                  if (e.pointerType !== 'mouse') return;
                   isHoveringControlsRef.current = true;
                   clearHideTimer();
-                  setIsControlsIdle(false);
+                  setShowOverlay(true);
                 }}
-                onMouseLeave={() => {
+                onPointerLeave={(e) => {
+                  if (e.pointerType !== 'mouse') return;
                   isHoveringControlsRef.current = false;
                   if (isPlaying && !isLangOpen && !isSpeedOpen) {
-                    scheduleIdleHide(2500);
+                    scheduleHideOverlay(2500);
                   }
                 }}
                 className={`absolute inset-x-0 bottom-0 z-20 pt-14 pb-3 px-3 sm:px-5 bg-gradient-to-t from-black/90 via-black/55 to-transparent transition-all duration-300 ${
@@ -711,6 +794,7 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 };

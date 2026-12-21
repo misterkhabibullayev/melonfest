@@ -272,9 +272,9 @@ export const ProgramScrollShowcase = ({ days = [] }) => {
                 </div>
               </div>
 
-              {/* Right (7 cols): Borderless & Line-Free Card Showing Full Day Immediately */}
+              {/* Right (7 cols): Background-Free & Borderless Content Showing Full Day Immediately */}
               <div className="col-span-7">
-                <div className="rounded-3xl bg-card p-8 xl:p-9 shadow-[0_12px_40px_-14px_rgba(20,24,15,0.08)] dark:shadow-[0_14px_44px_-12px_rgba(0,0,0,0.5)] min-h-[430px] flex flex-col justify-center overflow-hidden">
+                <div className="py-4 xl:pl-2 min-h-[430px] flex flex-col justify-center overflow-hidden">
                   <AnimatePresence mode="wait">
                     {renderDayCardContent(activeDay, activeIndex)}
                   </AnimatePresence>
@@ -326,7 +326,7 @@ export const ProgramScrollShowcase = ({ days = [] }) => {
           })}
         </div>
 
-        <div className="rounded-3xl bg-card p-6 sm:p-7 shadow-[0_6px_28px_-8px_rgba(20,24,15,0.08)] dark:shadow-[0_8px_32px_-8px_rgba(0,0,0,0.5)] overflow-hidden">
+        <div className="px-1 py-2 overflow-hidden">
           <AnimatePresence mode="wait">
             {renderDayCardContent(activeDay, activeIndex)}
           </AnimatePresence>

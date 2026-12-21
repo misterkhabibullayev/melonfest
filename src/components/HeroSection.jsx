@@ -179,12 +179,6 @@ export const HeroSection = ({ startAnimation = true }) => {
         onMouseLeave={handleHeroMouseLeave}
         className="relative overflow-hidden min-h-[100svh] lg:h-[100svh] lg:min-h-[650px] lg:max-h-[980px] pt-24 pb-28 sm:pb-32 lg:pb-0 flex items-center"
       >
-        {/* Soft body-color backdrop ONLY behind the Khiva skyline drawing so cursor tiles never overlap it */}
-        <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[36%] sm:h-[40%] lg:h-[44%] z-[0] bg-gradient-to-t from-body via-body/95 to-transparent"
-          aria-hidden="true"
-        />
-
         {/* Khiva Ichan Qala architectural line drawing — pixel-locked with HomePreloader & scroll parallax */}
         <motion.div
           style={shouldReduceMotion ? undefined : { y: skylineScrollY }}
@@ -208,7 +202,7 @@ export const HeroSection = ({ startAnimation = true }) => {
             }}
             aria-hidden="true"
           >
-            <KhivaSkylineDrawing className="w-full max-w-[1440px] text-[#3B6116] dark:text-[#F9D56E] drop-shadow-[0_0_8px_rgba(79,122,31,0.45)] dark:drop-shadow-[0_0_10px_rgba(242,193,78,0.55)]" />
+            <KhivaSkylineDrawing className="w-full max-w-[1440px] text-[#D49617] dark:text-[#F9D56E] drop-shadow-[0_0_8px_rgba(217,147,30,0.45)] dark:drop-shadow-[0_0_10px_rgba(242,193,78,0.55)]" />
           </motion.div>
         )}
 

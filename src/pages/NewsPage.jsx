@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import {
@@ -1065,20 +1066,22 @@ export const NewsDetailPage = () => {
         url={typeof window !== 'undefined' ? window.location.href : ''}
       />
 
-      {/* Article Image Lightbox */}
-      <AnimatePresence>
-        {lightboxIndex !== null && images[lightboxIndex] && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            onClick={() => setLightboxIndex(null)}
-            className="fixed inset-0 z-[1000] bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
-            role="dialog"
-            aria-modal="true"
-            aria-label={localized?.title || t('news_page.photo_gallery_label')}
-          >
+      {/* Article Image Lightbox (Portal sits above fixed Header) */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {lightboxIndex !== null && images[lightboxIndex] && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                onClick={() => setLightboxIndex(null)}
+                className="fixed inset-0 z-[9500] bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+                role="dialog"
+                aria-modal="true"
+                aria-label={localized?.title || t('news_page.photo_gallery_label')}
+              >
             <button
               type="button"
               onClick={() => setLightboxIndex(null)}
@@ -1133,9 +1136,11 @@ export const NewsDetailPage = () => {
                 className="max-w-[92vw] sm:max-w-5xl max-h-[82vh] w-auto h-auto object-contain block"
               />
             </motion.div>
-          </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </>
   );
 };

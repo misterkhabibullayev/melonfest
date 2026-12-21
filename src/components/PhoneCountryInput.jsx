@@ -259,7 +259,7 @@ export const PhoneCountryInput = ({
 
   return (
     <div ref={wrapperRef} className="relative">
-      <div className="flex items-stretch rounded-2xl bg-white dark:bg-[#161C10] border border-[#DDE2D4] dark:border-[#2E3A20] hover:border-[#C2CBAF] dark:hover:border-[#3E4F2C] focus-within:border-primary dark:focus-within:border-accent focus-within:ring-4 focus-within:ring-primary/10 dark:focus-within:ring-accent/15 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all">
+      <div className="flex items-stretch rounded-2xl bg-[#F5F6F1] hover:bg-[#EFF1E9] focus-within:bg-[#EFF1E9] dark:bg-white/[0.05] dark:hover:bg-white/[0.07] dark:focus-within:bg-white/[0.08] focus-within:ring-2 focus-within:ring-primary/25 dark:focus-within:ring-accent/30 transition-all">
         {/* Country Code Picker Trigger */}
         <button
           type="button"
@@ -267,7 +267,7 @@ export const PhoneCountryInput = ({
           aria-haspopup="listbox"
           aria-expanded={isOpen}
           aria-label={`${country.name} ${country.dial}`}
-          className="flex items-center gap-1.5 pl-3.5 pr-2.5 py-3 border-r border-[#E4E8DC] dark:border-[#2E3A20] rounded-l-2xl hover:bg-[#F5F7F1] dark:hover:bg-white/[0.05] transition-colors cursor-pointer shrink-0 outline-none"
+          className="flex items-center gap-1.5 pl-3.5 pr-2.5 py-3 rounded-l-2xl hover:bg-black/[0.04] dark:hover:bg-white/[0.05] transition-colors cursor-pointer shrink-0 outline-none"
         >
           <CountryFlag iso={country.iso} name={country.name} eager />
           <span className="text-sm font-bold font-timer tabular-nums text-content">

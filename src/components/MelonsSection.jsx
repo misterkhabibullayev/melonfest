@@ -243,7 +243,7 @@ export const MelonsSection = () => {
                   aria-expanded={isExpanded}
                   onClick={() => handleCardClick(melon.id)}
                   onKeyDown={(e) => handleCardKeyDown(e, melon.id)}
-                  className="group relative shrink-0 snap-center sm:snap-start w-[86%] sm:w-[46%] lg:w-[31.8%] xl:w-[23.75%] h-[350px] sm:h-[375px] rounded-3xl overflow-hidden bg-card shadow-md hover:shadow-xl transition-all duration-300 select-none cursor-pointer lg:cursor-default focus-ring"
+                  className="group relative shrink-0 snap-center sm:snap-start w-[86%] sm:w-[46%] lg:w-[31.8%] xl:w-[23.75%] h-[350px] sm:h-[375px] rounded-3xl overflow-hidden bg-card shadow-md hover:shadow-xl transition-shadow duration-500 ease-out select-none cursor-pointer lg:cursor-default focus-ring"
                 >
                   {/* Full-bleed Melon Background Photo */}
                   <picture>
@@ -253,8 +253,8 @@ export const MelonsSection = () => {
                       alt={name}
                       loading="lazy"
                       draggable={false}
-                      className={`absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out lg:group-hover:scale-105 ${
-                        isExpanded ? 'scale-105' : 'scale-100'
+                      className={`absolute inset-0 w-full h-full object-cover transition-transform duration-[750ms] ease-[cubic-bezier(0.4,0,0.2,1)] lg:group-hover:scale-[1.06] ${
+                        isExpanded ? 'scale-[1.06]' : 'scale-100'
                       }`}
                     />
                   </picture>
@@ -267,7 +267,7 @@ export const MelonsSection = () => {
 
                   {/* Deeper Hover / Tap Gradient Veil for Crisp 3-Line Readability */}
                   <div
-                    className={`pointer-events-none absolute inset-0 bg-gradient-to-t from-black/95 via-black/72 to-black/20 transition-opacity duration-300 lg:group-hover:opacity-100 ${
+                    className={`pointer-events-none absolute inset-0 bg-gradient-to-t from-black/95 via-black/72 to-black/20 transition-opacity duration-[550ms] ease-[cubic-bezier(0.4,0,0.2,1)] lg:group-hover:opacity-100 ${
                       isExpanded ? 'opacity-100' : 'opacity-0'
                     }`}
                     aria-hidden="true"
@@ -300,7 +300,7 @@ export const MelonsSection = () => {
                       </h3>
 
                       <div
-                        className={`h-[2px] rounded-full bg-accent transition-all duration-300 lg:group-hover:w-14 ${
+                        className={`h-[2px] rounded-full bg-accent transition-[width] duration-[520ms] ease-[cubic-bezier(0.4,0,0.2,1)] lg:group-hover:w-14 ${
                           isExpanded ? 'w-14' : 'w-8'
                         }`}
                         aria-hidden="true"
@@ -309,28 +309,36 @@ export const MelonsSection = () => {
 
                     {/* Expandable 3-Line Info Drawer */}
                     <div
-                      className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out lg:group-hover:grid-rows-[1fr] lg:group-hover:opacity-100 ${
+                      className={`grid transition-[grid-template-rows,opacity] duration-[560ms] ease-[cubic-bezier(0.4,0,0.2,1)] lg:group-hover:grid-rows-[1fr] lg:group-hover:opacity-100 ${
                         isExpanded
                           ? 'grid-rows-[1fr] opacity-100'
                           : 'grid-rows-[0fr] opacity-0'
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <p className="pt-2.5 text-xs sm:text-[13px] leading-relaxed text-white/90 line-clamp-3">
-                          {desc}
-                        </p>
+                        <div
+                          className={`transition-transform duration-[560ms] ease-[cubic-bezier(0.4,0,0.2,1)] ${
+                            isExpanded
+                              ? 'translate-y-0'
+                              : 'translate-y-3 lg:group-hover:translate-y-0'
+                          }`}
+                        >
+                          <p className="pt-2.5 text-xs sm:text-[13px] leading-relaxed text-white/90 line-clamp-3">
+                            {desc}
+                          </p>
 
-                        {season && (
-                          <div className="pt-3 flex items-center">
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/12 backdrop-blur-sm border border-white/15 text-[11px] font-semibold text-white">
-                              <CalendarDays
-                                className="w-3.5 h-3.5 text-accent shrink-0"
-                                aria-hidden="true"
-                              />
-                              <span>{season}</span>
-                            </span>
-                          </div>
-                        )}
+                          {season && (
+                            <div className="pt-3 flex items-center">
+                              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/12 backdrop-blur-sm border border-white/15 text-[11px] font-semibold text-white">
+                                <CalendarDays
+                                  className="w-3.5 h-3.5 text-accent shrink-0"
+                                  aria-hidden="true"
+                                />
+                                <span>{season}</span>
+                              </span>
+                            </div>
+                          )}
+                        </div>
                       </div>
                     </div>
                   </div>

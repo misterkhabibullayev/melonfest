@@ -337,6 +337,24 @@
       "participants": "Participants : Plus de 200 exploitations agricoles de toutes les régions d'Ouzbékistan",
       "prize": "Fonds de prix : Valeur totale supérieure à 300 millions de soums",
       "desc2": "Le festival propose des dégustations de melons, des ateliers, une foire gastronomique nationale et des programmes culturels.",
+      "highlights": [
+        {
+          "title": "Cadre officiel et vocation touristique",
+          "text": "Organisé dans le cadre des programmes nationaux de développement touristique afin de valoriser le patrimoine du Khorezm."
+        },
+        {
+          "title": "Lieux emblématiques de Khiva",
+          "text": "Accueilli au complexe touristique Arda Khiva ainsi qu'à Itchan Kala, de la porte Polvon Darvoza jusqu'à la place Alleya."
+        },
+        {
+          "title": "Pavillons régionaux",
+          "text": "Les villes et districts exposent leurs meilleures variétés de melons, fruits, produits agricoles et créations artisanales."
+        },
+        {
+          "title": "Dégustations et programme culturel",
+          "text": "Dégustations de melons, ateliers culinaires, foire gastronomique nationale et concerts folkloriques en plein air."
+        }
+      ],
       "history_title": "Histoire de la culture du melon :",
       "history_desc": "La culture du melon en Ouzbékistan remonte à plus de 3 000 ans. Aujourd'hui, plus de 160 variétés existent dans le pays, chacune dotée d'un goût, d'un parfum et d'un aspect uniques."
     },
@@ -515,7 +533,7 @@
         "time": "10:00 - 22:00",
         "location": "Ville de Khiva, Arda Khiva",
         "visitors": "Plus de 5 000 visiteurs attendus",
-        "prize": "Chevrolet Tracker"
+        "prize": "Pas encore annoncé"
       }
     },
     "contacts": {

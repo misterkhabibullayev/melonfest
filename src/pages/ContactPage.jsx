@@ -95,7 +95,7 @@ const FacebookIcon = ({ className = 'w-4 h-4' }) => (
 );
 
 const INPUT_CLASS =
-  'w-full pl-10 pr-4 py-3 rounded-2xl bg-white dark:bg-[#161C10] border border-[#DDE2D4] dark:border-[#2E3A20] hover:border-[#C2CBAF] dark:hover:border-[#3E4F2C] focus:border-primary dark:focus:border-accent focus:ring-4 focus:ring-primary/10 dark:focus:ring-accent/15 text-sm text-content placeholder:text-muted/60 shadow-[0_1px_2px_rgba(0,0,0,0.03)] outline-none transition-all';
+  'w-full pl-10 pr-4 py-3 rounded-2xl bg-[#F5F6F1] hover:bg-[#EFF1E9] focus:bg-[#EFF1E9] dark:bg-white/[0.05] dark:hover:bg-white/[0.07] dark:focus:bg-white/[0.08] focus:ring-2 focus:ring-primary/25 dark:focus:ring-accent/30 text-sm text-content placeholder:text-muted/60 outline-none transition-all';
 
 export const ContactPage = () => {
   const { t, i18n } = useTranslation();
@@ -533,9 +533,7 @@ export const ContactPage = () => {
               {/* Floating Location Overlay Bar */}
               <div className="absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4 rounded-2xl bg-card/95 dark:bg-[#192012]/95 backdrop-blur-md px-4 py-3 shadow-[0_8px_28px_-6px_rgba(0,0,0,0.22)] flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="w-9 h-9 rounded-xl bg-accent/20 text-[#9E6A0A] dark:text-accent flex items-center justify-center shrink-0">
-                    <MapPin className="w-4 h-4" aria-hidden="true" />
-                  </span>
+                  <MapPin className="w-5 h-5 text-[#B87D14] dark:text-accent shrink-0" aria-hidden="true" />
                   <div className="min-w-0">
                     <div className="text-xs sm:text-sm font-extrabold text-content truncate">
                       {t('contact.address_value')}
@@ -566,9 +564,9 @@ export const ContactPage = () => {
                   {t('contact_page.info_title')}
                 </h2>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-3">
                   {isOpen && (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/15 text-primary text-[11px] font-bold">
+                    <span className="inline-flex items-center gap-1.5 text-primary text-xs font-bold">
                       <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" aria-hidden="true" />
                       <span>{t('contact.open_now', 'Oçiq')}</span>
                     </span>
@@ -583,10 +581,10 @@ export const ContactPage = () => {
               </div>
 
               {/* Clean 2-Column Primary Contact Grid (1 Primary Phone + Stacked Dropdown & Email) */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                 {/* Primary Phone + Floating Stacked Dropdown */}
                 <div ref={phoneDropdownRef} className="relative">
-                  <div className="rounded-2xl bg-[#F6F7F3] dark:bg-white/[0.04] px-3.5 py-3 flex items-center justify-between gap-2">
+                  <div className="py-1.5 flex items-center justify-between gap-2">
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-muted mb-1">
                         <Phone className="w-3 h-3 text-primary dark:text-accent shrink-0" aria-hidden="true" />
@@ -609,7 +607,7 @@ export const ContactPage = () => {
                         className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors cursor-pointer focus-ring ${
                           copiedKey === primaryPhone
                             ? 'bg-primary text-primary-foreground'
-                            : 'text-muted hover:text-content hover:bg-white dark:hover:bg-white/10'
+                            : 'text-muted hover:text-content hover:bg-black/[0.05] dark:hover:bg-white/10'
                         }`}
                       >
                         {copiedKey === primaryPhone ? (
@@ -628,8 +626,8 @@ export const ContactPage = () => {
                           title={t('contact_page.more_phones')}
                           className={`h-7 px-1.5 rounded-lg inline-flex items-center gap-0.5 text-[11px] font-bold transition-colors cursor-pointer focus-ring ${
                             showExtraPhones
-                              ? 'bg-primary/15 text-primary'
-                              : 'text-muted hover:text-content hover:bg-white dark:hover:bg-white/10'
+                              ? 'text-primary dark:text-accent'
+                              : 'text-muted hover:text-content hover:bg-black/[0.05] dark:hover:bg-white/10'
                           }`}
                         >
                           <span>+{extraPhones.length}</span>
@@ -702,7 +700,7 @@ export const ContactPage = () => {
                 </div>
 
                 {/* Email */}
-                <div className="rounded-2xl bg-[#F6F7F3] dark:bg-white/[0.04] px-3.5 py-3 flex items-center justify-between gap-2">
+                <div className="py-1.5 flex items-center justify-between gap-2">
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-muted mb-1">
                       <Mail className="w-3 h-3 text-[#B87D14] dark:text-accent shrink-0" aria-hidden="true" />
@@ -724,7 +722,7 @@ export const ContactPage = () => {
                     className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors cursor-pointer focus-ring shrink-0 ${
                       copiedKey === 'email'
                         ? 'bg-primary text-primary-foreground'
-                        : 'text-muted hover:text-content hover:bg-white dark:hover:bg-white/10'
+                        : 'text-muted hover:text-content hover:bg-black/[0.05] dark:hover:bg-white/10'
                     }`}
                   >
                     {copiedKey === 'email' ? (
@@ -738,7 +736,7 @@ export const ContactPage = () => {
 
               {/* Bottom Bar: Work Days + Socials + Khiva 360 */}
               <div className="pt-4 border-t border-border/70 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5">
                   {socialItems.map((item) => {
                     const Icon = item.icon;
                     return (
@@ -749,7 +747,7 @@ export const ContactPage = () => {
                         rel="noopener noreferrer"
                         aria-label={item.label}
                         title={item.label}
-                        className={`w-9 h-9 rounded-xl bg-[#F3F5EE] dark:bg-white/[0.06] text-content flex items-center justify-center transition-all focus-ring ${item.hoverClass}`}
+                        className={`w-9 h-9 rounded-xl text-content flex items-center justify-center transition-all focus-ring ${item.hoverClass}`}
                       >
                         <Icon className="w-4 h-4" />
                       </a>
@@ -761,11 +759,11 @@ export const ContactPage = () => {
                   href={siteConfig.khiva_360}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F3F5EE] hover:bg-[#E7ECE0] dark:bg-white/[0.06] dark:hover:bg-white/[0.11] text-xs font-bold text-content transition-colors focus-ring"
+                  className="group inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl hover:bg-primary/10 dark:hover:bg-white/[0.07] text-xs font-bold text-content hover:text-primary dark:hover:text-accent transition-colors focus-ring"
                 >
                   <Compass className="w-3.5 h-3.5 text-primary dark:text-accent" aria-hidden="true" />
                   <span>{t('contact.virtual_tour', 'Khiva 360°')}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-muted" aria-hidden="true" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-muted group-hover:text-primary dark:group-hover:text-accent transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                 </a>
               </div>
             </div>

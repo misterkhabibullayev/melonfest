@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import {
   ChevronLeft,
@@ -565,32 +566,34 @@ export const GalleryPage = () => {
         </div>
       </div>
 
-      {/* Enhanced Lightbox Modal with Thumbnail Strip & Download */}
-      <AnimatePresence>
-        {activePhoto && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            onClick={() => setActivePhotoId(null)}
-            onTouchStart={(e) => {
-              touchStartXRef.current = e.touches[0]?.clientX ?? null;
-            }}
-            onTouchEnd={(e) => {
-              if (touchStartXRef.current === null) return;
-              const endX = e.changedTouches[0]?.clientX ?? touchStartXRef.current;
-              const delta = endX - touchStartXRef.current;
-              touchStartXRef.current = null;
-              if (Math.abs(delta) > 50) {
-                handleNavigateLightbox(delta < 0 ? 1 : -1);
-              }
-            }}
-            className="fixed inset-0 z-[1000] bg-black/90 backdrop-blur-md flex flex-col justify-between p-3 sm:p-6"
-            role="dialog"
-            aria-modal="true"
-            aria-label={t('gallery_page.title', t('navlinks.gallery'))}
-          >
+      {/* Enhanced Lightbox Modal with Thumbnail Strip & Download (Portal sits above fixed Header) */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {activePhoto && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                onClick={() => setActivePhotoId(null)}
+                onTouchStart={(e) => {
+                  touchStartXRef.current = e.touches[0]?.clientX ?? null;
+                }}
+                onTouchEnd={(e) => {
+                  if (touchStartXRef.current === null) return;
+                  const endX = e.changedTouches[0]?.clientX ?? touchStartXRef.current;
+                  const delta = endX - touchStartXRef.current;
+                  touchStartXRef.current = null;
+                  if (Math.abs(delta) > 50) {
+                    handleNavigateLightbox(delta < 0 ? 1 : -1);
+                  }
+                }}
+                className="fixed inset-0 z-[9500] bg-black/90 backdrop-blur-md flex flex-col justify-between p-3 sm:p-6"
+                role="dialog"
+                aria-modal="true"
+                aria-label={t('gallery_page.title', t('navlinks.gallery'))}
+              >
             {/* Top Bar */}
             <div
               onClick={(e) => e.stopPropagation()}
@@ -717,9 +720,11 @@ export const GalleryPage = () => {
                 </div>
               </div>
             )}
-          </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </>
   );
 };

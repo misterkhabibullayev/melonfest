@@ -155,7 +155,7 @@ export const SocialSection = () => {
                 className="group relative block w-[250px] sm:w-[275px] lg:w-[275px] xl:w-[295px] focus-ring rounded-[46px]"
               >
                 <PhoneMockup
-                  screenSrc="/media/instagram.png"
+                  screenSrc="/media/instagram-phone.webp"
                   screenAlt="Travel to Khorezm (@travelkhorezm) Instagram page"
                 />
               </a>

@@ -6,7 +6,7 @@ import React from 'react';
  * brushed-titanium & OLED glass frame with Dynamic Island and side hardware buttons.
  */
 export const PhoneMockup = ({
-  screenSrc = '/media/instagram.png',
+  screenSrc = '/media/instagram-phone.webp',
   screenAlt = 'Travel to Khorezm Instagram page',
 }) => {
   return (

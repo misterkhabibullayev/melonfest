@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
-import { Play, X, ExternalLink, Film } from 'lucide-react';
+import { Play, X, Film } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { KhivaTilePattern, TitleOrnament } from './DecorativePattern';
 
@@ -228,100 +229,72 @@ export const FestivalVideosSection = () => {
         </div>
       </section>
 
-      {/* Cinema YouTube Lightbox Modal */}
-      <AnimatePresence>
-        {activeVideo && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: shouldReduceMotion ? 0.1 : 0.22 }}
-            onClick={() => setActiveVideo(null)}
-            className="fixed inset-0 z-[1100] bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
-            role="dialog"
-            aria-modal="true"
-            aria-label={t(`videos.${activeVideo.id}.title`, 'Festival Video')}
-          >
-            <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 10 }}
-              transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-4xl rounded-3xl bg-card border border-border/80 shadow-2xl overflow-hidden"
-            >
-              {/* Modal Top Bar */}
-              <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-border/80 bg-card/95">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="px-2.5 py-0.5 rounded-full bg-accent text-accent-foreground text-[11px] font-extrabold shrink-0">
-                    {activeVideo.year}
-                  </span>
-                  <h3 className="text-sm sm:text-base font-bold text-content truncate">
-                    {t(`videos.${activeVideo.id}.title`, 'Qovun Sayli')}
-                  </h3>
-                </div>
+      {/* Minimalist Cinema YouTube Lightbox Modal — Video + Close Button Only (matches Hero VideoPlayerModal) */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {activeVideo && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: shouldReduceMotion ? 0.1 : 0.2 }}
+                onClick={() => setActiveVideo(null)}
+                className="fixed inset-0 z-[9500] bg-black/85 backdrop-blur-sm flex items-center justify-center p-0 sm:p-4"
+                role="dialog"
+                aria-modal="true"
+                aria-label={t(`videos.${activeVideo.id}.title`, 'Festival Video')}
+              >
+                {/* Mobile Close Button — pinned at top-right of viewport */}
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveVideo(null);
+                  }}
+                  className="sm:hidden fixed top-4 right-4 z-40 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white backdrop-blur-md flex items-center justify-center shadow-lg transition-all duration-150 hover:scale-105 cursor-pointer focus-ring"
+                  title={t('section.close', 'Yopish')}
+                  aria-label={t('section.close', 'Yopish')}
+                >
+                  <X className="w-5 h-5" aria-hidden="true" />
+                </button>
 
-                <div className="flex items-center gap-2 shrink-0">
-                  <a
-                    href={`https://www.youtube.com/watch?v=${activeVideo.youtubeId}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-border bg-body text-xs font-semibold text-muted hover:text-content hover:border-accent/60 transition-colors focus-ring"
-                  >
-                    <span>{t('section.watch_on_youtube', 'Watch on YouTube')}</span>
-                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                  </a>
+                <motion.div
+                  initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.97, y: 12 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 12 }}
+                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative w-full sm:w-[min(80vw,calc(80vh*16/9))]"
+                >
+                  {/* Desktop Close Button — positioned outside on the right side of the video */}
                   <button
                     type="button"
                     onClick={() => setActiveVideo(null)}
-                    className="w-9 h-9 rounded-full border border-border bg-body text-muted hover:text-content hover:border-accent/60 flex items-center justify-center transition-colors cursor-pointer focus-ring"
-                    title={t('section.close', 'Close')}
-                    aria-label={t('section.close', 'Close')}
+                    className="hidden sm:flex absolute top-0 -right-14 z-30 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white backdrop-blur-md items-center justify-center shadow-lg transition-all duration-150 hover:scale-105 cursor-pointer focus-ring"
+                    title={t('section.close', 'Yopish')}
+                    aria-label={t('section.close', 'Yopish')}
                   >
-                    <X className="w-4 h-4 stroke-[2.2]" aria-hidden="true" />
+                    <X className="w-5 h-5" aria-hidden="true" />
                   </button>
-                </div>
-              </div>
 
-              {/* Embedded Autoplay YouTube Player */}
-              <div className="relative aspect-video w-full bg-black">
-                <iframe
-                  key={activeVideo.youtubeId}
-                  src={`https://www.youtube-nocookie.com/embed/${activeVideo.youtubeId}?autoplay=1&rel=0&modestbranding=1`}
-                  title={t(`videos.${activeVideo.id}.title`, 'Festival Video')}
-                  className="w-full h-full border-0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                />
-              </div>
-
-              {/* Bottom Quick Switcher between the 3 Festival Videos */}
-              <div className="px-4 sm:px-6 py-3 bg-body/60 border-t border-border/80 flex items-center gap-2 overflow-x-auto no-scrollbar">
-                {FESTIVAL_VIDEOS.map((item) => {
-                  const isCurrent = item.id === activeVideo.id;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => setActiveVideo(item)}
-                      className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold border whitespace-nowrap transition-all cursor-pointer focus-ring shrink-0 ${
-                        isCurrent
-                          ? 'bg-accent text-accent-foreground border-accent'
-                          : 'bg-card text-muted border-border hover:border-accent/60 hover:text-content'
-                      }`}
-                    >
-                      <Play className="w-3 h-3 fill-current shrink-0" aria-hidden="true" />
-                      <span>
-                        {item.year} • {t(`videos.${item.id}.tag`, 'Festival')}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </motion.div>
-          </motion.div>
+                  {/* Embedded Autoplay YouTube Player (edge-to-edge on mobile, rounded cinema frame on sm+) */}
+                  <div className="relative aspect-video w-full bg-[#0E110A] overflow-hidden shadow-2xl rounded-none sm:rounded-2xl sm:ring-1 sm:ring-white/15">
+                    <iframe
+                      key={activeVideo.youtubeId}
+                      src={`https://www.youtube-nocookie.com/embed/${activeVideo.youtubeId}?autoplay=1&rel=0&modestbranding=1`}
+                      title={t(`videos.${activeVideo.id}.title`, 'Festival Video')}
+                      className="w-full h-full border-0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      allowFullScreen
+                    />
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </>
   );
 };

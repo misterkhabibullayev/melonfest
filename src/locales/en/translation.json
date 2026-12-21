@@ -337,6 +337,24 @@
       "participants": "Participants: 200+ farming households from all regions of Uzbekistan",
       "prize": "Prize Fund: Total value of 300+ million soums",
       "desc2": "The festival features melon tastings, masterclasses, a national food fair, and cultural programs. Guests will have the opportunity to explore Uzbekistan's rich melon-growing traditions.",
+      "highlights": [
+        {
+          "title": "Official Mandate & Tourism Mission",
+          "text": "Organized under national tourism development decrees to promote Khorezm's cultural heritage and welcome domestic and international guests."
+        },
+        {
+          "title": "Historic Khiva Venues",
+          "text": "Hosted across the Arda Khiva Tourist Complex and the historic Ichan Kala promenade stretching from Polvon Darvoza to Alleya Square."
+        },
+        {
+          "title": "Regional Pavilions & Showcase",
+          "text": "City and district pavilions present signature melon varieties, fresh fruits, agricultural produce, and traditional Khorezm handicrafts."
+        },
+        {
+          "title": "Tastings & Cultural Program",
+          "text": "Live melon tastings, masterclasses, a national culinary fair, and folk concerts celebrate Uzbekistan's centuries-old melon traditions."
+        }
+      ],
       "history_title": "History of Melon Cultivation:",
       "history_desc": "Melon cultivation in Uzbekistan dates back over 3000 years. Today, there are more than 160 melon varieties in the country, each with a unique taste, aroma, and appearance."
     },
@@ -515,7 +533,7 @@
         "time": "10:00 - 22:00",
         "location": "Khiva city, Arda Khiva",
         "visitors": "Expected 5000+ guests",
-        "prize": "Chevrolet Tracker"
+        "prize": "Not yet announced"
       }
     },
     "contacts": {

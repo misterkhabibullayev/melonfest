@@ -77,37 +77,21 @@ export const Footer = () => {
   const { t } = useTranslation();
   const shouldReduceMotion = useReducedMotion();
   const wordmarkGlowRef = useRef(null);
-  const footerTileGlowRef = useRef(null);
   const currentYear = new Date().getFullYear();
 
   const handleFooterMouseMove = (e) => {
-    if (shouldReduceMotion) return;
-
-    if (wordmarkGlowRef.current) {
-      const rect = wordmarkGlowRef.current.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      wordmarkGlowRef.current.style.setProperty('--wm-x', `${x.toFixed(1)}px`);
-      wordmarkGlowRef.current.style.setProperty('--wm-y', `${y.toFixed(1)}px`);
-      wordmarkGlowRef.current.style.opacity = '1';
-    }
-
-    if (footerTileGlowRef.current) {
-      const rect = footerTileGlowRef.current.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      footerTileGlowRef.current.style.setProperty('--ft-x', `${x.toFixed(1)}px`);
-      footerTileGlowRef.current.style.setProperty('--ft-y', `${y.toFixed(1)}px`);
-      footerTileGlowRef.current.style.opacity = '1';
-    }
+    if (shouldReduceMotion || !wordmarkGlowRef.current) return;
+    const rect = wordmarkGlowRef.current.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    wordmarkGlowRef.current.style.setProperty('--wm-x', `${x.toFixed(1)}px`);
+    wordmarkGlowRef.current.style.setProperty('--wm-y', `${y.toFixed(1)}px`);
+    wordmarkGlowRef.current.style.opacity = '1';
   };
 
   const handleFooterMouseLeave = () => {
     if (wordmarkGlowRef.current) {
       wordmarkGlowRef.current.style.opacity = '0';
-    }
-    if (footerTileGlowRef.current) {
-      footerTileGlowRef.current.style.opacity = '0';
     }
   };
 
@@ -165,7 +149,7 @@ export const Footer = () => {
         aria-hidden="true"
       />
 
-      {/* Subtle Base & Cursor-Illuminated Khiva Tile Texture — strictly above the QOVUN SAYLI wordmark */}
+      {/* Subtle Base Khiva Tile Texture — strictly above the QOVUN SAYLI wordmark */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
@@ -179,25 +163,6 @@ export const Footer = () => {
           fullBleed
           className="absolute inset-0 w-full h-full text-[#9A7016] dark:text-[#F2C14E] opacity-[0.065] dark:opacity-[0.045]"
         />
-
-        {!shouldReduceMotion && (
-          <div
-            ref={footerTileGlowRef}
-            className="hidden lg:block absolute inset-0 opacity-0 transition-opacity duration-500 text-[#2E4A16]/45 dark:text-[#F2C14E]/40"
-            style={{
-              maskImage:
-                'radial-gradient(160px circle at var(--ft-x, -999px) var(--ft-y, -999px), black 0%, rgba(0, 0, 0, 0.45) 46%, transparent 76%)',
-              WebkitMaskImage:
-                'radial-gradient(160px circle at var(--ft-x, -999px) var(--ft-y, -999px), black 0%, rgba(0, 0, 0, 0.45) 46%, transparent 76%)',
-            }}
-          >
-            <KhivaTilePattern
-              id="footer-tile-spotlight"
-              fullBleed
-              className="absolute inset-0 w-full h-full"
-            />
-          </div>
-        )}
       </div>
 
       {/* Warm Ambient Lighting */}
@@ -422,7 +387,7 @@ export const Footer = () => {
             QOVUN SAYLI
           </div>
 
-          {/* Cursor-Illuminated Wordmark Layer (Light -> Deep Khiva Green, Dark -> Luminous Gold) */}
+          {/* Cursor-Illuminated Wordmark Layer (Unified Luminous Gold in Light & Dark modes) */}
           {!shouldReduceMotion && (
             <div
               ref={wordmarkGlowRef}
@@ -434,7 +399,7 @@ export const Footer = () => {
                   'radial-gradient(185px circle at var(--wm-x, -999px) var(--wm-y, -999px), black 0%, rgba(0, 0, 0, 0.55) 45%, transparent 76%)',
               }}
             >
-              <div className="font-display font-black uppercase tracking-[0.08em] leading-[0.88] text-[clamp(2.6rem,10.5vw,8.5rem)] text-[#3B6116]/75 dark:text-[#F9D56E]/85 drop-shadow-[0_0_12px_rgba(79,122,31,0.35)] dark:drop-shadow-[0_0_14px_rgba(242,193,78,0.5)]">
+              <div className="font-display font-black uppercase tracking-[0.08em] leading-[0.88] text-[clamp(2.6rem,10.5vw,8.5rem)] text-[#D49617]/80 dark:text-[#F9D56E]/85 drop-shadow-[0_0_12px_rgba(217,147,30,0.4)] dark:drop-shadow-[0_0_14px_rgba(242,193,78,0.5)]">
                 QOVUN SAYLI
               </div>
             </div>

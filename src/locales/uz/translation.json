@@ -337,6 +337,24 @@
       "participants": "Iştirokçilar: Özbekistonning barça viloyatlaridan 200+ fermer xöjaliklari",
       "prize": "Mukofot jamğarmasi: Umumiy qiymati 300+ million söm",
       "desc2": "“Qovun sayli” festivali 2026 yil 7 – 9 avgust kunlari Xiva şahridagi “Arda Xiva” turistik majmuasi hududida hamda “Içan qal’a” majmuasining “Polvon darvozasi”dan “Alleya maydoni”ga tutaş hududda ötkaziladi. Festival doirasida viloyatdagi şaharlar va tumanlar hokimliklari pavilonlari taşkil qilinib, öz hududlarida yetiştirilgan qovun mahsulotlari, meva-sabzavotlar, poliz ekinlari hamda hunarmandçilik mahsulotlari bilan iştirok etadilar.",
+      "highlights": [
+        {
+          "title": "Huquqiy asos va asosiy maqsad",
+          "text": "Özbekiston Respublikasi Prezidentining PQ-135-sonli (26.04.2023) hamda Vazirlar Mahkamasining 369-sonli (14.06.2021) qarorlari ijrosi doirasida turizm salohiyatini oşiriş va festivalni yuqori saviyada taşkil etiş."
+        },
+        {
+          "title": "Ötkaziliş hududi",
+          "text": "Xiva şahridagi “Arda Xiva” turistik majmuasi hamda “Içan qal’a”ning “Polvon darvozasi”dan “Alleya maydoni”ga tutaş hududida ötkaziladi."
+        },
+        {
+          "title": "Hududiy pavilonlar körgazmasi",
+          "text": "Şahar va tumanlar hokimliklari pavilonlarida öz hududlarida yetiştirilgan qovun navlari, meva-sabzavotlar, poliz ekinlari hamda hunarmandçilik mahsulotlari namoyiş etiladi."
+        },
+        {
+          "title": "Xalqaro madaniy va gastronomik dastur",
+          "text": "Mahalliy va xorijiy mehmonlar uçun qovun degustatsiyasi, mahorat darslari, milliy taomlar yarmarkasi hamda jonli folklor tomoshalari taşkil qilinadi."
+        }
+      ],
       "history_title": "Qovunçilik tarixi:",
       "history_desc": "Özbekiston hududida qovun etiştiriş an'anasi 3000 yildan ortiq tarixga ega. Bugungi kunda mamlakatda 160 dan ortiq qovun navlari mavjud bölib, ularning har biri öziga xos ta'm, hid va taşqi körinişga ega."
     },
@@ -503,7 +521,7 @@
         "time": "10:00 - 22:00",
         "location": "Xiva şahar, Arda Xiva",
         "visitors": "Kutilayotgan 5000+ mehmon",
-        "prize": "Chevrolet Tracker"
+        "prize": "Hali e’lon qilinmagan"
       }
     },
     "contacts": {

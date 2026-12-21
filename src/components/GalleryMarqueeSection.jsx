@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import {
@@ -307,20 +308,22 @@ export const GalleryMarqueeSection = ({ onInitialLoad }) => {
         )}
       </section>
 
-      {/* Lightbox Modal for Full-Resolution Photo Viewing */}
-      <AnimatePresence>
-        {activePhoto && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            onClick={() => setActivePhotoId(null)}
-            className="fixed inset-0 z-[100] bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
-            role="dialog"
-            aria-modal="true"
-            aria-label={t('ui.photo_gallery', 'Photo Gallery')}
-          >
+      {/* Lightbox Modal for Full-Resolution Photo Viewing (Portal ensures it always sits above fixed Header) */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {activePhoto && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                onClick={() => setActivePhotoId(null)}
+                className="fixed inset-0 z-[9500] bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+                role="dialog"
+                aria-modal="true"
+                aria-label={t('ui.photo_gallery', 'Photo Gallery')}
+              >
             {/* Close Button */}
             <button
               type="button"
@@ -380,8 +383,10 @@ export const GalleryMarqueeSection = ({ onInitialLoad }) => {
               />
             </motion.div>
           </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </>
   );
 };
