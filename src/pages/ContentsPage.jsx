@@ -1,5 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
+import React, { useCallback, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -11,14 +10,10 @@ import {
   Camera,
   CheckCircle2,
   ChevronDown,
-  ChevronLeft,
-  ChevronRight,
   Clock,
   Compass,
   Crown,
-  Download,
   Expand,
-  ExternalLink,
   Globe2,
   Info,
   Mail,
@@ -31,7 +26,6 @@ import {
   Trophy,
   Users,
   Utensils,
-  X,
 } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { siteConfig } from '../config/siteConfig';
@@ -40,6 +34,7 @@ import {
   KhivaTilePattern,
   TitleOrnament,
 } from '../components/DecorativePattern';
+import { ImageLightboxModal } from '../components/ImageLightboxModal';
 import {
   ARTIST_DAYS,
   CRAFT_PHOTOS,
@@ -197,8 +192,6 @@ export const ContentsPage = () => {
   const [openKey, setOpenKey] = useState('1');
   const [selectedArtistDay, setSelectedArtistDay] = useState('all');
   const [lightboxState, setLightboxState] = useState(null); // { photos: [], index: 0 }
-  const touchStartXRef = useRef(null);
-  const thumbRefs = useRef({});
 
   const rawExtraElements = t('contents.additional_elements.items', {
     returnObjects: true,
@@ -283,6 +276,7 @@ export const ContentsPage = () => {
         src: artist.image,
         alt: artist.name,
         caption: formatAugustDay(artist.day, i18n.language),
+        showCaption: true,
       })),
     [visibleArtists, i18n.language]
   );
@@ -300,68 +294,11 @@ export const ContentsPage = () => {
   };
 
   const openLightbox = useCallback((photos, index) => {
-    setLightboxState({ photos, index });
-  }, []);
-
-  const navigateLightbox = useCallback((dir) => {
-    setLightboxState((prev) => {
-      if (!prev || !prev.photos.length) return prev;
-      const nextIndex = (prev.index + dir + prev.photos.length) % prev.photos.length;
-      return { ...prev, index: nextIndex };
+    setLightboxState({
+      photos: photos.map((p) => ({ ...p, showCaption: true })),
+      index,
     });
   }, []);
-
-  const handleDownloadLightboxPhoto = useCallback(async (photo) => {
-    if (!photo?.src) return;
-    const filename =
-      photo.src.split('/').pop()?.split('?')[0] || 'qovun-sayli-photo.webp';
-    try {
-      const response = await fetch(photo.src);
-      const blob = await response.blob();
-      const blobUrl = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = blobUrl;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(blobUrl);
-    } catch {
-      window.open(photo.src, '_blank', 'noopener,noreferrer');
-    }
-  }, []);
-
-  // Auto-scroll active thumbnail into view in Lightbox strip
-  useEffect(() => {
-    if (!lightboxState) return;
-    const el = thumbRefs.current[lightboxState.index];
-    if (el) {
-      el.scrollIntoView({
-        behavior: 'smooth',
-        inline: 'center',
-        block: 'nearest',
-      });
-    }
-  }, [lightboxState]);
-
-  // Lightbox scroll lock & keyboard navigation
-  useEffect(() => {
-    if (!lightboxState) return undefined;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') setLightboxState(null);
-      else if (e.key === 'ArrowRight') navigateLightbox(1);
-      else if (e.key === 'ArrowLeft') navigateLightbox(-1);
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [lightboxState, navigateLightbox]);
 
   return (
     <>
@@ -1039,189 +976,15 @@ export const ContentsPage = () => {
         </div>
       </div>
 
-      {/* Enhanced Portal Photo Lightbox with Download, Open Full, Touch Swipe & Thumbnail Strip (matches GalleryPage) */}
-      {typeof document !== 'undefined' &&
-        createPortal(
-          <AnimatePresence>
-            {lightboxState && lightboxState.photos[lightboxState.index] && (() => {
-              const activePhoto = lightboxState.photos[lightboxState.index];
-              const totalPhotos = lightboxState.photos.length;
-              return (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                  onClick={() => setLightboxState(null)}
-                  onTouchStart={(e) => {
-                    touchStartXRef.current = e.touches[0]?.clientX ?? null;
-                  }}
-                  onTouchEnd={(e) => {
-                    if (touchStartXRef.current === null) return;
-                    const endX = e.changedTouches[0]?.clientX ?? touchStartXRef.current;
-                    const delta = endX - touchStartXRef.current;
-                    touchStartXRef.current = null;
-                    if (Math.abs(delta) > 50 && totalPhotos > 1) {
-                      navigateLightbox(delta < 0 ? 1 : -1);
-                    }
-                  }}
-                  className="fixed inset-0 z-[9500] bg-black/90 backdrop-blur-md flex flex-col justify-between p-3 sm:p-6"
-                  role="dialog"
-                  aria-modal="true"
-                  aria-label={activePhoto.alt}
-                >
-                  {/* Top Bar: Counter + Open Full + Download + Close */}
-                  <div
-                    onClick={(e) => e.stopPropagation()}
-                    className="flex items-center justify-between gap-3 z-20"
-                  >
-                    <div className="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-white font-timer text-xs sm:text-sm font-bold tabular-nums">
-                      {lightboxState.index + 1} / {totalPhotos}
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                      <a
-                        href={activePhoto.src}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center transition-colors focus-ring"
-                        aria-label={t('gallery_page.open_full', "To'liq o'lchamda ochish")}
-                        title={t('gallery_page.open_full', "To'liq o'lchamda ochish")}
-                      >
-                        <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                      </a>
-
-                      <button
-                        type="button"
-                        onClick={() => handleDownloadLightboxPhoto(activePhoto)}
-                        className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center transition-colors cursor-pointer focus-ring"
-                        aria-label={t('gallery_page.download', 'Yuklab olish')}
-                        title={t('gallery_page.download', 'Yuklab olish')}
-                      >
-                        <Download className="w-4 h-4" aria-hidden="true" />
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => setLightboxState(null)}
-                        className="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer focus-ring"
-                        aria-label={t('section.close', 'Yopish')}
-                        title={t('section.close', 'Yopish')}
-                      >
-                        <X className="w-5 h-5" aria-hidden="true" />
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Center Photo Stage */}
-                  <div className="relative flex-1 flex flex-col items-center justify-center my-3 sm:my-4 min-h-0 gap-3">
-                    {totalPhotos > 1 && (
-                      <>
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            navigateLightbox(-1);
-                          }}
-                          aria-label={t('ui.prev', 'Oldingi')}
-                          className="absolute left-1 sm:left-3 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/50 sm:bg-white/10 hover:bg-accent hover:text-accent-foreground border border-white/15 text-white flex items-center justify-center transition-colors cursor-pointer focus-ring"
-                        >
-                          <ChevronLeft className="w-5 h-5" aria-hidden="true" />
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            navigateLightbox(1);
-                          }}
-                          aria-label={t('ui.next', 'Keyingi')}
-                          className="absolute right-1 sm:right-3 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/50 sm:bg-white/10 hover:bg-accent hover:text-accent-foreground border border-white/15 text-white flex items-center justify-center transition-colors cursor-pointer focus-ring"
-                        >
-                          <ChevronRight className="w-5 h-5" aria-hidden="true" />
-                        </button>
-                      </>
-                    )}
-
-                    <motion.div
-                      key={`${lightboxState.index}-${activePhoto.src}`}
-                      initial={{ opacity: 0, scale: 0.96 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.96 }}
-                      transition={{ duration: 0.2 }}
-                      onClick={(e) => e.stopPropagation()}
-                      className="relative max-w-[90vw] sm:max-w-5xl max-h-full rounded-2xl overflow-hidden shadow-2xl border border-white/15 bg-black flex items-center justify-center"
-                    >
-                      <img
-                        src={activePhoto.src}
-                        alt={activePhoto.alt}
-                        className="max-w-[90vw] sm:max-w-5xl max-h-[66vh] sm:max-h-[70vh] w-auto h-auto object-contain block"
-                      />
-                    </motion.div>
-
-                    {/* Caption + Date Pill */}
-                    <div
-                      onClick={(e) => e.stopPropagation()}
-                      className="flex flex-wrap items-center justify-center gap-2 text-center px-3"
-                    >
-                      <span className="text-xs sm:text-sm font-bold text-white/95">
-                        {activePhoto.alt}
-                      </span>
-                      {activePhoto.caption && (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-accent/20 text-accent text-[11px] font-bold">
-                          <CalendarDays className="w-3 h-3" aria-hidden="true" />
-                          <span>{activePhoto.caption}</span>
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Bottom Thumbnail Strip */}
-                  {totalPhotos > 1 && (
-                    <div
-                      onClick={(e) => e.stopPropagation()}
-                      className="z-20 flex items-center justify-center"
-                    >
-                      <div className="flex items-center gap-2 max-w-full overflow-x-auto no-scrollbar py-1.5 px-2 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md">
-                        {lightboxState.photos.map((photo, idx) => {
-                          const isCurrent = idx === lightboxState.index;
-                          return (
-                            <button
-                              key={`${idx}-${photo.src}`}
-                              ref={(el) => {
-                                if (el) thumbRefs.current[idx] = el;
-                              }}
-                              type="button"
-                              onClick={() =>
-                                setLightboxState((prev) =>
-                                  prev ? { ...prev, index: idx } : prev
-                                )
-                              }
-                              aria-label={photo.alt}
-                              className={`relative w-14 h-10 sm:w-16 sm:h-11 rounded-lg overflow-hidden shrink-0 transition-all cursor-pointer focus-ring ${
-                                isCurrent
-                                  ? 'ring-2 ring-accent opacity-100 scale-105'
-                                  : 'opacity-45 hover:opacity-85'
-                              }`}
-                            >
-                              <img
-                                src={photo.src}
-                                alt=""
-                                loading="lazy"
-                                className="w-full h-full object-cover object-top"
-                              />
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
-                </motion.div>
-              );
-            })()}
-          </AnimatePresence>,
-          document.body
-        )}
+      {/* Shared Zoomable Portal Photo Lightbox */}
+      <ImageLightboxModal
+        photos={lightboxState?.photos || []}
+        activeIndex={lightboxState ? lightboxState.index : null}
+        onChangeIndex={(nextIdx) =>
+          setLightboxState((prev) => (prev ? { ...prev, index: nextIdx } : prev))
+        }
+        onClose={() => setLightboxState(null)}
+      />
     </>
   );
 };

@@ -1,16 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import {
   ChevronLeft,
   ChevronRight,
-  Download,
   Expand,
-  ExternalLink,
   Image as ImageIcon,
-  X,
 } from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { fetchGallery } from '../services/api';
 import {
   GirihPattern,
@@ -18,6 +14,7 @@ import {
   TitleOrnament,
 } from '../components/DecorativePattern';
 import { ErrorRetryState } from '../components/ErrorRetryState';
+import { ImageLightboxModal } from '../components/ImageLightboxModal';
 
 const PAGE_SIZE = 30;
 const DEFAULT_ASPECT_RATIO = 16 / 9;
@@ -313,62 +310,16 @@ export const GalleryPage = () => {
     () => photos.findIndex((p) => p.id === activePhotoId),
     [photos, activePhotoId]
   );
-  const activePhoto = activeIndex >= 0 ? photos[activeIndex] : null;
 
-  const handleNavigateLightbox = useCallback(
-    (dir) => {
-      if (!photos.length || activeIndex < 0) return;
-      const nextIdx = (activeIndex + dir + photos.length) % photos.length;
-      setActivePhotoId(photos[nextIdx].id);
-    },
-    [photos, activeIndex]
+  const lightboxPhotos = useMemo(
+    () =>
+      photos.map((photo) => ({
+        src: photo.image,
+        alt: t('gallery_page.photo_alt', { id: photo.id }),
+        downloadName: `qovun-sayli-${photo.id}.jpg`,
+      })),
+    [photos, t]
   );
-
-  useEffect(() => {
-    if (!activePhoto) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        setActivePhotoId(null);
-      } else if (e.key === 'ArrowRight') {
-        handleNavigateLightbox(1);
-      } else if (e.key === 'ArrowLeft') {
-        handleNavigateLightbox(-1);
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [activePhoto, handleNavigateLightbox]);
-
-  useEffect(() => {
-    if (!activePhoto) return;
-    const node = thumbRefs.current[activePhoto.id];
-    node?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-  }, [activePhoto]);
-
-  const handleDownloadPhoto = async (photo) => {
-    if (!photo?.image) return;
-    try {
-      const response = await fetch(photo.image);
-      const blob = await response.blob();
-      const objectUrl = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = objectUrl;
-      link.download = `qovun-sayli-${photo.id}.jpg`;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      URL.revokeObjectURL(objectUrl);
-    } catch {
-      window.open(photo.image, '_blank', 'noopener,noreferrer');
-    }
-  };
 
   const paginationItems = useMemo(
     () => getPaginationRange(currentPage, totalPages),
@@ -566,165 +517,16 @@ export const GalleryPage = () => {
         </div>
       </div>
 
-      {/* Enhanced Lightbox Modal with Thumbnail Strip & Download (Portal sits above fixed Header) */}
-      {typeof document !== 'undefined' &&
-        createPortal(
-          <AnimatePresence>
-            {activePhoto && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.2 }}
-                onClick={() => setActivePhotoId(null)}
-                onTouchStart={(e) => {
-                  touchStartXRef.current = e.touches[0]?.clientX ?? null;
-                }}
-                onTouchEnd={(e) => {
-                  if (touchStartXRef.current === null) return;
-                  const endX = e.changedTouches[0]?.clientX ?? touchStartXRef.current;
-                  const delta = endX - touchStartXRef.current;
-                  touchStartXRef.current = null;
-                  if (Math.abs(delta) > 50) {
-                    handleNavigateLightbox(delta < 0 ? 1 : -1);
-                  }
-                }}
-                className="fixed inset-0 z-[9500] bg-black/90 backdrop-blur-md flex flex-col justify-between p-3 sm:p-6"
-                role="dialog"
-                aria-modal="true"
-                aria-label={t('gallery_page.title', t('navlinks.gallery'))}
-              >
-            {/* Top Bar */}
-            <div
-              onClick={(e) => e.stopPropagation()}
-              className="flex items-center justify-between gap-3 z-20"
-            >
-              <div className="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-white font-timer text-xs sm:text-sm font-bold tabular-nums">
-                {activeIndex + 1} / {photos.length}
-              </div>
-
-              <div className="flex items-center gap-2">
-                <a
-                  href={activePhoto.image}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center transition-colors focus-ring"
-                  aria-label={t('gallery_page.open_full')}
-                  title={t('gallery_page.open_full')}
-                >
-                  <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                </a>
-
-                <button
-                  type="button"
-                  onClick={() => handleDownloadPhoto(activePhoto)}
-                  className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center transition-colors cursor-pointer focus-ring"
-                  aria-label={t('gallery_page.download')}
-                  title={t('gallery_page.download')}
-                >
-                  <Download className="w-4 h-4" aria-hidden="true" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setActivePhotoId(null)}
-                  className="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer focus-ring"
-                  aria-label={t('section.close')}
-                  title={t('section.close')}
-                >
-                  <X className="w-5 h-5" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-
-            {/* Center Photo Stage */}
-            <div className="relative flex-1 flex items-center justify-center my-3 sm:my-4 min-h-0">
-              {photos.length > 1 && (
-                <>
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleNavigateLightbox(-1);
-                    }}
-                    aria-label={t('ui.prev')}
-                    className="absolute left-1 sm:left-3 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/50 sm:bg-white/10 hover:bg-accent hover:text-accent-foreground border border-white/15 text-white flex items-center justify-center transition-colors cursor-pointer focus-ring"
-                  >
-                    <ChevronLeft className="w-5 h-5" aria-hidden="true" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleNavigateLightbox(1);
-                    }}
-                    aria-label={t('ui.next')}
-                    className="absolute right-1 sm:right-3 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/50 sm:bg-white/10 hover:bg-accent hover:text-accent-foreground border border-white/15 text-white flex items-center justify-center transition-colors cursor-pointer focus-ring"
-                  >
-                    <ChevronRight className="w-5 h-5" aria-hidden="true" />
-                  </button>
-                </>
-              )}
-
-              <motion.div
-                key={activePhoto.id}
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.2 }}
-                onClick={(e) => e.stopPropagation()}
-                className="relative max-w-[90vw] sm:max-w-5xl max-h-full rounded-2xl overflow-hidden shadow-2xl border border-white/15 bg-black flex items-center justify-center"
-              >
-                <img
-                  src={activePhoto.image}
-                  alt={t('gallery_page.photo_alt', { id: activePhoto.id })}
-                  className="max-w-[90vw] sm:max-w-5xl max-h-[70vh] sm:max-h-[74vh] w-auto h-auto object-contain block"
-                />
-              </motion.div>
-            </div>
-
-            {/* Bottom Thumbnail Strip */}
-            {photos.length > 1 && (
-              <div
-                onClick={(e) => e.stopPropagation()}
-                className="z-20 flex items-center justify-center"
-              >
-                <div className="flex items-center gap-2 max-w-full overflow-x-auto no-scrollbar py-1.5 px-2 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md">
-                  {photos.map((photo) => {
-                    const isCurrent = photo.id === activePhoto.id;
-                    return (
-                      <button
-                        key={photo.id}
-                        ref={(el) => {
-                          if (el) thumbRefs.current[photo.id] = el;
-                        }}
-                        type="button"
-                        onClick={() => setActivePhotoId(photo.id)}
-                        aria-label={t('gallery_page.photo_alt', { id: photo.id })}
-                        className={`relative w-14 h-10 sm:w-16 sm:h-11 rounded-lg overflow-hidden shrink-0 transition-all cursor-pointer focus-ring ${
-                          isCurrent
-                            ? 'ring-2 ring-accent opacity-100 scale-105'
-                            : 'opacity-45 hover:opacity-85'
-                        }`}
-                      >
-                        <img
-                          src={photo.image}
-                          alt=""
-                          loading="lazy"
-                          className="w-full h-full object-cover"
-                        />
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-              </motion.div>
-            )}
-          </AnimatePresence>,
-          document.body
-        )}
+      {/* Shared Zoomable Enhanced Lightbox Modal */}
+      <ImageLightboxModal
+        photos={lightboxPhotos}
+        activeIndex={activeIndex >= 0 ? activeIndex : null}
+        onChangeIndex={(nextIdx) => {
+          const nextPhoto = photos[nextIdx];
+          if (nextPhoto) setActivePhotoId(nextPhoto.id);
+        }}
+        onClose={() => setActivePhotoId(null)}
+      />
     </>
   );
 };

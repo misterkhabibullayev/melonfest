@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import {
@@ -16,7 +15,7 @@ import {
   Share2,
   X,
 } from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   fetchNews,
   fetchNewsById,
@@ -29,6 +28,7 @@ import {
   KhivaTilePattern,
   TitleOrnament,
 } from '../components/DecorativePattern';
+import { ImageLightboxModal } from '../components/ImageLightboxModal';
 import { ShareModal } from '../components/ShareModal';
 import { ErrorRetryState } from '../components/ErrorRetryState';
 
@@ -781,32 +781,18 @@ export const NewsDetailPage = () => {
     return raw.length > 0 ? raw : [FALLBACK_IMG];
   }, [article]);
 
-  // Lightbox keyboard navigation
-  useEffect(() => {
-    if (lightboxIndex === null) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        setLightboxIndex(null);
-      } else if (e.key === 'ArrowRight' && images.length > 1) {
-        setLightboxIndex((prev) => (prev + 1) % images.length);
-      } else if (e.key === 'ArrowLeft' && images.length > 1) {
-        setLightboxIndex((prev) => (prev - 1 + images.length) % images.length);
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [lightboxIndex, images.length]);
-
   const localized = useMemo(
     () => (article ? getLocalizedNewsContent(article, i18n.language) : null),
     [article, i18n.language]
+  );
+
+  const articleLightboxPhotos = useMemo(
+    () =>
+      images.map((src) => ({
+        src,
+        alt: localized?.title || t('news_page.photo_gallery_label'),
+      })),
+    [images, localized?.title, t]
   );
 
   const sanitizedHtml = useMemo(
@@ -1066,81 +1052,13 @@ export const NewsDetailPage = () => {
         url={typeof window !== 'undefined' ? window.location.href : ''}
       />
 
-      {/* Article Image Lightbox (Portal sits above fixed Header) */}
-      {typeof document !== 'undefined' &&
-        createPortal(
-          <AnimatePresence>
-            {lightboxIndex !== null && images[lightboxIndex] && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.2 }}
-                onClick={() => setLightboxIndex(null)}
-                className="fixed inset-0 z-[9500] bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
-                role="dialog"
-                aria-modal="true"
-                aria-label={localized?.title || t('news_page.photo_gallery_label')}
-              >
-            <button
-              type="button"
-              onClick={() => setLightboxIndex(null)}
-              aria-label={t('section.close')}
-              className="fixed top-4 right-4 sm:top-6 sm:right-6 z-20 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer focus-ring"
-            >
-              <X className="w-5 h-5" aria-hidden="true" />
-            </button>
-
-            {images.length > 1 && (
-              <>
-                <div className="fixed top-5 left-5 sm:top-7 sm:left-7 z-20 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-white font-timer text-xs font-bold tabular-nums">
-                  {lightboxIndex + 1} / {images.length}
-                </div>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setLightboxIndex((prev) => (prev - 1 + images.length) % images.length);
-                  }}
-                  aria-label={t('ui.prev')}
-                  className="fixed left-3 sm:left-6 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-accent hover:text-accent-foreground border border-white/15 text-white flex items-center justify-center transition-colors cursor-pointer focus-ring"
-                >
-                  <ChevronLeft className="w-5 h-5" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setLightboxIndex((prev) => (prev + 1) % images.length);
-                  }}
-                  aria-label={t('ui.next')}
-                  className="fixed right-3 sm:right-6 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-accent hover:text-accent-foreground border border-white/15 text-white flex items-center justify-center transition-colors cursor-pointer focus-ring"
-                >
-                  <ChevronRight className="w-5 h-5" aria-hidden="true" />
-                </button>
-              </>
-            )}
-
-            <motion.div
-              key={lightboxIndex}
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.2 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative max-w-[92vw] sm:max-w-5xl max-h-[82vh] rounded-2xl overflow-hidden shadow-2xl border border-white/15 bg-black"
-            >
-              <img
-                src={images[lightboxIndex]}
-                alt={localized?.title || ''}
-                className="max-w-[92vw] sm:max-w-5xl max-h-[82vh] w-auto h-auto object-contain block"
-              />
-            </motion.div>
-              </motion.div>
-            )}
-          </AnimatePresence>,
-          document.body
-        )}
+      {/* Shared Zoomable Portal Photo Lightbox */}
+      <ImageLightboxModal
+        photos={articleLightboxPhotos}
+        activeIndex={lightboxIndex}
+        onChangeIndex={setLightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+      />
     </>
   );
 };

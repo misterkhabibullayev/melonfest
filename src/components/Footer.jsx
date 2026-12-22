@@ -412,14 +412,14 @@ export const Footer = () => {
           </div>
 
           {/* Right: Developer Logo + Localized Credit */}
-          <div className="inline-flex flex-wrap items-center justify-center md:justify-end gap-2 text-xs text-muted dark:text-[#A9B296]">
-            {devPrefix && <span className="font-medium">{devPrefix}</span>}
+          <div className="inline-flex flex-wrap items-center justify-center md:justify-end gap-2.5 text-sm sm:text-[15px] text-content/85 dark:text-[#DCE2CE]">
+            {devPrefix && <span className="font-bold tracking-tight">{devPrefix}</span>}
             <a
               href="https://limon.uz"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Limon.uz"
-              className="inline-flex items-center px-2.5 py-1 rounded-xl bg-white/25 hover:bg-white/40 dark:bg-white/[0.06] dark:hover:bg-white/10 transition-colors focus-ring"
+              className="inline-flex items-center px-3 py-1.5 rounded-xl bg-card/95 hover:bg-card shadow-xs transition-colors focus-ring"
             >
               {/* Light mode: yellow icon + crisp black text */}
               <img
@@ -436,7 +436,7 @@ export const Footer = () => {
                 className="h-6 sm:h-7 w-auto object-contain hidden dark:block"
               />
             </a>
-            {devSuffix && <span className="font-medium">{devSuffix}</span>}
+            {devSuffix && <span className="font-bold tracking-tight">{devSuffix}</span>}
           </div>
         </div>
       </div>

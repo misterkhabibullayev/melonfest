@@ -1,18 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import {
-  ArrowRight,
-  ChevronLeft,
-  ChevronRight,
-  Expand,
-  X,
-} from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowRight, Expand } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { fetchGallery } from '../services/api';
 import { TitleOrnament } from './DecorativePattern';
 import { ErrorRetryState } from './ErrorRetryState';
+import { ImageLightboxModal } from './ImageLightboxModal';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -160,35 +154,15 @@ export const GalleryMarqueeSection = ({ onInitialLoad }) => {
     return () => controller.abort();
   }, [loadGallery]);
 
-  useEffect(() => {
-    if (!activePhoto) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        setActivePhotoId(null);
-      } else if (e.key === 'ArrowRight' && allPhotos.length > 1) {
-        const nextIdx = (activeIndex + 1) % allPhotos.length;
-        setActivePhotoId(allPhotos[nextIdx].id);
-      } else if (e.key === 'ArrowLeft' && allPhotos.length > 1) {
-        const prevIdx = (activeIndex - 1 + allPhotos.length) % allPhotos.length;
-        setActivePhotoId(allPhotos[prevIdx].id);
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [activePhoto, activeIndex, allPhotos]);
-
-  const handleNavigate = (dir) => {
-    if (!allPhotos.length || activeIndex < 0) return;
-    const nextIdx = (activeIndex + dir + allPhotos.length) % allPhotos.length;
-    setActivePhotoId(allPhotos[nextIdx].id);
-  };
+  const lightboxPhotos = useMemo(
+    () =>
+      allPhotos.map((photo) => ({
+        src: photo.image,
+        alt: `Qovun Sayli festival #${photo.id}`,
+        downloadName: `qovun-sayli-${photo.id}.jpg`,
+      })),
+    [allPhotos]
+  );
 
   return (
     <>
@@ -308,85 +282,16 @@ export const GalleryMarqueeSection = ({ onInitialLoad }) => {
         )}
       </section>
 
-      {/* Lightbox Modal for Full-Resolution Photo Viewing (Portal ensures it always sits above fixed Header) */}
-      {typeof document !== 'undefined' &&
-        createPortal(
-          <AnimatePresence>
-            {activePhoto && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.2 }}
-                onClick={() => setActivePhotoId(null)}
-                className="fixed inset-0 z-[9500] bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
-                role="dialog"
-                aria-modal="true"
-                aria-label={t('ui.photo_gallery', 'Photo Gallery')}
-              >
-            {/* Close Button */}
-            <button
-              type="button"
-              onClick={() => setActivePhotoId(null)}
-              aria-label={t('section.close', 'Close')}
-              className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center transition-colors cursor-pointer focus-ring"
-            >
-              <X className="w-5 h-5" aria-hidden="true" />
-            </button>
-
-            {/* Photo Counter */}
-            <div className="absolute top-5 left-5 sm:top-7 sm:left-7 z-20 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-white font-mono text-xs font-bold">
-              {activeIndex + 1} / {allPhotos.length}
-            </div>
-
-            {/* Prev / Next Navigation */}
-            {allPhotos.length > 1 && (
-              <>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleNavigate(-1);
-                  }}
-                  aria-label={t('ui.prev', 'Previous')}
-                  className="absolute left-3 sm:left-6 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-accent hover:text-[#14180F] border border-white/15 text-white flex items-center justify-center transition-colors cursor-pointer focus-ring"
-                >
-                  <ChevronLeft className="w-5 h-5" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleNavigate(1);
-                  }}
-                  aria-label={t('ui.next', 'Next')}
-                  className="absolute right-3 sm:right-6 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-accent hover:text-[#14180F] border border-white/15 text-white flex items-center justify-center transition-colors cursor-pointer focus-ring"
-                >
-                  <ChevronRight className="w-5 h-5" aria-hidden="true" />
-                </button>
-              </>
-            )}
-
-            <motion.div
-              key={activePhoto.id}
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.22 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative max-w-5xl max-h-[82vh] rounded-2xl overflow-hidden shadow-2xl border border-white/15 bg-black"
-            >
-              <img
-                src={activePhoto.image}
-                alt={`Qovun Sayli festival #${activePhoto.id}`}
-                className="max-w-full max-h-[82vh] w-auto h-auto object-contain block"
-              />
-            </motion.div>
-          </motion.div>
-            )}
-          </AnimatePresence>,
-          document.body
-        )}
+      {/* Shared Zoomable Portal Photo Lightbox */}
+      <ImageLightboxModal
+        photos={lightboxPhotos}
+        activeIndex={activeIndex >= 0 ? activeIndex : null}
+        onChangeIndex={(nextIdx) => {
+          const nextPhoto = allPhotos[nextIdx];
+          if (nextPhoto) setActivePhotoId(nextPhoto.id);
+        }}
+        onClose={() => setActivePhotoId(null)}
+      />
     </>
   );
 };
