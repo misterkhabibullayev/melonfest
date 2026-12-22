@@ -406,14 +406,14 @@ export const Footer = () => {
         </div>
 
         {/* ================= BOTTOM LEGAL & DEVELOPER CREDIT BAR ================= */}
-        <div className="relative z-10 pt-6 border-t border-[#DFCFA0]/90 dark:border-white/[0.09] flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted dark:text-[#98A187]">
+        <div className="relative z-10 pt-6 border-t border-[#DFCFA0]/90 dark:border-white/[0.09] flex flex-col md:flex-row items-center justify-between gap-4 text-sm sm:text-base font-normal text-muted dark:text-[#A9B296]">
           <div className="text-center md:text-left">
             © {currentYear} {siteConfig.title}. {t('footer.all_rights_reserved', 'All Rights Reserved')}.
           </div>
 
           {/* Right: Developer Logo + Localized Credit */}
-          <div className="inline-flex flex-wrap items-center justify-center md:justify-end gap-2.5 text-sm sm:text-[15px] text-content/85 dark:text-[#DCE2CE]">
-            {devPrefix && <span className="font-bold tracking-tight">{devPrefix}</span>}
+          <div className="inline-flex flex-wrap items-center justify-center md:justify-end gap-2.5">
+            {devPrefix && <span>{devPrefix}</span>}
             <a
               href="https://limon.uz"
               target="_blank"
@@ -436,7 +436,7 @@ export const Footer = () => {
                 className="h-6 sm:h-7 w-auto object-contain hidden dark:block"
               />
             </a>
-            {devSuffix && <span className="font-bold tracking-tight">{devSuffix}</span>}
+            {devSuffix && <span>{devSuffix}</span>}
           </div>
         </div>
       </div>
