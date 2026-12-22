@@ -277,10 +277,6 @@ export const AboutSection = () => {
                             </div>
                           </div>
                         </div>
-
-                        <span className="px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-[11px] font-bold text-white/90 tabular-nums shrink-0">
-                          {photo.id + 1} / {aboutPhotos.length}
-                        </span>
                       </div>
                     </motion.div>
                   );
