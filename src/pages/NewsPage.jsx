@@ -45,7 +45,20 @@ const fadeUp = {
   }),
 };
 
-const getPaginationRange = (current, total) => {
+const getPaginationRange = (current, total, isCompact = false) => {
+  if (isCompact) {
+    if (total <= 5) {
+      return Array.from({ length: total }, (_, i) => i + 1);
+    }
+    if (current <= 2) {
+      return [1, 2, 3, 'ellipsis-right', total];
+    }
+    if (current >= total - 1) {
+      return [1, 'ellipsis-left', total - 2, total - 1, total];
+    }
+    return [1, 'ellipsis-left', current, 'ellipsis-right', total];
+  }
+
   if (total <= 7) {
     return Array.from({ length: total }, (_, i) => i + 1);
   }
@@ -349,9 +362,24 @@ export const NewsPage = () => {
     return filteredItems.slice(start, start + PAGE_SIZE);
   }, [filteredItems, safeCurrentPage, isServerPaginated, isSearching]);
 
+  const [isCompactPagination, setIsCompactPagination] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(max-width: 639px)').matches
+      : false
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const mq = window.matchMedia('(max-width: 639px)');
+    const handleChange = (e) => setIsCompactPagination(e.matches);
+    setIsCompactPagination(mq.matches);
+    mq.addEventListener('change', handleChange);
+    return () => mq.removeEventListener('change', handleChange);
+  }, []);
+
   const paginationItems = useMemo(
-    () => getPaginationRange(safeCurrentPage, totalPages),
-    [safeCurrentPage, totalPages]
+    () => getPaginationRange(safeCurrentPage, totalPages, isCompactPagination),
+    [safeCurrentPage, totalPages, isCompactPagination]
   );
 
   const showFeatured = !isSearching && safeCurrentPage === 1 && pageItems.length > 0;
@@ -637,14 +665,14 @@ export const NewsPage = () => {
           <div className="pt-4 flex justify-center">
             <nav
               aria-label="Pagination"
-              className="inline-flex flex-wrap items-center justify-center gap-2"
+              className="inline-flex flex-nowrap items-center justify-center gap-1 sm:gap-2 max-w-full"
             >
               <button
                 type="button"
                 onClick={() => handleSelectPage(safeCurrentPage - 1)}
                 disabled={safeCurrentPage <= 1}
                 aria-label={t('ui.prev')}
-                className="w-10 h-10 rounded-xl bg-card/90 border border-border/80 shadow-sm flex items-center justify-center text-content hover:border-accent/60 hover:bg-card disabled:opacity-35 disabled:cursor-not-allowed transition-all cursor-pointer focus-ring"
+                className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl shrink-0 bg-card/90 border border-border/80 shadow-sm flex items-center justify-center text-content hover:border-accent/60 hover:bg-card disabled:opacity-35 disabled:cursor-not-allowed transition-all cursor-pointer focus-ring"
               >
                 <ChevronLeft className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -654,7 +682,7 @@ export const NewsPage = () => {
                   return (
                     <span
                       key={entry}
-                      className="w-8 h-10 flex items-center justify-center text-xs font-bold text-muted select-none"
+                      className="w-5 sm:w-8 h-8 sm:h-10 shrink-0 flex items-center justify-center text-xs font-bold text-muted select-none"
                       aria-hidden="true"
                     >
                       …
@@ -669,7 +697,7 @@ export const NewsPage = () => {
                     type="button"
                     onClick={() => handleSelectPage(entry)}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`min-w-[40px] h-10 px-3 rounded-xl text-xs sm:text-sm font-bold font-timer tabular-nums transition-all cursor-pointer focus-ring ${
+                    className={`min-w-[32px] h-8 px-2 sm:min-w-[40px] sm:h-10 sm:px-3 rounded-lg sm:rounded-xl shrink-0 text-xs sm:text-sm font-bold font-timer tabular-nums transition-all cursor-pointer focus-ring ${
                       isActive
                         ? 'bg-accent text-accent-foreground border border-accent shadow-md'
                         : 'bg-card/90 border border-border/80 shadow-sm text-content/85 hover:border-accent/60 hover:bg-card hover:text-content'
@@ -685,7 +713,7 @@ export const NewsPage = () => {
                 onClick={() => handleSelectPage(safeCurrentPage + 1)}
                 disabled={safeCurrentPage >= totalPages}
                 aria-label={t('ui.next')}
-                className="w-10 h-10 rounded-xl bg-card/90 border border-border/80 shadow-sm flex items-center justify-center text-content hover:border-accent/60 hover:bg-card disabled:opacity-35 disabled:cursor-not-allowed transition-all cursor-pointer focus-ring"
+                className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl shrink-0 bg-card/90 border border-border/80 shadow-sm flex items-center justify-center text-content hover:border-accent/60 hover:bg-card disabled:opacity-35 disabled:cursor-not-allowed transition-all cursor-pointer focus-ring"
               >
                 <ChevronRight className="w-4 h-4" aria-hidden="true" />
               </button>

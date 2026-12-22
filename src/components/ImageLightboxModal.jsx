@@ -397,7 +397,11 @@ export const ImageLightboxModal = ({
               onPointerMove={handleImagePointerMove}
               onPointerUp={handleImagePointerUp}
               onPointerCancel={handleImagePointerUp}
-              className={`relative max-w-[90vw] sm:max-w-5xl max-h-full rounded-2xl overflow-hidden shadow-2xl border border-white/15 bg-black flex items-center justify-center ${
+              className={`relative ${
+                showThumbnails
+                  ? 'max-w-[90vw] sm:max-w-5xl rounded-2xl'
+                  : 'max-w-[96vw] sm:max-w-[92vw] rounded-xl sm:rounded-2xl'
+              } max-h-full overflow-hidden shadow-2xl border border-white/15 bg-black flex items-center justify-center ${
                 zoom > MIN_ZOOM
                   ? isDragging
                     ? 'cursor-grabbing'
@@ -416,7 +420,11 @@ export const ImageLightboxModal = ({
                     ? 'none'
                     : 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)',
                 }}
-                className="max-w-[90vw] sm:max-w-5xl max-h-[66vh] sm:max-h-[70vh] w-auto h-auto object-contain block will-change-transform"
+                className={`${
+                  showThumbnails
+                    ? 'max-w-[90vw] sm:max-w-5xl max-h-[66vh] sm:max-h-[70vh]'
+                    : 'max-w-[96vw] sm:max-w-[92vw] max-h-[82vh] sm:max-h-[86vh]'
+                } w-auto h-auto object-contain block will-change-transform`}
               />
             </motion.div>
 

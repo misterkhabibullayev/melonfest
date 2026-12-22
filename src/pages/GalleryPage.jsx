@@ -28,7 +28,20 @@ const fadeUp = {
   }),
 };
 
-const getPaginationRange = (current, total) => {
+const getPaginationRange = (current, total, isCompact = false) => {
+  if (isCompact) {
+    if (total <= 5) {
+      return Array.from({ length: total }, (_, i) => i + 1);
+    }
+    if (current <= 2) {
+      return [1, 2, 3, 'ellipsis-right', total];
+    }
+    if (current >= total - 1) {
+      return [1, 'ellipsis-left', total - 2, total - 1, total];
+    }
+    return [1, 'ellipsis-left', current, 'ellipsis-right', total];
+  }
+
   if (total <= 7) {
     return Array.from({ length: total }, (_, i) => i + 1);
   }
@@ -321,9 +334,11 @@ export const GalleryPage = () => {
     [photos, t]
   );
 
+  const isCompactPagination = containerWidth > 0 && containerWidth < 640;
+
   const paginationItems = useMemo(
-    () => getPaginationRange(currentPage, totalPages),
-    [currentPage, totalPages]
+    () => getPaginationRange(currentPage, totalPages, isCompactPagination),
+    [currentPage, totalPages, isCompactPagination]
   );
 
   return (
@@ -458,14 +473,14 @@ export const GalleryPage = () => {
               <div className="pt-6 flex justify-center">
                 <nav
                   aria-label="Pagination"
-                  className="inline-flex flex-wrap items-center justify-center gap-2"
+                  className="inline-flex flex-nowrap items-center justify-center gap-1 sm:gap-2 max-w-full"
                 >
                   <button
                     type="button"
                     onClick={() => handleSelectPage(currentPage - 1)}
                     disabled={currentPage <= 1}
                     aria-label={t('ui.prev')}
-                    className="w-10 h-10 rounded-xl bg-card/90 border border-border/80 shadow-sm flex items-center justify-center text-content hover:border-accent/60 hover:bg-card disabled:opacity-35 disabled:cursor-not-allowed transition-all cursor-pointer focus-ring"
+                    className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl shrink-0 bg-card/90 border border-border/80 shadow-sm flex items-center justify-center text-content hover:border-accent/60 hover:bg-card disabled:opacity-35 disabled:cursor-not-allowed transition-all cursor-pointer focus-ring"
                   >
                     <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                   </button>
@@ -475,7 +490,7 @@ export const GalleryPage = () => {
                       return (
                         <span
                           key={entry}
-                          className="w-8 h-10 flex items-center justify-center text-xs font-bold text-muted select-none"
+                          className="w-5 sm:w-8 h-8 sm:h-10 shrink-0 flex items-center justify-center text-xs font-bold text-muted select-none"
                           aria-hidden="true"
                         >
                           …
@@ -490,7 +505,7 @@ export const GalleryPage = () => {
                         type="button"
                         onClick={() => handleSelectPage(entry)}
                         aria-current={isActive ? 'page' : undefined}
-                        className={`min-w-[40px] h-10 px-3 rounded-xl text-xs sm:text-sm font-bold font-timer tabular-nums transition-all cursor-pointer focus-ring ${
+                        className={`min-w-[32px] h-8 px-2 sm:min-w-[40px] sm:h-10 sm:px-3 rounded-lg sm:rounded-xl shrink-0 text-xs sm:text-sm font-bold font-timer tabular-nums transition-all cursor-pointer focus-ring ${
                           isActive
                             ? 'bg-accent text-accent-foreground border border-accent shadow-md'
                             : 'bg-card/90 border border-border/80 shadow-sm text-content/85 hover:border-accent/60 hover:bg-card hover:text-content'
@@ -506,7 +521,7 @@ export const GalleryPage = () => {
                     onClick={() => handleSelectPage(currentPage + 1)}
                     disabled={currentPage >= totalPages}
                     aria-label={t('ui.next')}
-                    className="w-10 h-10 rounded-xl bg-card/90 border border-border/80 shadow-sm flex items-center justify-center text-content hover:border-accent/60 hover:bg-card disabled:opacity-35 disabled:cursor-not-allowed transition-all cursor-pointer focus-ring"
+                    className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl shrink-0 bg-card/90 border border-border/80 shadow-sm flex items-center justify-center text-content hover:border-accent/60 hover:bg-card disabled:opacity-35 disabled:cursor-not-allowed transition-all cursor-pointer focus-ring"
                   >
                     <ChevronRight className="w-4 h-4" aria-hidden="true" />
                   </button>

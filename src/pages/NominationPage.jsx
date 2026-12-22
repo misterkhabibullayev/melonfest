@@ -1,12 +1,14 @@
-import React from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   ArrowRight,
   Award,
   CalendarDays,
+  ChevronDown,
   Landmark,
   MapPin,
+  Maximize2,
   Sprout,
   Users,
 } from 'lucide-react';
@@ -16,6 +18,7 @@ import {
   KhivaTilePattern,
   TitleOrnament,
 } from '../components/DecorativePattern';
+import { ImageLightboxModal } from '../components/ImageLightboxModal';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 18 },
@@ -137,17 +140,62 @@ const NominationMedalIcon = ({ id, rank, stops, ribbonColor }) => {
   );
 };
 
+const CONCEPT_PHOTOS = [
+  { src: '/media/zones/awards.webp', objectPosition: 'object-center' },
+  { src: '/media/about1.webp', objectPosition: 'object-center' },
+  { src: '/media/zones/tasting.webp', objectPosition: 'object-center' },
+  { src: '/media/zones/concerts.webp', objectPosition: 'object-[50%_32%]' },
+];
+
+const HERITAGE_STAT_LABELS = {
+  uz: { years: 'yillik tarix', varieties: 'qovun navlari' },
+  ru: { years: 'лет истории', varieties: 'сортов дынь' },
+  en: { years: 'years of heritage', varieties: 'melon varieties' },
+  es: { years: 'años de historia', varieties: 'variedades de melón' },
+  fr: { years: "ans d'histoire", varieties: 'variétés de melons' },
+  zh: { years: '年种植历史', varieties: '种甜瓜品种' },
+  ja: { years: '年の歴史', varieties: '種類のメロン品種' },
+};
+
 export const NominationPage = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const [activeConceptIdx, setActiveConceptIdx] = useState(0);
+  const [mobileOpenIdx, setMobileOpenIdx] = useState(0);
+  const [lightboxIdx, setLightboxIdx] = useState(null);
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(min-width: 1024px)').matches
+      : true
+  );
+  const langCode = (i18n.language || 'uz').slice(0, 2).toLowerCase();
+  const heritageLabels = HERITAGE_STAT_LABELS[langCode] || HERITAGE_STAT_LABELS.uz;
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const handleChange = (e) => setIsDesktop(e.matches);
+    setIsDesktop(mq.matches);
+    mq.addEventListener('change', handleChange);
+    return () => mq.removeEventListener('change', handleChange);
+  }, []);
 
   const splitLabelValue = (text) => {
     const str = String(text || '');
     const idx = str.indexOf(':');
-    if (idx === -1) return { label: '', value: str };
-    return {
-      label: str.slice(0, idx).trim(),
-      value: str.slice(idx + 1).trim(),
-    };
+    const label = idx === -1 ? '' : str.slice(0, idx).trim();
+    const rawValue = idx === -1 ? str : str.slice(idx + 1).trim();
+
+    // Extract optional trailing parenthetical note (e.g. TBA date note) as clean muted subtext
+    const parenMatch = rawValue.match(/^(.+?)\s*[（(]([^()（）]+)[)）]\s*$/);
+    if (parenMatch) {
+      return {
+        label,
+        value: parenMatch[1].trim(),
+        sub: parenMatch[2].trim(),
+      };
+    }
+
+    return { label, value: rawValue, sub: null };
   };
 
   const rawConceptHighlights = t('nominations.info.highlights', {
@@ -156,6 +204,24 @@ export const NominationPage = () => {
   const conceptHighlights = Array.isArray(rawConceptHighlights)
     ? rawConceptHighlights
     : [];
+
+  const conceptLightboxPhotos = useMemo(
+    () =>
+      CONCEPT_PHOTOS.map((photo, idx) => ({
+        src: photo.src,
+        alt: conceptHighlights[idx]?.title || t('nominations.info.title'),
+      })),
+    [conceptHighlights, t]
+  );
+
+  const handleConceptClick = (idx) => {
+    setActiveConceptIdx(idx);
+    if (!isDesktop) {
+      setMobileOpenIdx((prev) => (prev === idx ? null : idx));
+    } else {
+      setMobileOpenIdx(idx);
+    }
+  };
 
   const infoMetrics = [
     {
@@ -202,17 +268,17 @@ export const NominationPage = () => {
         />
         <KhivaTilePattern
           id="nomination-page-tile-1"
-          className="absolute top-[20%] -left-24 w-[360px] h-[360px] text-primary dark:text-accent opacity-[0.15] dark:opacity-[0.22]"
+          className="absolute top-[360px] -left-24 w-[360px] h-[360px] text-primary dark:text-accent opacity-[0.15] dark:opacity-[0.22]"
         />
         <GirihPattern
           id="nomination-page-girih-2"
-          className="absolute top-[54%] -right-24 w-[420px] h-[420px] opacity-[0.15] dark:opacity-[0.32]"
+          className="absolute top-[980px] -right-24 w-[420px] h-[420px] opacity-[0.15] dark:opacity-[0.32]"
         />
         <GirihPattern
           id="nomination-page-girih-3"
-          className="absolute -bottom-24 -left-20 w-[380px] h-[380px] opacity-[0.15] dark:opacity-[0.30]"
+          className="absolute top-[1620px] -left-20 w-[380px] h-[380px] opacity-[0.15] dark:opacity-[0.30]"
         />
-        <div className="absolute top-[22%] left-1/2 -translate-x-1/2 w-[520px] h-[420px] bg-accent/10 dark:bg-accent/[0.05] rounded-full blur-[150px]" />
+        <div className="absolute top-[380px] left-1/2 -translate-x-1/2 w-[520px] h-[420px] bg-accent/10 dark:bg-accent/[0.05] rounded-full blur-[150px]" />
       </div>
 
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-20 relative z-10">
@@ -376,34 +442,39 @@ export const NominationPage = () => {
               <div className="h-px flex-1 bg-gradient-to-r from-border to-transparent" />
             </div>
 
-            {/* 4 Key Metrics Editorial Line Strip (Spacious 2x2 Layout with Connected Hairlines) */}
+            {/* 4 Key Metrics Editorial Line Strip (Single Horizontal Row on Desktop with Generous Column Breathing Room) */}
             <motion.dl
               variants={fadeUp}
               custom={0.05}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.2 }}
-              className="grid grid-cols-1 md:grid-cols-2 gap-y-9 md:gap-y-12 py-2"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-6 sm:gap-y-10 lg:gap-y-0 py-2"
             >
               {infoMetrics.map((metric, idx) => {
                 const Icon = metric.icon;
-                const isRowStart = idx % 2 === 0;
-                const isRowEnd = idx % 2 === 1;
+                const isFirst = idx === 0;
+                const isLast = idx === infoMetrics.length - 1;
+                const isRowStartOnSm = idx % 2 === 0;
 
                 return (
-                  <div key={metric.id} className="min-w-0 space-y-3.5">
-                    <dt className="flex items-center text-xs font-bold uppercase tracking-[0.15em] text-muted">
-                      {/* Short leading line before the icon at the start of each row */}
+                  <div key={metric.id} className="min-w-0 space-y-3">
+                    <dt className="flex items-center text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-muted">
+                      {/* Short leading line before the icon at row starts */}
                       <span
-                        className={`h-px shrink-0 bg-gradient-to-r from-transparent to-[#B87D14]/45 dark:to-accent/45 mr-3 ${
-                          isRowStart ? 'block w-7' : 'block w-7 md:hidden'
+                        className={`h-px shrink-0 bg-gradient-to-r from-transparent to-[#B87D14]/45 dark:to-accent/45 mr-2.5 ${
+                          isFirst
+                            ? 'block w-6'
+                            : isRowStartOnSm
+                              ? 'block w-6 lg:hidden'
+                              : 'block w-6 sm:hidden'
                         }`}
                         aria-hidden="true"
                       />
 
-                      <span className="inline-flex items-center gap-2.5 shrink-0">
+                      <span className="inline-flex items-center gap-2 shrink-0">
                         <Icon
-                          className="w-[18px] h-[18px] text-[#B87D14] dark:text-accent shrink-0 stroke-[2]"
+                          className="w-4 h-4 text-[#B87D14] dark:text-accent shrink-0 stroke-[2]"
                           aria-hidden="true"
                         />
                         {metric.label && (
@@ -411,71 +482,185 @@ export const NominationPage = () => {
                         )}
                       </span>
 
-                      {/* Continuous horizontal connector line stretching to the next column's icon */}
+                      {/* Continuous horizontal connector line stretching across wide spacing to the next column's icon */}
                       <span
-                        className={`h-px flex-1 ml-3.5 ${
-                          isRowEnd
+                        className={`h-px flex-1 ml-3 ${
+                          isLast
                             ? 'bg-gradient-to-r from-[#B87D14]/40 dark:from-accent/40 to-transparent'
-                            : 'bg-gradient-to-r from-[#B87D14]/40 dark:from-accent/40 to-transparent md:bg-none md:bg-[#B87D14]/35 dark:md:bg-accent/35 md:mr-4'
+                            : idx === 1
+                              ? 'bg-gradient-to-r from-[#B87D14]/40 dark:from-accent/40 to-transparent lg:bg-none lg:bg-[#B87D14]/35 dark:lg:bg-accent/35 lg:mr-3.5'
+                              : 'bg-gradient-to-r from-[#B87D14]/40 dark:from-accent/40 to-transparent sm:bg-none sm:bg-[#B87D14]/35 dark:sm:bg-accent/35 sm:mr-3.5'
                         }`}
                         aria-hidden="true"
                       />
                     </dt>
 
                     <dd
-                      className={`text-base sm:text-lg lg:text-[19px] font-extrabold text-content leading-relaxed ${
-                        isRowStart
-                          ? 'pl-[40px] md:pr-12 lg:pr-16'
-                          : 'pl-[40px] md:pl-0 md:pr-6'
+                      className={`text-base sm:text-[17px] font-extrabold text-content leading-snug ${
+                        isFirst
+                          ? 'pl-[34px] sm:pr-8 lg:pr-9 xl:pr-11'
+                          : isLast
+                            ? 'pl-[34px] sm:pl-0 pr-2'
+                            : isRowStartOnSm
+                              ? 'pl-[34px] lg:pl-0 sm:pr-8 lg:pr-9 xl:pr-11'
+                              : 'pl-[34px] sm:pl-0 sm:pr-4 lg:pr-9 xl:pr-11'
                       }`}
                     >
                       {metric.value}
+                      {metric.sub && (
+                        <span className="block text-xs font-medium text-muted/85 leading-relaxed mt-1.5">
+                          {metric.sub}
+                        </span>
+                      )}
                     </dd>
                   </div>
                 );
               })}
             </motion.dl>
 
-            {/* Official Concept + Heritage History (Card-Free Editorial Copy) + Standalone Participate CTA Card */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start pt-4">
-              {/* Left (7 cols): Official Concept Copy — Open Editorial, Card-Free */}
+            {/* Interactive Festival Concept Showcase (Left List + Right Synchronized Photo) */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pt-4">
+              {/* Left (6 cols): Interactive Concept Highlights List */}
               <motion.div
                 variants={fadeUp}
                 custom={0.05}
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.2 }}
-                className="lg:col-span-7 space-y-5 lg:pr-4"
+                className="lg:col-span-6 space-y-5"
               >
                 <div className="flex items-center gap-3">
                   <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-[#B87D14] dark:text-accent shrink-0">
                     <Landmark className="w-4 h-4 stroke-[2]" aria-hidden="true" />
                     <span>{t('nominations.info.title')}</span>
                   </span>
-                  <span className="h-px flex-1 bg-gradient-to-r from-[#B87D14]/35 dark:from-accent/35 to-transparent" aria-hidden="true" />
+                  <span
+                    className="h-px flex-1 bg-gradient-to-r from-[#B87D14]/35 dark:from-accent/35 to-transparent"
+                    aria-hidden="true"
+                  />
                 </div>
 
                 {conceptHighlights.length > 0 ? (
-                  <ul className="divide-y divide-border/60">
-                    {conceptHighlights.map((item, idx) => (
-                      <li
-                        key={idx}
-                        className="py-4 first:pt-1 last:pb-0 flex items-start gap-3.5"
-                      >
-                        <span
-                          className="w-2 h-2 rounded-full bg-[#B87D14] dark:bg-accent mt-2 shrink-0"
-                          aria-hidden="true"
-                        />
-                        <div className="space-y-1 min-w-0">
-                          <h3 className="text-sm sm:text-base font-extrabold text-content leading-snug">
-                            {item.title}
-                          </h3>
-                          <p className="text-xs sm:text-sm text-muted leading-relaxed">
-                            {item.text}
-                          </p>
-                        </div>
-                      </li>
-                    ))}
+                  <ul className="relative">
+                    {conceptHighlights.map((item, idx) => {
+                      const isMobileOpen = mobileOpenIdx === idx;
+                      const isActive = isDesktop ? activeConceptIdx === idx : isMobileOpen;
+                      const isFirst = idx === 0;
+                      const isLast = idx === conceptHighlights.length - 1;
+                      const mobilePhoto = CONCEPT_PHOTOS[idx] || CONCEPT_PHOTOS[0];
+                      return (
+                        <li key={idx} className="relative">
+                          {/* Vertical connecting line strictly BETWEEN dots (stops cleanly before & after each dot + ring) */}
+                          {!isFirst && (
+                            <span
+                              className="pointer-events-none absolute left-[7px] top-0 h-[15px] w-px bg-[#B87D14]/30 dark:bg-accent/30"
+                              aria-hidden="true"
+                            />
+                          )}
+                          {!isLast && (
+                            <span
+                              className="pointer-events-none absolute left-[7px] top-[44px] bottom-0 w-px bg-[#B87D14]/30 dark:bg-accent/30"
+                              aria-hidden="true"
+                            />
+                          )}
+
+                          <button
+                            type="button"
+                            onMouseEnter={() => {
+                              if (isDesktop) setActiveConceptIdx(idx);
+                            }}
+                            onFocus={() => {
+                              if (isDesktop) setActiveConceptIdx(idx);
+                            }}
+                            onClick={() => handleConceptClick(idx)}
+                            aria-current={isDesktop && isActive ? 'true' : undefined}
+                            aria-expanded={!isDesktop ? isMobileOpen : undefined}
+                            className="group relative w-full text-left pt-4 pb-3.5 lg:py-4 flex items-start gap-3.5 sm:gap-4 cursor-pointer focus-ring rounded-xl transition-colors"
+                          >
+                            {/* Larger Dot with Expanding Ring on Active / Hover */}
+                            <span
+                              className={`relative z-10 w-[15px] h-[15px] rounded-full mt-1.5 shrink-0 transition-all duration-300 ${
+                                isActive
+                                  ? 'bg-[#B87D14] dark:bg-accent ring-[6px] ring-[#B87D14]/25 dark:ring-accent/30 scale-110'
+                                  : 'bg-[#B87D14]/45 dark:bg-accent/45 ring-0 ring-[#B87D14]/20 dark:ring-accent/25 lg:group-hover:bg-[#B87D14] dark:lg:group-hover:bg-accent lg:group-hover:ring-[6px]'
+                              }`}
+                              aria-hidden="true"
+                            />
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-start justify-between gap-2">
+                                <h3
+                                  className={`text-sm sm:text-base font-extrabold leading-snug transition-colors duration-200 ${
+                                    isActive
+                                      ? 'text-primary dark:text-accent'
+                                      : 'text-content lg:group-hover:text-primary dark:lg:group-hover:text-accent'
+                                  }`}
+                                >
+                                  {item.title}
+                                </h3>
+                                <ChevronDown
+                                  className={`lg:hidden w-4 h-4 mt-0.5 shrink-0 transition-transform duration-300 ${
+                                    isMobileOpen
+                                      ? 'rotate-180 text-[#B87D14] dark:text-accent'
+                                      : 'text-muted/60'
+                                  }`}
+                                  aria-hidden="true"
+                                />
+                              </div>
+                              <p
+                                className={`text-xs sm:text-sm leading-relaxed mt-1 transition-colors duration-200 ${
+                                  isActive ? 'text-content/85' : 'text-muted'
+                                }`}
+                              >
+                                {item.text}
+                              </p>
+                            </div>
+                          </button>
+
+                          {/* Mobile / Tablet Inline Expanding Photo (sibling of accordion toggle; tapping photo opens fullscreen lightbox) */}
+                          <div
+                            style={{
+                              transition:
+                                'grid-template-rows 520ms cubic-bezier(0.4, 0, 0.2, 1), opacity 420ms cubic-bezier(0.4, 0, 0.2, 1), padding-bottom 420ms cubic-bezier(0.4, 0, 0.2, 1)',
+                            }}
+                            className={`lg:hidden grid pl-[29px] sm:pl-[31px] ${
+                              isMobileOpen
+                                ? 'grid-rows-[1fr] opacity-100 pb-3'
+                                : 'grid-rows-[0fr] opacity-0 pb-0 pointer-events-none'
+                            }`}
+                            aria-hidden={!isMobileOpen}
+                          >
+                            <div className="overflow-hidden">
+                              <button
+                                type="button"
+                                tabIndex={isMobileOpen ? 0 : -1}
+                                onClick={() => setLightboxIdx(idx)}
+                                aria-label={item.title}
+                                className="group/photo relative block aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#14180F] shadow-lg shadow-black/10 dark:shadow-black/45 cursor-zoom-in focus-ring"
+                              >
+                                <img
+                                  src={mobilePhoto.src}
+                                  alt={item.title}
+                                  loading="lazy"
+                                  style={{
+                                    transition:
+                                      'transform 650ms cubic-bezier(0.4, 0, 0.2, 1)',
+                                  }}
+                                  className={`w-full h-full object-cover ${mobilePhoto.objectPosition} ${
+                                    isMobileOpen ? 'scale-100' : 'scale-105'
+                                  }`}
+                                />
+                                <span
+                                  className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-black/50 backdrop-blur-sm text-white/95 flex items-center justify-center shadow-sm transition-transform duration-200 group-hover/photo:scale-105"
+                                  aria-hidden="true"
+                                >
+                                  <Maximize2 className="w-3.5 h-3.5 stroke-[2.2]" />
+                                </span>
+                              </button>
+                            </div>
+                          </div>
+                        </li>
+                      );
+                    })}
                   </ul>
                 ) : (
                   <div className="space-y-4">
@@ -489,33 +674,163 @@ export const NominationPage = () => {
                 )}
               </motion.div>
 
-              {/* Right (5 cols): Open Heritage History + Elevated Participate CTA Card */}
+              {/* Right (6 cols, Desktop): Synchronized Crossfading Editorial Photo Frame */}
               <motion.div
                 variants={fadeUp}
                 custom={0.12}
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.2 }}
-                className="lg:col-span-5 flex flex-col gap-7"
+                className={
+                  conceptHighlights.length > 0
+                    ? 'hidden lg:block lg:col-span-6'
+                    : 'lg:col-span-6'
+                }
               >
-                {/* Heritage History — Card-Free */}
-                <div className="space-y-4">
-                  <div className="flex items-center gap-3">
-                    <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-[#B87D14] dark:text-accent shrink-0">
-                      <Sprout className="w-4 h-4 stroke-[2]" aria-hidden="true" />
-                      <span>
-                        {t('nominations.info.history_title').replace(/:$/, '')}
-                      </span>
-                    </span>
-                    <span className="h-px flex-1 bg-gradient-to-r from-[#B87D14]/35 dark:from-accent/35 to-transparent" aria-hidden="true" />
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setLightboxIdx(activeConceptIdx)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setLightboxIdx(activeConceptIdx);
+                    }
+                  }}
+                  aria-label={
+                    conceptHighlights[activeConceptIdx]?.title ||
+                    t('nominations.info.title')
+                  }
+                  className="group/frame relative aspect-[4/3] sm:aspect-[16/11] lg:aspect-[5/4] rounded-3xl overflow-hidden bg-[#14180F] shadow-xl shadow-black/10 dark:shadow-black/50 cursor-zoom-in focus-ring"
+                >
+                  {CONCEPT_PHOTOS.map((photo, idx) => {
+                    const isActive = activeConceptIdx === idx;
+                    return (
+                      <img
+                        key={photo.src}
+                        src={photo.src}
+                        alt={conceptHighlights[idx]?.title || t('nominations.info.title')}
+                        loading="lazy"
+                        style={{
+                          transition:
+                            'opacity 550ms cubic-bezier(0.4, 0, 0.2, 1), transform 700ms cubic-bezier(0.4, 0, 0.2, 1)',
+                        }}
+                        className={`absolute inset-0 w-full h-full object-cover ${photo.objectPosition} ${
+                          isActive
+                            ? 'opacity-100 scale-100 z-10'
+                            : 'opacity-0 scale-105 z-0 pointer-events-none'
+                        }`}
+                      />
+                    );
+                  })}
+
+                  {/* Fullscreen expand icon in top-right */}
+                  <span
+                    className="pointer-events-none absolute top-4 right-4 z-30 w-9 h-9 rounded-full bg-black/45 backdrop-blur-sm text-white/95 flex items-center justify-center opacity-80 group-hover/frame:opacity-100 group-hover/frame:scale-105 transition-all duration-200"
+                    aria-hidden="true"
+                  >
+                    <Maximize2 className="w-4 h-4 stroke-[2.2]" />
+                  </span>
+
+                  {/* Soft bottom gradient & active caption with clickable indicators */}
+                  <div
+                    className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
+                    aria-hidden="true"
+                  />
+
+                  <div className="absolute inset-x-0 bottom-0 z-30 p-5 sm:p-6 flex items-end justify-between gap-4">
+                    <p className="min-w-0 text-sm sm:text-base font-extrabold text-white leading-snug line-clamp-2 drop-shadow-sm">
+                      {conceptHighlights[activeConceptIdx]?.title || t('nominations.info.title')}
+                    </p>
+
+                    <div
+                      onClick={(e) => e.stopPropagation()}
+                      className="flex items-center gap-1.5 shrink-0 pb-0.5"
+                    >
+                      {CONCEPT_PHOTOS.map((_, idx) => {
+                        const isActive = activeConceptIdx === idx;
+                        return (
+                          <button
+                            key={idx}
+                            type="button"
+                            onClick={() => setActiveConceptIdx(idx)}
+                            aria-label={conceptHighlights[idx]?.title || `Photo ${idx + 1}`}
+                            className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer focus-ring ${
+                              isActive
+                                ? 'w-6 bg-accent'
+                                : 'w-1.5 bg-white/45 hover:bg-white/80'
+                            }`}
+                          />
+                        );
+                      })}
+                    </div>
                   </div>
-                  <p className="text-sm sm:text-base text-content/90 leading-relaxed">
-                    {t('nominations.info.history_desc')}
-                  </p>
+                </div>
+              </motion.div>
+            </div>
+
+            {/* Bottom Row: Big Golden Heritage Stats (Left, Card-Free) + Standalone Participate CTA Card (Right) */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pt-8 sm:pt-10 border-t border-border/65">
+              {/* Left (7 cols): Qovunchilik Tarixi with 3000+ & 160+ Golden Editorial Stats */}
+              <motion.div
+                variants={fadeUp}
+                custom={0.06}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.2 }}
+                className="lg:col-span-7 space-y-5"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-[#B87D14] dark:text-accent shrink-0">
+                    <Sprout className="w-4 h-4 stroke-[2]" aria-hidden="true" />
+                    <span>
+                      {t('nominations.info.history_title').replace(/:$/, '')}
+                    </span>
+                  </span>
+                  <span
+                    className="h-px flex-1 bg-gradient-to-r from-[#B87D14]/35 dark:from-accent/35 to-transparent"
+                    aria-hidden="true"
+                  />
                 </div>
 
-                {/* Participate CTA — Standalone Elevated Card */}
-                <div className="rounded-3xl bg-card p-6 sm:p-7 shadow-[0_6px_28px_-8px_rgba(20,24,15,0.08)] dark:shadow-[0_8px_32px_-8px_rgba(0,0,0,0.48)] space-y-4">
+                {/* Big Golden Editorial Numbers */}
+                <div className="flex items-center gap-6 sm:gap-10">
+                  <div>
+                    <div className="font-display text-3xl sm:text-4xl font-black text-[#B87D14] dark:text-accent tracking-tight leading-none tabular-nums">
+                      3000+
+                    </div>
+                    <div className="text-xs sm:text-sm font-semibold text-muted mt-1">
+                      {heritageLabels.years}
+                    </div>
+                  </div>
+
+                  <div className="h-9 sm:h-10 w-px bg-border/75 shrink-0" aria-hidden="true" />
+
+                  <div>
+                    <div className="font-display text-3xl sm:text-4xl font-black text-[#B87D14] dark:text-accent tracking-tight leading-none tabular-nums">
+                      160+
+                    </div>
+                    <div className="text-xs sm:text-sm font-semibold text-muted mt-1">
+                      {heritageLabels.varieties}
+                    </div>
+                  </div>
+                </div>
+
+                <p className="text-sm sm:text-base text-muted leading-relaxed max-w-2xl">
+                  {t('nominations.info.history_desc')}
+                </p>
+              </motion.div>
+
+              {/* Right (5 cols): Standalone Elevated Participate CTA Card */}
+              <motion.div
+                variants={fadeUp}
+                custom={0.12}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.2 }}
+                className="lg:col-span-5"
+              >
+                <div className="rounded-3xl bg-card p-6 sm:p-8 shadow-[0_8px_30px_-10px_rgba(20,24,15,0.08)] dark:shadow-[0_10px_34px_-10px_rgba(0,0,0,0.48)] space-y-4">
                   <div className="space-y-1.5">
                     <h3 className="text-base sm:text-lg font-extrabold text-content">
                       {t('nominations_page.participate_cta_title')}
@@ -543,6 +858,13 @@ export const NominationPage = () => {
           </section>
         </div>
       </div>
+      <ImageLightboxModal
+        photos={conceptLightboxPhotos}
+        activeIndex={lightboxIdx}
+        onChangeIndex={setLightboxIdx}
+        onClose={() => setLightboxIdx(null)}
+        showThumbnails={false}
+      />
     </div>
   );
 };
