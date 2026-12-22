@@ -149,6 +149,94 @@ export const FlagIcon = ({ code, className = 'w-5 h-5 shrink-0' }) => {
     );
   }
 
+  if (code === 'de') {
+    return (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 64 64"
+        className={className}
+        aria-hidden="true"
+      >
+        <defs>
+          <clipPath id={clipId}>
+            <rect x="0" y="10" width="64" height="44" rx="10" />
+          </clipPath>
+        </defs>
+        <g clipPath={`url(#${clipId})`}>
+          <rect x="0" y="10" width="64" height="14.7" fill="#18181b" />
+          <rect x="0" y="24.7" width="64" height="14.7" fill="#dd0000" />
+          <rect x="0" y="39.3" width="64" height="14.7" fill="#ffce00" />
+        </g>
+      </svg>
+    );
+  }
+
+  if (code === 'tr') {
+    return (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 64 64"
+        className={className}
+        aria-hidden="true"
+      >
+        <defs>
+          <clipPath id={clipId}>
+            <rect x="0" y="10" width="64" height="44" rx="10" />
+          </clipPath>
+        </defs>
+        <g clipPath={`url(#${clipId})`}>
+          <rect x="0" y="10" width="64" height="44" fill="#e30a17" />
+          <circle cx="26.5" cy="32" r="10.2" fill="#ffffff" />
+          <circle cx="29.3" cy="32" r="8.2" fill="#e30a17" />
+          <polygon
+            fill="#ffffff"
+            transform="translate(40.5, 32) rotate(-18) scale(0.95)"
+            points="0,-5.5 1.4,-1.7 5.4,-1.7 2.2,0.7 3.4,4.5 0,2.2 -3.4,4.5 -2.2,0.7 -5.4,-1.7 -1.4,-1.7"
+          />
+        </g>
+      </svg>
+    );
+  }
+
+  if (code === 'ar') {
+    return (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 64 64"
+        className={className}
+        aria-hidden="true"
+      >
+        <defs>
+          <clipPath id={clipId}>
+            <rect x="0" y="10" width="64" height="44" rx="10" />
+          </clipPath>
+        </defs>
+        <g clipPath={`url(#${clipId})`}>
+          <rect x="0" y="10" width="64" height="44" fill="#006c35" />
+          {/* Stylized Shahada calligraphy & sword emblem */}
+          <path
+            d="M15 27.5c2.2 0 3.2-2.2 5.2-2.2s2.4 2.2 4.6 2.2c2.1 0 3.1-2.5 5.4-2.5 2 0 2.8 2.5 5 2.5 2.3 0 3.4-2.2 5.5-2.2 2.1 0 3.2 2.2 5.3 2.2 1.4 0 2.2-.8 3-1.5"
+            stroke="#ffffff"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            fill="none"
+          />
+          <path
+            d="M18 32.5h28"
+            stroke="#ffffff"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeDasharray="4 3 6 2 5 3"
+          />
+          <path
+            d="M18 38.5h26.5l3-1.6-3-1.4H42v1.4H18z"
+            fill="#ffffff"
+          />
+        </g>
+      </svg>
+    );
+  }
+
   if (code === 'ja' || code === 'jp') {
     return (
       <svg

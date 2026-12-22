@@ -13,9 +13,13 @@ import {
   X,
   Film,
   Loader2,
+  Gauge,
+  Minus,
+  Plus,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
+import { FlagIcon } from './FlagIcon';
 
 const VIDEO_LANGUAGES = [
   { code: 'uz', label: 'Özbek', src: '/media/videos/uz.mp4' },
@@ -31,6 +35,13 @@ const VIDEO_LANGUAGES = [
 ];
 
 const PLAYBACK_SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2];
+const SPEED_PRESETS_MOBILE = [0.5, 1, 1.25, 1.5, 2];
+
+const formatSpeed = (val) => {
+  const num = Number(val);
+  if (!Number.isFinite(num)) return '1x';
+  return `${Number(num.toFixed(2))}x`;
+};
 
 const formatTime = (seconds) => {
   if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
@@ -57,6 +68,7 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
   const playerWrapperRef = useRef(null);
   const langMenuRef = useRef(null);
   const speedMenuRef = useRef(null);
+  const mobileSheetRef = useRef(null);
   const hideTimerRef = useRef(null);
   const isHoveringControlsRef = useRef(false);
 
@@ -154,9 +166,12 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
     }
   }, [isOpen, i18n.language, clearHideTimer]);
 
-  // Close language / speed popovers on outside click
+  // Close language / speed popovers on outside click (ignores taps inside mobile bottom sheet)
   useEffect(() => {
     const handleOutsideClick = (e) => {
+      if (mobileSheetRef.current && mobileSheetRef.current.contains(e.target)) {
+        return;
+      }
       if (langMenuRef.current && !langMenuRef.current.contains(e.target)) {
         setIsLangOpen(false);
       }
@@ -508,8 +523,8 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
                   aria-label="Videoni ijro etish"
                   className="absolute inset-0 z-10 flex items-center justify-center bg-black/25 hover:bg-black/35 transition-colors cursor-pointer group"
                 >
-                  <span className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full bg-accent text-accent-foreground flex items-center justify-center shadow-2xl transition-transform duration-200 group-hover:scale-110">
-                    <Play className="w-7 h-7 sm:w-8 sm:h-8 fill-current ml-1" aria-hidden="true" />
+                  <span className="-translate-y-2.5 sm:translate-y-0 w-12 h-12 sm:w-[68px] sm:h-[68px] rounded-full bg-accent text-accent-foreground flex items-center justify-center shadow-2xl transition-transform duration-200 group-hover:scale-110">
+                    <Play className="w-5 h-5 sm:w-7 sm:h-7 fill-current ml-[1px]" aria-hidden="true" />
                   </span>
                 </button>
               )}
@@ -530,11 +545,11 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
                     }}
                     tabIndex={controlsVisible ? 0 : -1}
                     aria-label="Videoni to'xtatish"
-                    className={`w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full bg-black/55 hover:bg-black/70 border border-white/25 text-white backdrop-blur-md flex items-center justify-center shadow-2xl transition-transform duration-200 hover:scale-105 cursor-pointer focus-ring ${
+                    className={`-translate-y-2.5 sm:translate-y-0 w-12 h-12 sm:w-[68px] sm:h-[68px] rounded-full bg-black/55 hover:bg-black/70 border border-white/25 text-white backdrop-blur-md flex items-center justify-center shadow-2xl transition-transform duration-200 hover:scale-105 cursor-pointer focus-ring ${
                       controlsVisible ? 'pointer-events-auto scale-100' : 'pointer-events-none scale-90'
                     }`}
                   >
-                    <Pause className="w-7 h-7 sm:w-8 sm:h-8 fill-current" aria-hidden="true" />
+                    <Pause className="w-5 h-5 sm:w-7 sm:h-7 fill-current" aria-hidden="true" />
                   </button>
                 </div>
               )}
@@ -550,7 +565,15 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
                 </div>
               )}
 
-              {/* Overlay Controls Bar */}
+              {/* Bottom Gradient Scrim (pointer-events-none so it NEVER blocks taps on the center Play/Pause button) */}
+              <div
+                className={`pointer-events-none absolute inset-x-0 bottom-0 h-24 sm:h-32 z-[15] bg-gradient-to-t from-black/90 via-black/50 to-transparent transition-opacity duration-300 ${
+                  controlsVisible ? 'opacity-100' : 'opacity-0'
+                }`}
+                aria-hidden="true"
+              />
+
+              {/* Compact Interactive Controls Bar (tight padding so it never overlaps the center Play/Pause button) */}
               <div
                 onClick={(e) => e.stopPropagation()}
                 onPointerEnter={(e) => {
@@ -566,7 +589,7 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
                     scheduleHideOverlay(2500);
                   }
                 }}
-                className={`absolute inset-x-0 bottom-0 z-20 pt-14 pb-3 px-3 sm:px-5 bg-gradient-to-t from-black/90 via-black/55 to-transparent transition-all duration-300 ${
+                className={`absolute inset-x-0 bottom-0 z-20 pt-2 pb-2.5 sm:pb-3 px-3 sm:px-5 transition-all duration-300 ${
                   controlsVisible
                     ? 'opacity-100 translate-y-0 pointer-events-auto'
                     : 'opacity-0 translate-y-2 pointer-events-none'
@@ -692,7 +715,9 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
                         <div
                           role="listbox"
                           aria-label="Video tillari"
-                          className="absolute right-0 bottom-full mb-2 w-40 max-h-48 sm:max-h-56 overflow-y-auto p-1 rounded-xl bg-[#14180F]/95 backdrop-blur-md border border-white/15 shadow-2xl z-30"
+                          className={`${
+                            isFullscreen ? 'block' : 'hidden sm:block'
+                          } absolute right-0 bottom-full mb-2 w-40 max-h-56 overflow-y-auto p-1 rounded-xl bg-[#14180F]/95 backdrop-blur-md border border-white/15 shadow-2xl z-30`}
                         >
                           {VIDEO_LANGUAGES.map((lang) => {
                             const isActive = lang.code === selectedLangCode;
@@ -706,13 +731,14 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
                                   blurOnMouseClick(e);
                                   handleSelectLanguage(lang.code);
                                 }}
-                                className={`w-full text-left px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                                className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer flex items-center gap-2 ${
                                   isActive
                                     ? 'bg-accent text-accent-foreground font-bold'
                                     : 'text-white/90 hover:bg-white/10'
                                 }`}
                               >
-                                {lang.label}
+                                <FlagIcon code={lang.code} className="w-4 h-4 shrink-0" />
+                                <span className="truncate">{lang.label}</span>
                               </button>
                             );
                           })}
@@ -729,19 +755,21 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
                           setIsSpeedOpen((prev) => !prev);
                           setIsLangOpen(false);
                         }}
-                        className="px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/15 text-xs font-bold text-white backdrop-blur-sm transition-colors cursor-pointer focus-ring"
+                        className="px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/15 text-xs font-bold font-timer tabular-nums text-white backdrop-blur-sm transition-colors cursor-pointer focus-ring"
                         aria-expanded={isSpeedOpen}
                         aria-haspopup="listbox"
                         title="Ijro tezligi"
                       >
-                        {playbackSpeed}x
+                        {formatSpeed(playbackSpeed)}
                       </button>
 
                       {isSpeedOpen && (
                         <div
                           role="listbox"
                           aria-label="Ijro tezligi"
-                          className="absolute right-0 bottom-full mb-2 w-24 p-1 rounded-xl bg-[#14180F]/95 backdrop-blur-md border border-white/15 shadow-2xl z-30"
+                          className={`${
+                            isFullscreen ? 'block' : 'hidden sm:block'
+                          } absolute right-0 bottom-full mb-2 w-24 p-1 rounded-xl bg-[#14180F]/95 backdrop-blur-md border border-white/15 shadow-2xl z-30`}
                         >
                           {PLAYBACK_SPEEDS.map((speed) => {
                             const isActive = speed === playbackSpeed;
@@ -792,6 +820,191 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
               </div>
             </div>
           </motion.div>
+
+          {/* Mobile Bottom Sheet for Language & Playback Speed (never clipped by 16:9 video frame) */}
+          <AnimatePresence>
+            {!isFullscreen && (isLangOpen || isSpeedOpen) && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.18 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setIsLangOpen(false);
+                  setIsSpeedOpen(false);
+                }}
+                className="sm:hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex items-end"
+              >
+                <motion.div
+                  ref={mobileSheetRef}
+                  initial={{ y: '100%' }}
+                  animate={{ y: 0 }}
+                  exit={{ y: '100%' }}
+                  transition={{ type: 'spring', damping: 32, stiffness: 360, mass: 0.9 }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="w-full rounded-t-[26px] bg-[#161B11] border-t border-white/15 text-white shadow-2xl px-4 pt-3 pb-[calc(1.25rem+env(safe-area-inset-bottom))] space-y-4"
+                >
+                  {/* Handle */}
+                  <div className="flex justify-center" aria-hidden="true">
+                    <span className="w-10 h-1 rounded-full bg-white/20" />
+                  </div>
+
+                  {/* Sheet Header */}
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2">
+                      {isLangOpen ? (
+                        <Languages className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
+                      ) : (
+                        <Gauge className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
+                      )}
+                      <h4 className="text-sm font-extrabold text-white">
+                        {isLangOpen ? 'Video tilini tanlash' : 'Ijro tezligi'}
+                      </h4>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsLangOpen(false);
+                        setIsSpeedOpen(false);
+                      }}
+                      aria-label={t('section.close', 'Yopish')}
+                      className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+                    >
+                      <X className="w-4 h-4" aria-hidden="true" />
+                    </button>
+                  </div>
+
+                  {/* Options: 2-Col Flag Language Grid OR Interactive Draggable Speed Slider */}
+                  {isLangOpen ? (
+                    <div
+                      role="listbox"
+                      aria-label="Video tillari"
+                      className="grid grid-cols-2 gap-2 max-h-[55svh] overflow-y-auto"
+                    >
+                      {VIDEO_LANGUAGES.map((lang) => {
+                        const isActive = lang.code === selectedLangCode;
+                        return (
+                          <button
+                            key={lang.code}
+                            type="button"
+                            role="option"
+                            aria-selected={isActive}
+                            onClick={() => handleSelectLanguage(lang.code)}
+                            className={`px-3 py-2.5 rounded-xl text-left text-xs font-bold transition-colors cursor-pointer min-h-[44px] flex items-center justify-between gap-2 ${
+                              isActive
+                                ? 'bg-accent text-accent-foreground'
+                                : 'bg-white/[0.07] hover:bg-white/[0.13] text-white/90'
+                            }`}
+                          >
+                            <span className="inline-flex items-center gap-2 min-w-0">
+                              <FlagIcon code={lang.code} className="w-5 h-5 shrink-0" />
+                              <span className="truncate">{lang.label}</span>
+                            </span>
+                            <span
+                              className={`text-[10px] uppercase font-timer shrink-0 ${
+                                isActive ? 'text-accent-foreground/75' : 'text-white/45'
+                              }`}
+                            >
+                              {lang.code}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <div className="space-y-4 pt-1 pb-1">
+                      {/* Live Speed Readout */}
+                      <div className="text-center space-y-0.5">
+                        <div className="font-timer text-3xl font-black text-accent tabular-nums leading-none">
+                          {formatSpeed(playbackSpeed)}
+                        </div>
+                        <div className="text-[11px] font-medium text-white/60">
+                          {playbackSpeed === 1
+                            ? 'Oddiy tezlik'
+                            : playbackSpeed < 1
+                              ? 'Sekinlashtirilgan'
+                              : 'Tezlashtirilgan'}
+                        </div>
+                      </div>
+
+                      {/* Draggable Speed Slider with - / + Step Controls */}
+                      <div className="flex items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setPlaybackSpeed((prev) =>
+                              Math.max(0.5, Number((prev - 0.1).toFixed(2)))
+                            )
+                          }
+                          disabled={playbackSpeed <= 0.5}
+                          aria-label="Tezlikni kamaytirish"
+                          className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 disabled:opacity-35 text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                        >
+                          <Minus className="w-4 h-4" aria-hidden="true" />
+                        </button>
+
+                        <div className="relative flex-1 flex items-center py-2">
+                          <input
+                            type="range"
+                            min={0.5}
+                            max={2}
+                            step={0.05}
+                            value={playbackSpeed}
+                            onChange={(e) => setPlaybackSpeed(Number(e.target.value))}
+                            aria-label="Ijro tezligini surib tanlash"
+                            style={{
+                              background: `linear-gradient(to right, var(--accent) ${
+                                ((playbackSpeed - 0.5) / 1.5) * 100
+                              }%, rgba(255, 255, 255, 0.22) ${
+                                ((playbackSpeed - 0.5) / 1.5) * 100
+                              }%)`,
+                            }}
+                            className="video-range w-full h-1.5"
+                          />
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setPlaybackSpeed((prev) =>
+                              Math.min(2, Number((prev + 0.1).toFixed(2)))
+                            )
+                          }
+                          disabled={playbackSpeed >= 2}
+                          aria-label="Tezlikni oshirish"
+                          className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 disabled:opacity-35 text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                        >
+                          <Plus className="w-4 h-4" aria-hidden="true" />
+                        </button>
+                      </div>
+
+                      {/* Quick Preset Speed Chips */}
+                      <div className="grid grid-cols-5 gap-1.5">
+                        {SPEED_PRESETS_MOBILE.map((speed) => {
+                          const isActive = Math.abs(speed - playbackSpeed) < 0.01;
+                          return (
+                            <button
+                              key={speed}
+                              type="button"
+                              onClick={() => setPlaybackSpeed(speed)}
+                              className={`py-2 rounded-xl text-center text-xs font-bold font-timer transition-colors cursor-pointer ${
+                                isActive
+                                  ? 'bg-accent text-accent-foreground'
+                                  : 'bg-white/[0.07] hover:bg-white/[0.14] text-white/80'
+                              }`}
+                            >
+                              {speed}x
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </motion.div>
       )}
     </AnimatePresence>,
