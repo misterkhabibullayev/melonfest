@@ -35,7 +35,31 @@ const VIDEO_LANGUAGES = [
 ];
 
 const PLAYBACK_SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2];
-const SPEED_PRESETS_MOBILE = [0.5, 1, 1.25, 1.5, 2];
+const SPEED_PRESETS_MOBILE = [
+  { value: 0.5, label: '0.5x' },
+  { value: 0.75, label: '0.75x' },
+  { value: 1, label: '1x' },
+  { value: 1.5, label: '1.5x' },
+  { value: 2, label: '2.0x' },
+];
+
+// Symmetric slider mapping so 1x sits dead-center (50%), with 0.5x/0.75x on left and 1.5x/2.0x on right
+const speedToSlider = (speed) => {
+  const clamped = Math.max(0.5, Math.min(2, Number(speed) || 1));
+  if (clamped <= 1) {
+    return ((clamped - 0.5) / 0.5) * 50;
+  }
+  return 50 + ((clamped - 1) / 1) * 50;
+};
+
+const sliderToSpeed = (pos) => {
+  const clamped = Math.max(0, Math.min(100, Number(pos) || 50));
+  const raw =
+    clamped <= 50
+      ? 0.5 + (clamped / 50) * 0.5
+      : 1 + ((clamped - 50) / 50) * 1;
+  return Number(raw.toFixed(2));
+};
 
 const formatSpeed = (val) => {
   const num = Number(val);
@@ -947,18 +971,16 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
                         <div className="relative flex-1 flex items-center py-2">
                           <input
                             type="range"
-                            min={0.5}
-                            max={2}
-                            step={0.05}
-                            value={playbackSpeed}
-                            onChange={(e) => setPlaybackSpeed(Number(e.target.value))}
+                            min={0}
+                            max={100}
+                            step={2.5}
+                            value={speedToSlider(playbackSpeed)}
+                            onChange={(e) => setPlaybackSpeed(sliderToSpeed(e.target.value))}
                             aria-label="Ijro tezligini surib tanlash"
                             style={{
-                              background: `linear-gradient(to right, var(--accent) ${
-                                ((playbackSpeed - 0.5) / 1.5) * 100
-                              }%, rgba(255, 255, 255, 0.22) ${
-                                ((playbackSpeed - 0.5) / 1.5) * 100
-                              }%)`,
+                              background: `linear-gradient(to right, var(--accent) ${speedToSlider(
+                                playbackSpeed
+                              )}%, rgba(255, 255, 255, 0.22) ${speedToSlider(playbackSpeed)}%)`,
                             }}
                             className="video-range w-full h-1.5"
                           />
@@ -979,22 +1001,22 @@ export const VideoPlayerModal = ({ isOpen, onClose }) => {
                         </button>
                       </div>
 
-                      {/* Quick Preset Speed Chips */}
+                      {/* Quick Preset Speed Chips (0.5x | 0.75x | 1x | 1.5x | 2.0x) */}
                       <div className="grid grid-cols-5 gap-1.5">
-                        {SPEED_PRESETS_MOBILE.map((speed) => {
-                          const isActive = Math.abs(speed - playbackSpeed) < 0.01;
+                        {SPEED_PRESETS_MOBILE.map((preset) => {
+                          const isActive = Math.abs(preset.value - playbackSpeed) < 0.01;
                           return (
                             <button
-                              key={speed}
+                              key={preset.value}
                               type="button"
-                              onClick={() => setPlaybackSpeed(speed)}
+                              onClick={() => setPlaybackSpeed(preset.value)}
                               className={`py-2 rounded-xl text-center text-xs font-bold font-timer transition-colors cursor-pointer ${
                                 isActive
                                   ? 'bg-accent text-accent-foreground'
                                   : 'bg-white/[0.07] hover:bg-white/[0.14] text-white/80'
                               }`}
                             >
-                              {speed}x
+                              {preset.label}
                             </button>
                           );
                         })}
