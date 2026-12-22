@@ -192,13 +192,13 @@ export const CursorOrnamentSpotlight = () => {
 
   return (
     <>
-      {/* Layer 1: Unified Golden Ambient Cursor Glow (Light & Dark modes) */}
+      {/* Layer 1: Unified Golden Ambient Cursor Glow (sits at z-0 behind Header, Cards & Text) */}
       <div
         ref={glowLayerRef}
-        className="pointer-events-none fixed inset-0 z-[35] opacity-0 transition-opacity duration-500"
+        className="pointer-events-none fixed inset-0 z-0 opacity-0 transition-opacity duration-500"
         style={{
           background:
-            'radial-gradient(210px circle at var(--cursor-x, -999px) var(--cursor-y, -999px), var(--cursor-spotlight-inner) 0%, var(--cursor-spotlight-mid) 44%, transparent 74%)',
+            'radial-gradient(145px circle at var(--cursor-x, -999px) var(--cursor-y, -999px), var(--cursor-spotlight-inner) 0%, var(--cursor-spotlight-mid) 40%, transparent 72%)',
         }}
         aria-hidden="true"
       />

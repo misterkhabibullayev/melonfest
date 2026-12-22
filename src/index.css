@@ -68,8 +68,8 @@
 /* Unified Golden Cursor Glow (identical warm golden tone in both Light & Dark modes) */
 :root,
 .dark {
-  --cursor-spotlight-inner: rgba(242, 193, 78, 0.20);
-  --cursor-spotlight-mid: rgba(217, 147, 30, 0.08);
+  --cursor-spotlight-inner: rgba(242, 193, 78, 0.22);
+  --cursor-spotlight-mid: rgba(217, 147, 30, 0.09);
 }
 
 /* Custom Qovun Sayli Cursor (desktop fine-pointer only, preserves native I-beam on text fields) */

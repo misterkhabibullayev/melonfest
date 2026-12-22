@@ -8,7 +8,6 @@ import {
   MapPin,
   Clock,
   Compass,
-  ArrowUp,
 } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 import { KhivaTilePattern } from './DecorativePattern';
@@ -412,47 +411,33 @@ export const Footer = () => {
             © {currentYear} {siteConfig.title}. {t('footer.all_rights_reserved', 'All Rights Reserved')}.
           </div>
 
-          {/* Center: Developer Logo + Localized Credit */}
-          <div className="inline-flex flex-wrap items-center justify-center gap-2 text-xs text-muted dark:text-[#A9B296]">
+          {/* Right: Developer Logo + Localized Credit */}
+          <div className="inline-flex flex-wrap items-center justify-center md:justify-end gap-2 text-xs text-muted dark:text-[#A9B296]">
             {devPrefix && <span className="font-medium">{devPrefix}</span>}
             <a
               href="https://limon.uz"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Limon.uz"
-              className="inline-flex items-center rounded-md focus-ring"
+              className="inline-flex items-center px-2.5 py-1 rounded-xl bg-white/25 hover:bg-white/40 dark:bg-white/[0.06] dark:hover:bg-white/10 transition-colors focus-ring"
             >
               {/* Light mode: yellow icon + crisp black text */}
               <img
                 src="/media/logo/limon-dark-text.webp"
                 alt="Limon.uz"
                 loading="lazy"
-                className="h-7 sm:h-8 w-auto object-contain block dark:hidden"
+                className="h-6 sm:h-7 w-auto object-contain block dark:hidden"
               />
               {/* Dark mode: yellow icon + crisp white text */}
               <img
                 src="/media/logo/limon.webp"
                 alt="Limon.uz"
                 loading="lazy"
-                className="h-7 sm:h-8 w-auto object-contain hidden dark:block"
+                className="h-6 sm:h-7 w-auto object-contain hidden dark:block"
               />
             </a>
             {devSuffix && <span className="font-medium">{devSuffix}</span>}
           </div>
-
-          <button
-            type="button"
-            onClick={scrollToTop}
-            className="group inline-flex items-center gap-2 px-4 py-2 rounded-full bg-card/85 hover:bg-accent dark:bg-white/[0.06] dark:hover:bg-[#F2C14E] border border-[#DFCFA0] hover:border-accent dark:border-white/12 dark:hover:border-[#F2C14E] text-xs font-bold text-content hover:text-accent-foreground dark:text-[#E8ECD6] dark:hover:text-[#14180F] transition-all duration-200 cursor-pointer shadow-xs focus-ring"
-            title={t('footer.scroll_to_top', 'Scroll to top')}
-            aria-label={t('footer.scroll_to_top', 'Scroll to top')}
-          >
-            <span>{t('footer.back_to_top', 'Back to top')}</span>
-            <ArrowUp
-              className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-y-0.5"
-              aria-hidden="true"
-            />
-          </button>
         </div>
       </div>
     </footer>
