@@ -114,6 +114,8 @@ export const SiteSearchModal = ({
 
   const inputRef = useRef(null);
   const listRef = useRef(null);
+  const scrollContainerRef = useRef(null);
+  const isKeyboardNavRef = useRef(false);
 
   // Sync cached news when language switches
   useEffect(() => {
@@ -218,21 +220,47 @@ export const SiteSearchModal = ({
     [searchDocs, query]
   );
 
-  const rawSuggestions = t('search.suggestions', { returnObjects: true });
-  const suggestions = Array.isArray(rawSuggestions) ? rawSuggestions : [];
-
   useEffect(() => {
     setActiveIndex(0);
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollTop = 0;
+    }
   }, [query, results.length]);
+
+  const scrollItemIntoViewSmoothly = useCallback((nextIdx) => {
+    const container = scrollContainerRef.current;
+    const item = listRef.current?.children[nextIdx];
+    if (!container || !item) return;
+
+    const containerRect = container.getBoundingClientRect();
+    const itemRect = item.getBoundingClientRect();
+    const padding = 12;
+
+    if (itemRect.bottom > containerRect.bottom - padding) {
+      const delta = itemRect.bottom - (containerRect.bottom - padding);
+      container.scrollTo({
+        top: container.scrollTop + delta,
+        behavior: 'smooth',
+      });
+    } else if (itemRect.top < containerRect.top + padding) {
+      const delta = itemRect.top - (containerRect.top + padding);
+      container.scrollTo({
+        top: Math.max(0, container.scrollTop + delta),
+        behavior: 'smooth',
+      });
+    }
+  }, []);
 
   const handleClose = useCallback(() => {
     setIsOpen(false);
+    setQuery('');
   }, [setIsOpen]);
 
   const handleSelectResult = useCallback(
     (item) => {
       if (!item?.to) return;
       setIsOpen(false);
+      setQuery('');
       navigate(item.to);
     },
     [navigate, setIsOpen]
@@ -242,16 +270,18 @@ export const SiteSearchModal = ({
     if (!results.length) return;
     if (e.key === 'ArrowDown') {
       e.preventDefault();
+      isKeyboardNavRef.current = true;
       setActiveIndex((prev) => {
         const next = (prev + 1) % results.length;
-        listRef.current?.children[next]?.scrollIntoView({ block: 'nearest' });
+        requestAnimationFrame(() => scrollItemIntoViewSmoothly(next));
         return next;
       });
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
+      isKeyboardNavRef.current = true;
       setActiveIndex((prev) => {
         const next = (prev - 1 + results.length) % results.length;
-        listRef.current?.children[next]?.scrollIntoView({ block: 'nearest' });
+        requestAnimationFrame(() => scrollItemIntoViewSmoothly(next));
         return next;
       });
     } else if (e.key === 'Enter') {
@@ -308,8 +338,12 @@ export const SiteSearchModal = ({
                   onClick={(e) => e.stopPropagation()}
                   className="w-full max-w-2xl rounded-3xl bg-card shadow-[0_24px_70px_-14px_rgba(0,0,0,0.45)] overflow-hidden flex flex-col max-h-[80vh]"
                 >
-                  {/* Search Input Header */}
-                  <div className="flex items-center gap-3 px-4 sm:px-5 py-3.5 sm:py-4 border-b border-border/80">
+                  {/* Search Input Header (compact Spotlight bar when empty; expands downward on typing) */}
+                  <div
+                    className={`flex items-center gap-3 px-4 sm:px-5 py-3.5 sm:py-4 ${
+                      hasQuery ? 'border-b border-border/80' : ''
+                    }`}
+                  >
                     <Search
                       className="w-5 h-5 text-primary dark:text-accent shrink-0"
                       aria-hidden="true"
@@ -338,9 +372,9 @@ export const SiteSearchModal = ({
                         }}
                         title={t('search.clear', 'Tozalash')}
                         aria-label={t('search.clear', 'Tozalash')}
-                        className="p-1.5 rounded-lg text-muted hover:text-content hover:bg-body transition-colors cursor-pointer focus-ring shrink-0"
+                        className="px-2.5 py-1 rounded-lg text-xs font-semibold text-muted hover:text-content hover:bg-body transition-colors cursor-pointer focus-ring shrink-0"
                       >
-                        <X className="w-4 h-4" aria-hidden="true" />
+                        {t('search.clear', 'Tozalash')}
                       </button>
                     )}
 
@@ -349,204 +383,166 @@ export const SiteSearchModal = ({
                       onClick={handleClose}
                       title={t('search.close', 'Yopish')}
                       aria-label={t('search.close', 'Yopish')}
-                      className="px-2.5 py-1 rounded-lg bg-body text-muted hover:text-content text-[11px] font-bold transition-colors cursor-pointer focus-ring shrink-0"
+                      className="w-8 h-8 rounded-full bg-transparent hover:bg-primary/10 text-muted hover:text-content flex items-center justify-center transition-colors cursor-pointer focus-ring shrink-0"
                     >
-                      ESC
+                      <X className="w-4 h-4 stroke-[2.2]" aria-hidden="true" />
                     </button>
                   </div>
 
-                  {/* Results / Empty Prompt Area */}
-                  <div className="flex-1 overflow-y-auto px-3 sm:px-4 py-3 sm:py-4">
-                    {!hasQuery ? (
-                      <div className="px-2 py-5 sm:py-6 text-center space-y-5">
-                        <div className="space-y-1.5 max-w-md mx-auto">
-                          <h3 className="text-base sm:text-lg font-extrabold text-content">
-                            {t('search.empty_title', 'Nimani qidiryapsiz?')}
-                          </h3>
-                          <p className="text-xs sm:text-sm text-muted leading-relaxed">
-                            {t(
-                              'search.empty_desc',
-                              "Biror so'z yozing — saytning qaysi sahifasi va bo'limida ishlatilganini darhol ko'rsatamiz."
-                            )}
-                          </p>
-                        </div>
-
-                        {suggestions.length > 0 && (
-                          <div className="space-y-2.5">
-                            <span className="text-[11px] font-bold uppercase tracking-wider text-muted block">
-                              {t('search.suggestions_label', 'Tezkor qidirish')}
-                            </span>
-                            <div className="flex flex-wrap items-center justify-center gap-2">
-                              {suggestions.map((word) => (
-                                <button
-                                  key={word}
-                                  type="button"
-                                  onClick={() => {
-                                    setQuery(word);
-                                    inputRef.current?.focus();
-                                  }}
-                                  className="px-3.5 py-1.5 rounded-full bg-[#F3F5EE] hover:bg-accent/20 dark:bg-white/[0.06] dark:hover:bg-accent/20 text-xs font-bold text-content transition-colors cursor-pointer focus-ring"
-                                >
-                                  {word}
-                                </button>
-                              ))}
+                  {/* Expandable Results Area — appears smoothly only after user types a query */}
+                  <AnimatePresence initial={false}>
+                    {hasQuery && (
+                      <motion.div
+                        key="search-results-drawer"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                        className="flex flex-col min-h-0 overflow-hidden"
+                      >
+                        <div
+                          ref={scrollContainerRef}
+                          onMouseMove={() => {
+                            isKeyboardNavRef.current = false;
+                          }}
+                          className="flex-1 overflow-y-auto px-3 sm:px-4 py-3 sm:py-4 scroll-smooth"
+                        >
+                          {results.length === 0 ? (
+                            <div className="px-4 py-10 text-center space-y-2">
+                              <div className="w-12 h-12 rounded-2xl bg-body text-muted mx-auto flex items-center justify-center mb-3">
+                                <Search className="w-5 h-5" aria-hidden="true" />
+                              </div>
+                              <h3 className="text-base font-extrabold text-content">
+                                {t('search.no_results_title', 'Hech narsa topilmadi')}
+                              </h3>
+                              <p className="text-xs sm:text-sm text-muted max-w-sm mx-auto leading-relaxed">
+                                {t('search.no_results_desc', {
+                                  query: query.trim(),
+                                  defaultValue: `“${query.trim()}” so'zi sayt sahifalarida uchramadi.`,
+                                })}
+                              </p>
+                              {loadingNews && (
+                                <div className="inline-flex items-center gap-2 pt-2 text-xs text-muted">
+                                  <Loader2 className="w-3.5 h-3.5 animate-spin text-primary dark:text-accent" />
+                                  <span>{t('search.loading_news', 'Yangiliklar ham qidirilmoqda...')}</span>
+                                </div>
+                              )}
                             </div>
-                          </div>
-                        )}
-                      </div>
-                    ) : results.length === 0 ? (
-                      <div className="px-4 py-10 text-center space-y-2">
-                        <div className="w-12 h-12 rounded-2xl bg-body text-muted mx-auto flex items-center justify-center mb-3">
-                          <Search className="w-5 h-5" aria-hidden="true" />
-                        </div>
-                        <h3 className="text-base font-extrabold text-content">
-                          {t('search.no_results_title', 'Hech narsa topilmadi')}
-                        </h3>
-                        <p className="text-xs sm:text-sm text-muted max-w-sm mx-auto leading-relaxed">
-                          {t('search.no_results_desc', {
-                            query: query.trim(),
-                            defaultValue: `“${query.trim()}” so'zi sayt sahifalarida uchramadi.`,
-                          })}
-                        </p>
-                        {loadingNews && (
-                          <div className="inline-flex items-center gap-2 pt-2 text-xs text-muted">
-                            <Loader2 className="w-3.5 h-3.5 animate-spin text-primary dark:text-accent" />
-                            <span>{t('search.loading_news', 'Yangiliklar ham qidirilmoqda...')}</span>
-                          </div>
-                        )}
-                      </div>
-                    ) : (
-                      <div className="space-y-3">
-                        {/* Match Statistics Row */}
-                        <div className="flex flex-wrap items-center justify-between gap-2 px-2 text-xs">
-                          <div className="flex items-center gap-2">
-                            <span className="font-bold text-content">
-                              {t('search.results_summary', {
-                                count: results.length,
-                                defaultValue: `${results.length} ta joyda topildi`,
-                              })}
-                            </span>
-                            <span className="text-muted">•</span>
-                            <span className="text-muted font-medium">
-                              {t('search.total_occurrences', {
-                                count: totalOccurrences,
-                                defaultValue: `Jami ${totalOccurrences} marta uchradi`,
-                              })}
-                            </span>
-                          </div>
-                          {loadingNews && (
-                            <span className="inline-flex items-center gap-1.5 text-[11px] text-muted">
-                              <Loader2 className="w-3 h-3 animate-spin text-primary dark:text-accent" />
-                              <span>{t('search.loading_news', 'Yangiliklar...')}</span>
-                            </span>
+                          ) : (
+                            <div className="space-y-3">
+                              {/* Match Statistics Row */}
+                              <div className="flex flex-wrap items-center justify-between gap-2 px-2 text-xs">
+                                <div className="flex items-center gap-2">
+                                  <span className="font-bold text-content">
+                                    {t('search.results_summary', {
+                                      count: results.length,
+                                      defaultValue: `${results.length} ta joyda topildi`,
+                                    })}
+                                  </span>
+                                  <span className="text-muted">•</span>
+                                  <span className="text-muted font-medium">
+                                    {t('search.total_occurrences', {
+                                      count: totalOccurrences,
+                                      defaultValue: `Jami ${totalOccurrences} marta uchradi`,
+                                    })}
+                                  </span>
+                                </div>
+                                {loadingNews && (
+                                  <span className="inline-flex items-center gap-1.5 text-[11px] text-muted">
+                                    <Loader2 className="w-3 h-3 animate-spin text-primary dark:text-accent" />
+                                    <span>{t('search.loading_news', 'Yangiliklar...')}</span>
+                                  </span>
+                                )}
+                              </div>
+
+                              {/* Matched Locations List */}
+                              <div ref={listRef} className="space-y-1.5" role="listbox">
+                                {results.map((item, idx) => {
+                                  const Icon = CATEGORY_ICONS[item.category] || FileText;
+                                  const isActive = idx === activeIndex;
+                                  return (
+                                    <button
+                                      key={item.id}
+                                      type="button"
+                                      role="option"
+                                      aria-selected={isActive}
+                                      onMouseEnter={() => {
+                                        if (!isKeyboardNavRef.current) {
+                                          setActiveIndex(idx);
+                                        }
+                                      }}
+                                      onClick={() => handleSelectResult(item)}
+                                      className={`w-full text-left rounded-2xl px-3.5 py-3 transition-all cursor-pointer focus-ring flex items-start gap-3 ${
+                                        isActive
+                                          ? 'bg-[#F3F5EE] dark:bg-white/[0.08]'
+                                          : 'hover:bg-[#F6F7F3] dark:hover:bg-white/[0.05]'
+                                      }`}
+                                    >
+                                      <span
+                                        className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
+                                          isActive
+                                            ? 'bg-accent text-accent-foreground'
+                                            : 'bg-transparent text-primary dark:text-accent'
+                                        }`}
+                                      >
+                                        <Icon className="w-4 h-4 stroke-[2]" aria-hidden="true" />
+                                      </span>
+
+                                      <div className="flex-1 min-w-0 space-y-1">
+                                        {/* Page -> Section Breadcrumb + Occurrence Count */}
+                                        <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                                          <span className="font-bold text-primary dark:text-accent">
+                                            {item.page}
+                                          </span>
+                                          <span className="text-muted/60">→</span>
+                                          <span className="font-semibold text-muted">
+                                            {item.section}
+                                          </span>
+                                          {item.meta && (
+                                            <>
+                                              <span className="text-muted/50">•</span>
+                                              <span className="text-muted/80">{item.meta}</span>
+                                            </>
+                                          )}
+                                          <span className="ml-auto inline-flex items-center px-2 py-0.5 rounded-full bg-accent/15 text-[#9E6A0A] dark:text-accent text-[10px] font-bold">
+                                            {t('search.matches_badge', {
+                                              count: item.matchCount,
+                                              defaultValue: `${item.matchCount} marta`,
+                                            })}
+                                          </span>
+                                        </div>
+
+                                        {/* Highlighted Title */}
+                                        <div className="text-sm font-extrabold text-content leading-snug line-clamp-1">
+                                          <HighlightedText text={item.title} query={query} />
+                                        </div>
+
+                                        {/* Highlighted Context Snippet */}
+                                        {item.snippet && (
+                                          <p className="text-xs text-muted leading-relaxed line-clamp-2">
+                                            <HighlightedText text={item.snippet} query={query} />
+                                          </p>
+                                        )}
+                                      </div>
+
+                                      <ArrowUpRight
+                                        className={`w-4 h-4 shrink-0 mt-1 transition-all ${
+                                          isActive
+                                            ? 'text-primary dark:text-accent translate-x-0.5 -translate-y-0.5'
+                                            : 'text-muted/40'
+                                        }`}
+                                        aria-hidden="true"
+                                      />
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            </div>
                           )}
                         </div>
-
-                        {/* Matched Locations List */}
-                        <div ref={listRef} className="space-y-1.5" role="listbox">
-                          {results.map((item, idx) => {
-                            const Icon = CATEGORY_ICONS[item.category] || FileText;
-                            const isActive = idx === activeIndex;
-                            return (
-                              <button
-                                key={item.id}
-                                type="button"
-                                role="option"
-                                aria-selected={isActive}
-                                onMouseEnter={() => setActiveIndex(idx)}
-                                onClick={() => handleSelectResult(item)}
-                                className={`w-full text-left rounded-2xl px-3.5 py-3 transition-all cursor-pointer focus-ring flex items-start gap-3 ${
-                                  isActive
-                                    ? 'bg-[#F3F5EE] dark:bg-white/[0.08]'
-                                    : 'hover:bg-[#F6F7F3] dark:hover:bg-white/[0.05]'
-                                }`}
-                              >
-                                <span
-                                  className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
-                                    isActive
-                                      ? 'bg-accent text-accent-foreground'
-                                      : 'bg-body text-primary dark:text-accent'
-                                  }`}
-                                >
-                                  <Icon className="w-4 h-4 stroke-[2]" aria-hidden="true" />
-                                </span>
-
-                                <div className="flex-1 min-w-0 space-y-1">
-                                  {/* Page -> Section Breadcrumb + Occurrence Count */}
-                                  <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                                    <span className="font-bold text-primary dark:text-accent">
-                                      {item.page}
-                                    </span>
-                                    <span className="text-muted/60">→</span>
-                                    <span className="font-semibold text-muted">
-                                      {item.section}
-                                    </span>
-                                    {item.meta && (
-                                      <>
-                                        <span className="text-muted/50">•</span>
-                                        <span className="text-muted/80">{item.meta}</span>
-                                      </>
-                                    )}
-                                    <span className="ml-auto inline-flex items-center px-2 py-0.5 rounded-full bg-accent/15 text-[#9E6A0A] dark:text-accent text-[10px] font-bold">
-                                      {t('search.matches_badge', {
-                                        count: item.matchCount,
-                                        defaultValue: `${item.matchCount} marta`,
-                                      })}
-                                    </span>
-                                  </div>
-
-                                  {/* Highlighted Title */}
-                                  <div className="text-sm font-extrabold text-content leading-snug line-clamp-1">
-                                    <HighlightedText text={item.title} query={query} />
-                                  </div>
-
-                                  {/* Highlighted Context Snippet */}
-                                  {item.snippet && (
-                                    <p className="text-xs text-muted leading-relaxed line-clamp-2">
-                                      <HighlightedText text={item.snippet} query={query} />
-                                    </p>
-                                  )}
-                                </div>
-
-                                <ArrowUpRight
-                                  className={`w-4 h-4 shrink-0 mt-1 transition-all ${
-                                    isActive
-                                      ? 'text-primary dark:text-accent translate-x-0.5 -translate-y-0.5'
-                                      : 'text-muted/40'
-                                  }`}
-                                  aria-hidden="true"
-                                />
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
+                      </motion.div>
                     )}
-                  </div>
-
-                  {/* Subtle Keyboard Hints Footer (Desktop) */}
-                  <div className="hidden sm:flex items-center justify-between px-5 py-2.5 border-t border-border/70 bg-body/50 text-[11px] text-muted">
-                    <div className="flex items-center gap-4">
-                      <span className="inline-flex items-center gap-1.5">
-                        <kbd className="px-1.5 py-0.5 rounded bg-card text-content font-bold text-[10px] shadow-xs">
-                          ↑↓
-                        </kbd>
-                        <span>{t('search.hint_navigate', 'Tanlash')}</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <kbd className="px-1.5 py-0.5 rounded bg-card text-content font-bold text-[10px] shadow-xs">
-                          Enter
-                        </kbd>
-                        <span>{t('search.hint_open', 'Ochish')}</span>
-                      </span>
-                    </div>
-                    <span className="inline-flex items-center gap-1.5">
-                      <kbd className="px-1.5 py-0.5 rounded bg-card text-content font-bold text-[10px] shadow-xs">
-                        Esc
-                      </kbd>
-                      <span>{t('search.hint_close', 'Yopish')}</span>
-                    </span>
-                  </div>
+                  </AnimatePresence>
                 </motion.div>
               </motion.div>
             )}
