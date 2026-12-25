@@ -5,25 +5,12 @@
     <link rel="icon" type="image/png" href="/media/logo.png" />
     <link rel="shortcut icon" href="/media/logo.png" type="image/x-icon" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#FFF9E6" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#14180F" media="(prefers-color-scheme: dark)" />
-    <style>
-      html {
-        background-color: #FFF9E6;
-      }
-      html.dark {
-        background-color: #14180F;
-      }
-      body {
-        margin: 0;
-        background-color: inherit;
-      }
-    </style>
+    <meta name="theme-color" content="#0D4A53" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0C1719" media="(prefers-color-scheme: dark)" />
     <script>
       (function () {
         try {
-          var theme = localStorage.getItem('theme');
-          if (theme === 'dark') {
+          if (localStorage.getItem('theme') === 'dark') {
             document.documentElement.classList.add('dark');
           }
           if (localStorage.getItem('gray') === 'true') {
@@ -34,7 +21,6 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="preload" as="image" href="/media/logo.png" />
     <title>Qovun sayli — Xiva xalqaro festivali</title>
     <meta
       name="description"
@@ -47,11 +33,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Philosopher:wght@400;700&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="antialiased selection:bg-primary selection:text-primary-foreground">
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

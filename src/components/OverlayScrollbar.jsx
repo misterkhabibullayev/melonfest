@@ -1,275 +1,174 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 
-const TRACK_PADDING = 6; // px top & bottom inset
-const MIN_THUMB_HEIGHT = 36;
-const IDLE_HIDE_DELAY = 1000;
-const LERP_SPEED = 18; // Higher = snappier, lower = softer glide
+const EDGE_PADDING = 8;
+const MIN_THUMB_HEIGHT = 44;
+const IDLE_HIDE_MS = 900;
 
-/**
- * macOS-style floating overlay scrollbar with smooth damped glide:
- * - Native document scrollbar is hidden (0px layout width, zero shift on preloaders/modals)
- * - Floats directly over the page background on the right edge
- * - Uses frame-rate-independent exponential smoothing on wheel/keyboard scroll
- *   and instant 1:1 tracking during direct thumb dragging
- */
 export const OverlayScrollbar = () => {
-  const { pathname } = useLocation();
+  const [visible, setVisible] = useState(false);
+  const [scrollable, setScrollable] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const [hovered, setHovered] = useState(false);
 
   const thumbRef = useRef(null);
   const hideTimerRef = useRef(null);
-  const isHoveringRef = useRef(false);
-  const isDraggingRef = useRef(false);
-  const dragStartYRef = useRef(0);
-  const dragStartScrollTopRef = useRef(0);
-  const currentTopRef = useRef(0);
-  const targetTopRef = useRef(0);
   const rafRef = useRef(null);
-  const lastFrameRef = useRef(0);
-  const hasInitPositionRef = useRef(false);
   const metricsRef = useRef({
-    maxScroll: 0,
-    maxThumbTop: 0,
     thumbHeight: MIN_THUMB_HEIGHT,
+    maxThumbTop: 0,
+    maxScrollY: 0,
+  });
+  const dragStateRef = useRef({
+    startY: 0,
+    startScrollY: 0,
   });
 
-  const [isVisible, setIsVisible] = useState(false);
-  const [isScrollable, setIsScrollable] = useState(false);
-  const [isDragging, setIsDragging] = useState(false);
+  const updateThumbPosition = useCallback(() => {
+    const docEl = document.documentElement;
+    const viewportH = window.innerHeight;
+    const scrollH = Math.max(docEl.scrollHeight, document.body.scrollHeight);
+    const maxScrollY = Math.max(0, scrollH - viewportH);
+
+    if (maxScrollY <= 2) {
+      setScrollable(false);
+      return;
+    }
+
+    setScrollable(true);
+
+    const trackH = Math.max(0, viewportH - EDGE_PADDING * 2);
+    const proportional = (viewportH / scrollH) * trackH;
+    const thumbHeight = Math.min(
+      trackH * 0.65,
+      Math.max(MIN_THUMB_HEIGHT, Math.round(proportional))
+    );
+    const maxThumbTop = Math.max(0, trackH - thumbHeight);
+    const progress = Math.min(1, Math.max(0, window.scrollY / maxScrollY));
+    const thumbTop = EDGE_PADDING + progress * maxThumbTop;
+
+    metricsRef.current = { thumbHeight, maxThumbTop, maxScrollY };
+
+    if (thumbRef.current) {
+      thumbRef.current.style.height = `${thumbHeight}px`;
+      thumbRef.current.style.transform = `translate3d(0, ${thumbTop}px, 0)`;
+    }
+  }, []);
+
+  const scheduleHide = useCallback(() => {
+    if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+    hideTimerRef.current = setTimeout(() => {
+      setVisible(false);
+    }, IDLE_HIDE_MS);
+  }, []);
 
   useEffect(() => {
-    hasInitPositionRef.current = false;
+    updateThumbPosition();
 
-    const clearHideTimer = () => {
-      if (hideTimerRef.current) {
-        clearTimeout(hideTimerRef.current);
-        hideTimerRef.current = null;
-      }
-    };
-
-    const scheduleHide = () => {
-      clearHideTimer();
-      hideTimerRef.current = setTimeout(() => {
-        if (!isHoveringRef.current && !isDraggingRef.current) {
-          setIsVisible(false);
-        }
-      }, IDLE_HIDE_DELAY);
-    };
-
-    const applyThumbTransform = (y) => {
-      if (thumbRef.current) {
-        thumbRef.current.style.transform = `translate3d(0, ${y}px, 0)`;
-      }
-    };
-
-    const stopGlide = () => {
-      if (rafRef.current !== null) {
-        cancelAnimationFrame(rafRef.current);
-        rafRef.current = null;
-      }
-    };
-
-    const startGlide = () => {
-      if (rafRef.current !== null) return;
-      lastFrameRef.current = performance.now();
-
-      const step = (now) => {
-        const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameRef.current) / 1000));
-        lastFrameRef.current = now;
-
-        const diff = targetTopRef.current - currentTopRef.current;
-        if (Math.abs(diff) <= 0.15) {
-          currentTopRef.current = targetTopRef.current;
-          applyThumbTransform(currentTopRef.current);
-          rafRef.current = null;
-          return;
-        }
-
-        const factor = 1 - Math.exp(-LERP_SPEED * dt);
-        currentTopRef.current += diff * factor;
-        applyThumbTransform(currentTopRef.current);
-        rafRef.current = requestAnimationFrame(step);
-      };
-
-      rafRef.current = requestAnimationFrame(step);
-    };
-
-    const updateThumb = (reveal = false, immediate = false) => {
-      const docEl = document.documentElement;
-      const scrollHeight = docEl.scrollHeight;
-      const clientHeight = window.innerHeight;
-      const maxScroll = scrollHeight - clientHeight;
-      const isLocked =
-        document.body.style.overflow === 'hidden' ||
-        docEl.style.overflow === 'hidden';
-
-      if (maxScroll <= 2 || isLocked) {
-        setIsScrollable(false);
-        setIsVisible(false);
-        stopGlide();
-        return;
-      }
-
-      setIsScrollable(true);
-
-      const trackHeight = Math.max(0, clientHeight - TRACK_PADDING * 2);
-      const rawThumbHeight = (clientHeight / scrollHeight) * trackHeight;
-      const thumbHeight = Math.max(
-        MIN_THUMB_HEIGHT,
-        Math.min(trackHeight * 0.85, rawThumbHeight)
-      );
-      const maxThumbTop = Math.max(0, trackHeight - thumbHeight);
-      const scrollRatio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-      const nextTargetTop = scrollRatio * maxThumbTop;
-
-      metricsRef.current = { maxScroll, maxThumbTop, thumbHeight };
-
-      if (thumbRef.current) {
-        thumbRef.current.style.height = `${thumbHeight}px`;
-      }
-
-      targetTopRef.current = nextTargetTop;
-
-      if (immediate || isDraggingRef.current || !hasInitPositionRef.current) {
-        hasInitPositionRef.current = true;
-        stopGlide();
-        currentTopRef.current = nextTargetTop;
-        applyThumbTransform(nextTargetTop);
-      } else {
-        startGlide();
-      }
-
-      if (reveal) {
-        setIsVisible(true);
-        scheduleHide();
-      }
-    };
-
-    const handleScroll = () => updateThumb(true, false);
-    const handleResize = () => updateThumb(false, true);
-
-    // Initial calculation
-    updateThumb(false, true);
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleResize, { passive: true });
-
-    let resizeObserver;
-    if (typeof ResizeObserver !== 'undefined') {
-      resizeObserver = new ResizeObserver(() => updateThumb(false, false));
-      resizeObserver.observe(document.body);
-    }
-
-    let styleObserver;
-    if (typeof MutationObserver !== 'undefined') {
-      styleObserver = new MutationObserver(() => updateThumb(false, true));
-      styleObserver.observe(document.body, {
-        attributes: true,
-        attributeFilter: ['style'],
+    const onScroll = () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      rafRef.current = requestAnimationFrame(() => {
+        updateThumbPosition();
       });
-    }
+      setVisible(true);
+      scheduleHide();
+    };
+
+    const onResize = () => {
+      updateThumbPosition();
+    };
+
+    const ro = new ResizeObserver(() => {
+      updateThumbPosition();
+    });
+    ro.observe(document.body);
+    ro.observe(document.documentElement);
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
 
     return () => {
-      clearHideTimer();
-      stopGlide();
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleResize);
-      resizeObserver?.disconnect();
-      styleObserver?.disconnect();
+      ro.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onResize);
+      if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
-  }, [pathname]);
+  }, [updateThumbPosition, scheduleHide]);
 
-  // Direct 1:1 dragging handlers
   useEffect(() => {
-    if (!isDragging) return undefined;
+    if (!dragging) return undefined;
 
-    const handleMouseMove = (e) => {
-      const { maxScroll, maxThumbTop } = metricsRef.current;
-      if (maxThumbTop <= 0) return;
-      const deltaY = e.clientY - dragStartYRef.current;
-      const scrollDelta = (deltaY / maxThumbTop) * maxScroll;
-      const nextScroll = Math.max(
-        0,
-        Math.min(maxScroll, dragStartScrollTopRef.current + scrollDelta)
-      );
+    const onPointerMove = (e) => {
+      const { maxThumbTop, maxScrollY } = metricsRef.current;
+      if (maxThumbTop <= 0 || maxScrollY <= 0) return;
+      const deltaY = e.clientY - dragStateRef.current.startY;
+      const scrollDelta = (deltaY / maxThumbTop) * maxScrollY;
       window.scrollTo({
-        top: nextScroll,
+        top: Math.min(
+          maxScrollY,
+          Math.max(0, dragStateRef.current.startScrollY + scrollDelta)
+        ),
         behavior: 'instant',
       });
     };
 
-    const handleMouseUp = () => {
-      isDraggingRef.current = false;
-      setIsDragging(false);
-      document.body.style.userSelect = '';
-      if (!isHoveringRef.current) {
-        hideTimerRef.current = setTimeout(() => {
-          setIsVisible(false);
-        }, IDLE_HIDE_DELAY);
-      }
+    const onPointerUp = () => {
+      setDragging(false);
+      scheduleHide();
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('mouseup', handleMouseUp);
+    document.addEventListener('pointermove', onPointerMove);
+    document.addEventListener('pointerup', onPointerUp);
+    document.addEventListener('pointercancel', onPointerUp);
+
     return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('mouseup', handleMouseUp);
+      document.removeEventListener('pointermove', onPointerMove);
+      document.removeEventListener('pointerup', onPointerUp);
+      document.removeEventListener('pointercancel', onPointerUp);
     };
-  }, [isDragging]);
+  }, [dragging, scheduleHide]);
 
-  const handleTrackMouseEnter = () => {
-    if (!isScrollable) return;
-    isHoveringRef.current = true;
-    if (hideTimerRef.current) {
-      clearTimeout(hideTimerRef.current);
-      hideTimerRef.current = null;
-    }
-    setIsVisible(true);
-  };
+  if (!scrollable) return null;
 
-  const handleTrackMouseLeave = () => {
-    isHoveringRef.current = false;
-    if (!isDraggingRef.current) {
-      hideTimerRef.current = setTimeout(() => {
-        setIsVisible(false);
-      }, 450);
-    }
-  };
+  const isShown = visible || hovered || dragging;
 
-  const handleThumbMouseDown = (e) => {
+  const handlePointerDown = (e) => {
     e.preventDefault();
-    e.stopPropagation();
-    isDraggingRef.current = true;
-    dragStartYRef.current = e.clientY;
-    dragStartScrollTopRef.current = window.scrollY;
-    document.body.style.userSelect = 'none';
-    setIsDragging(true);
-    setIsVisible(true);
+    if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+    dragStateRef.current = {
+      startY: e.clientY,
+      startScrollY: window.scrollY,
+    };
+    setDragging(true);
+    setVisible(true);
   };
 
   return (
     <div
-      onMouseEnter={handleTrackMouseEnter}
-      onMouseLeave={handleTrackMouseLeave}
       aria-hidden="true"
-      style={{
-        top: `${TRACK_PADDING}px`,
-        bottom: `${TRACK_PADDING}px`,
+      onMouseEnter={() => {
+        if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+        setHovered(true);
       }}
-      className={`hidden md:block fixed right-0 w-3.5 z-[90] transition-opacity duration-300 ${
-        isScrollable ? 'pointer-events-auto' : 'pointer-events-none opacity-0'
-      }`}
+      onMouseLeave={() => {
+        setHovered(false);
+        if (!dragging) scheduleHide();
+      }}
+      className="fixed top-0 right-0 bottom-0 z-[60] hidden md:block w-4 bg-transparent pointer-events-auto"
+      style={{ pointerEvents: isShown ? 'auto' : 'none' }}
     >
       <div
         ref={thumbRef}
-        onMouseDown={handleThumbMouseDown}
-        className={`absolute right-[3px] top-0 rounded-full cursor-pointer transition-[opacity,width,background-color] duration-200 will-change-transform ${
-          isDragging
-            ? 'w-[7px] opacity-100 bg-primary/85 dark:bg-accent/90'
-            : isVisible
-              ? 'w-[5px] hover:w-[7px] opacity-100 bg-primary/50 hover:bg-primary/80 dark:bg-accent/50 dark:hover:bg-accent/85'
-              : 'w-[5px] opacity-0 bg-primary/50 dark:bg-accent/50'
-        }`}
+        onPointerDown={handlePointerDown}
+        className={[
+          'absolute top-0 right-1.5 rounded-full cursor-grab active:cursor-grabbing select-none ring-1 ring-[#06181D]/25 will-change-transform transition-[opacity,width,background-color] duration-300 ease-out',
+          dragging
+            ? 'w-2 bg-[#F5C962]'
+            : hovered
+              ? 'w-2 bg-[#EAB343]'
+              : 'w-1.5 bg-[#EAB343]/80',
+          isShown ? 'opacity-100' : 'opacity-0',
+        ].join(' ')}
       />
     </div>
   );

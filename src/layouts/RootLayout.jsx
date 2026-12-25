@@ -1,47 +1,22 @@
 import React, { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Header } from '../components/Header';
-import { Footer } from '../components/Footer';
 import { OverlayScrollbar } from '../components/OverlayScrollbar';
-import { NetworkToast } from '../components/NetworkToast';
-import { CursorOrnamentSpotlight } from '../components/CursorOrnamentSpotlight';
 
 export const RootLayout = () => {
-  const { pathname, hash } = useLocation();
+  const { pathname } = useLocation();
 
   useEffect(() => {
-    if (hash) {
-      const targetId = hash.replace(/^#/, '');
-      const scrollToTarget = () => {
-        const el = document.getElementById(targetId);
-        if (!el) return false;
-        const headerOffset = 96;
-        const top = el.getBoundingClientRect().top + window.scrollY - headerOffset;
-        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-        return true;
-      };
-
-      if (!scrollToTarget()) {
-        const timer = setTimeout(scrollToTarget, 120);
-        return () => clearTimeout(timer);
-      }
-      return undefined;
-    }
-
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    return undefined;
-  }, [pathname, hash]);
+  }, [pathname]);
 
   return (
-    <div className="relative flex flex-col min-h-screen">
-      <CursorOrnamentSpotlight />
+    <div className="relative flex min-h-screen flex-col bg-[#FAF8F3] dark:bg-[#06181D] text-[#13262A] dark:text-[#F1F6F6] transition-colors duration-300">
       <Header />
-      <main className="relative z-[1] flex-1 flex flex-col">
+      <main className="flex-1">
         <Outlet />
       </main>
-      <Footer />
       <OverlayScrollbar />
-      <NetworkToast />
     </div>
   );
 };

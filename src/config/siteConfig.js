@@ -32,22 +32,19 @@ export const siteConfig = {
       id: "xorazm_hokimligi",
       logo: "/media/partners/xorazm-hokimligi.png",
       url: "https://xorazm.uz",
-      domain: "xorazm.uz",
-      imgClass: "max-h-[76px] sm:max-h-[82px] max-w-[195px]"
+      domain: "xorazm.uz"
     },
     {
       id: "uzbekistan_travel",
       logo: "/media/partners/uzbekistan-travel.png",
       url: "https://uzbekistan.travel",
-      domain: "uzbekistan.travel",
-      imgClass: "max-h-[60px] sm:max-h-[66px] max-w-[205px]"
+      domain: "uzbekistan.travel"
     },
     {
       id: "khorezm_heritage",
       logo: "/media/partners/khorezm-heritage.png",
       url: "https://my-khorezm.uz",
-      domain: "my-khorezm.uz",
-      imgClass: "max-h-[54px] sm:max-h-[60px] max-w-[235px]"
+      domain: "my-khorezm.uz"
     }
   ],
   stats: [
